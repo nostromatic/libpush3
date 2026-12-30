@@ -224,6 +224,24 @@ typedef enum Push3AftertouchMode {
 } Push3AftertouchMode;
 
 /**
+ * Push 3 per-pad MPE pitch bend axis (`SysEx 0x26 07 08 <mode> 00`).
+ */
+typedef enum Push3MpeBendMode {
+    /**
+     * Per-pad pitch bend disabled (`0x00`).
+     */
+    PUSH3_MPE_BEND_MODE_OFF = 0,
+    /**
+     * Vertical / Y-axis pitch bend (`0x01`).
+     */
+    PUSH3_MPE_BEND_MODE_VERTICAL = 1,
+    /**
+     * Horizontal / X-axis cross-pad pitch bend (`0x02`, ±48 semitones = 1 semitone/pad).
+     */
+    PUSH3_MPE_BEND_MODE_HORIZONTAL = 2,
+} Push3MpeBendMode;
+
+/**
  * Opaque session handle owned by C/C++ callers (`push3_open_*` / `push3_close`).
  */
 typedef struct Push3Handle Push3Handle;
@@ -391,6 +409,36 @@ enum Push3Status push3_set_led_brightness(struct Push3Handle *handle, uint8_t br
 enum Push3Status push3_set_aftertouch_mode(struct Push3Handle *handle,
                                            enum Push3AftertouchMode mode,
                                            bool per_pad_pitch_bend);
+
+/**
+ * Configures Push 3's per-pad MPE pitch bend axis (`Off`, `Vertical`, or `Horizontal`).
+ *
+ * # Safety
+ * `handle` must be a valid live handle.
+ */
+enum Push3Status push3_set_mpe_bend_mode(struct Push3Handle *handle, enum Push3MpeBendMode mode);
+
+/**
+ * Programs a custom 24-bit RGB color into Push 3's hardware LED palette (`entry_index` `0..=127`).
+ * Call [`push3_reapply_palette`] after updating entries to make changes visible immediately.
+ *
+ * # Safety
+ * `handle` must be a valid live handle.
+ */
+enum Push3Status push3_set_palette_entry(struct Push3Handle *handle,
+                                         uint8_t entry_index,
+                                         uint8_t r,
+                                         uint8_t g,
+                                         uint8_t b,
+                                         uint8_t white);
+
+/**
+ * Commits previously uploaded custom LED palette entries immediately (`SysEx 0x05`).
+ *
+ * # Safety
+ * `handle` must be a valid live handle.
+ */
+enum Push3Status push3_reapply_palette(struct Push3Handle *handle);
 
 /**
  * Returns total display frames transmitted by the session's background thread (`0` if `handle` is `NULL`).

@@ -15,9 +15,9 @@ use crate::widgets::{
 pub enum DemoPage {
     /// 8-column parameter bank of touch-sensitive rotary dials.
     ParameterBank,
-    /// Zero-mouse VCV Rack patch module browser + live preview scope.
+    /// Jog Wheel scrollable device/module browser + live preview scope.
     ModuleBrowser,
-    /// Multi-track step sequencer + real-time CV/audio oscilloscope.
+    /// Multi-track step sequencer + real-time modulation oscilloscope.
     SequencerScope,
 }
 
@@ -207,34 +207,34 @@ impl DemoAppState {
     }
 
     fn render_module_browser(&self, canvas: &mut Push3Canvas, theme: &Theme) {
-        let modules = [
+        let devices = [
             ListItem {
-                title: "Audible Instruments - Plaits",
+                title: "Wavetable Oscillator",
                 badge: "12 params",
                 accent: Some(theme.column_accents[0]),
             },
             ListItem {
-                title: "VCV - VCF Ladder Filter",
+                title: "Ladder Low-Pass Filter",
                 badge: "6 params",
                 accent: Some(theme.column_accents[2]),
             },
             ListItem {
-                title: "Befaco - Rampage",
+                title: "Dual Function Generator",
                 badge: "14 params",
                 accent: Some(theme.column_accents[3]),
             },
             ListItem {
-                title: "Plateau - Plate Reverb",
+                title: "Stereo Plate Reverb",
                 badge: "10 params",
                 accent: Some(theme.column_accents[4]),
             },
             ListItem {
-                title: "Fundamental - VCA Mix",
+                title: "Quad VCA Mixer",
                 badge: "5 params",
                 accent: Some(theme.column_accents[5]),
             },
             ListItem {
-                title: "Push3 Seq - Track 1",
+                title: "16-Step Sequencer",
                 badge: "16 steps",
                 accent: Some(theme.column_accents[6]),
             },
@@ -247,8 +247,8 @@ impl DemoAppState {
             26.0,
             560.0,
             108.0,
-            "PATCH MODULES (JOG WHEEL TO BROWSE)",
-            &modules,
+            "DEVICE BROWSER (JOG WHEEL TO SCROLL)",
+            &devices,
             self.browser_selected,
         );
 

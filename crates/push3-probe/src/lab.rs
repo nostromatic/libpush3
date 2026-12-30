@@ -7,63 +7,15 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use push3_core::constants::{DISPLAY_HEIGHT, DISPLAY_WIDTH};
-use push3_core::sysex::{AftertouchMode, build_ableton_sysex};
+use push3_core::sysex::{AftertouchMode, MpeBendMode, set_mpe_bend_mode};
 use push3_core::{
     ConnectionState, LedAnimation, LedColor, PadCoord, Push3Button, Push3Error, Push3Event,
     Push3Session, Rgb8, SessionConfig,
 };
+use push3_ui::pixel_font::{BASELINE_ROWS, draw_pixel_text_into_pixmap};
 use push3_ui::{Color, FontFace, Push3Canvas, TextAlign, Theme};
 
 use crate::midi_io::format_hex;
-
-/// Minimal zero-AA 5x7 pixel-exact bitmap glyph table (uppercase + digits + basic punctuation).
-fn glyph_5x7(ch: char) -> [u8; 7] {
-    match ch.to_ascii_uppercase() {
-        'A' => [0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11],
-        'B' => [0x1E, 0x11, 0x11, 0x1E, 0x11, 0x11, 0x1E],
-        'C' => [0x0E, 0x11, 0x10, 0x10, 0x10, 0x11, 0x0E],
-        'D' => [0x1C, 0x12, 0x11, 0x11, 0x11, 0x12, 0x1C],
-        'E' => [0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x1F],
-        'F' => [0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10],
-        'G' => [0x0E, 0x11, 0x10, 0x17, 0x11, 0x11, 0x0F],
-        'H' => [0x11, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11],
-        'I' => [0x0E, 0x04, 0x04, 0x04, 0x04, 0x04, 0x0E],
-        'J' => [0x07, 0x02, 0x02, 0x02, 0x12, 0x12, 0x0C],
-        'K' => [0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11],
-        'L' => [0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x1F],
-        'M' => [0x11, 0x1B, 0x15, 0x15, 0x11, 0x11, 0x11],
-        'N' => [0x11, 0x19, 0x15, 0x13, 0x11, 0x11, 0x11],
-        'O' => [0x0E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E],
-        'P' => [0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10],
-        'Q' => [0x0E, 0x11, 0x11, 0x11, 0x15, 0x12, 0x0D],
-        'R' => [0x1E, 0x11, 0x11, 0x1E, 0x14, 0x12, 0x11],
-        'S' => [0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E],
-        'T' => [0x1F, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04],
-        'U' => [0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E],
-        'V' => [0x11, 0x11, 0x11, 0x11, 0x11, 0x0A, 0x04],
-        'W' => [0x11, 0x11, 0x11, 0x15, 0x15, 0x1B, 0x11],
-        'X' => [0x11, 0x11, 0x0A, 0x04, 0x0A, 0x11, 0x11],
-        'Y' => [0x11, 0x11, 0x0A, 0x04, 0x04, 0x04, 0x04],
-        'Z' => [0x1F, 0x01, 0x02, 0x04, 0x08, 0x10, 0x1F],
-        '0' => [0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E],
-        '1' => [0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E],
-        '2' => [0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F],
-        '3' => [0x1E, 0x01, 0x01, 0x0E, 0x01, 0x01, 0x1E],
-        '4' => [0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02],
-        '5' => [0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E],
-        '6' => [0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E],
-        '7' => [0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08],
-        '8' => [0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E],
-        '9' => [0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C],
-        ':' => [0x00, 0x04, 0x04, 0x00, 0x04, 0x04, 0x00],
-        '.' => [0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C],
-        '-' => [0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00],
-        '+' => [0x00, 0x04, 0x04, 0x1F, 0x04, 0x04, 0x00],
-        '%' => [0x18, 0x19, 0x02, 0x04, 0x08, 0x13, 0x03],
-        '/' => [0x01, 0x01, 0x02, 0x04, 0x08, 0x10, 0x10],
-        _ => [0x00; 7],
-    }
-}
 
 fn put_px(rgba: &mut [u8], x: usize, y: usize, rgb: [u8; 3]) {
     if x < DISPLAY_WIDTH && y < DISPLAY_HEIGHT {
@@ -75,23 +27,17 @@ fn put_px(rgba: &mut [u8], x: usize, y: usize, rgb: [u8; 3]) {
     }
 }
 
+#[allow(clippy::cast_possible_wrap)]
 fn draw_pixel_text(rgba: &mut [u8], text: &str, x0: usize, y0: usize, scale: usize, rgb: [u8; 3]) {
-    let mut cx = x0;
-    for ch in text.chars() {
-        let rows = glyph_5x7(ch);
-        for (ry, &bits) in rows.iter().enumerate() {
-            for rx in 0..5usize {
-                if (bits & (1 << (4 - rx))) != 0 {
-                    for sy in 0..scale {
-                        for sx in 0..scale {
-                            put_px(rgba, cx + rx * scale + sx, y0 + ry * scale + sy, rgb);
-                        }
-                    }
-                }
-            }
-        }
-        cx += 6 * scale;
-    }
+    draw_pixel_text_into_pixmap(
+        rgba,
+        text,
+        x0 as i32,
+        (y0 + BASELINE_ROWS * scale) as i32,
+        scale,
+        false,
+        Color::rgb(rgb[0], rgb[1], rgb[2]),
+    );
 }
 
 /// Applies contrast sharpening on a text-only region over dark background `#121418`
@@ -503,7 +449,7 @@ pub fn run_hw_verify() -> Result<(), Box<dyn std::error::Error>> {
     render_banner(
         &mut canvas,
         "PHASE 4: CUSTOM 24-BIT RGB PALETTE (0x03)",
-        "Top 4 pad rows showing custom uploaded neon VCV cable colors",
+        "Top 4 pad rows showing custom uploaded neon RGB palette colors",
         Color::rgb(255, 80, 190),
     );
     session.submit_rgba(canvas.rgba_bytes())?;
@@ -573,10 +519,10 @@ pub fn run_mpe_sweep(
                 }
                 1 => {
                     session.set_aftertouch_mode(AftertouchMode::Mpe, false)?;
-                    let cmd = build_ableton_sysex(0x26, &[0x07, 0x08, 0x01, 0x00]);
+                    let cmd = set_mpe_bend_mode(MpeBendMode::Vertical);
                     session.send_raw_midi(&cmd)?;
                     println!(
-                        "-> Switched to MPE + {} (Mode 0x01 probe)",
+                        "-> Switched to MPE + {} (Vertical Y bend)",
                         format_hex(&cmd)
                     );
                 }
@@ -779,7 +725,6 @@ pub fn run_hotplug_probe(seconds: u64) {
     let mut session: Option<Push3Session> = None;
     let mut last_state = String::new();
     let mut canvas = Push3Canvas::new();
-    let mut tick: u64 = 0;
 
     while start.elapsed() < Duration::from_secs(seconds) {
         let elapsed_ms = start.elapsed().as_millis();
@@ -861,8 +806,6 @@ pub fn run_hotplug_probe(seconds: u64) {
                 }
             },
         }
-        tick += 1;
-        let _ = tick;
         thread::sleep(Duration::from_millis(50));
     }
 

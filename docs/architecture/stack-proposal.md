@@ -110,7 +110,7 @@ Repo 2: vcv-push3 (Apache-2.0 — Single VCV Rack 2 Plugin: Core Hub + All Expan
 | **Micro-Benchmarks** | **`criterion`** | MIT / Apache-2.0 | Verifies frame rasterization (< 2 ms) and BGR565+XOR encode (< 0.3 ms) budgets locally. |
 | **Hardware-in-the-Loop (HIL)** | `#[ignore = "hil"]` tests + `push3-probe` | Apache-2.0 | Executed on demand via `cargo test -- --ignored` when Push 3 is plugged in. |
 | **Lint, Format & License Audit** | `cargo fmt`, `cargo clippy -- -D warnings`, **`cargo-deny`**, **`cargo-llvm-cov`** | MIT / Apache-2.0 | Enforces formatting, zero warnings, Apache-2.0 dependency purity, and local line coverage without CI. |
-| **Local Task Runner** | **`just`** (`justfile`) | CC0-1.0 | Single-command local workflows: `just check`, `just test`, `just hil`, `just sim`, `just build-vcv`. |
+| **Local Task Runner** | **`just`** (`justfile`) | CC0-1.0 | Single-command local workflows: `just check`, `just test`, `just headers`, `just sim`, `just probe-ui`. |
 
 ---
 
@@ -127,7 +127,7 @@ Every dependency is **100% Apache License 2.0 compatible** (zero GPL/LGPL, enfor
 | `tiny-skia` | `push3-ui` runtime | BSD-3-Clause | Yes |
 | `fontdue` | `push3-ui` runtime | MIT OR Apache-2.0 OR Zlib | Yes |
 | `resvg` (optional SVG icons) | `push3-ui` runtime | MIT OR Apache-2.0 | Yes |
-| Inter / JetBrains Mono fonts | `push3-ui` assets | SIL OFL 1.1 | Yes |
+| Built-in `pixel_font` + `Nunito-Bold` / `ShareTechMono` | `push3-ui` assets | Apache-2.0 / SIL OFL 1.1 | Yes |
 | `winit` + `softbuffer` | `push3-sim` dev tool only | Apache-2.0 / MIT | Yes |
 | `proptest`, `png`, `criterion` | Dev / tests only | MIT OR Apache-2.0 | Yes |
 | `cbindgen` | Build-time header generator only | MPL-2.0 (tool only; not linked) | Yes |

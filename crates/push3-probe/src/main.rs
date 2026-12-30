@@ -22,16 +22,14 @@ use std::time::{Duration, Instant};
 use clap::{Parser, Subcommand, ValueEnum};
 use midir::{Ignore, MidiInput, MidiOutput};
 use nusb::MaybeFuture;
-use nusb::transfer::{Bulk, Out};
-use push3_core::constants::{
-    ABLETON_VID, DISPLAY_BULK_OUT_ENDPOINT, DISPLAY_INTERFACE_INDEX, PUSH3_PID, RGBA_FRAME_BYTES,
-};
+use push3_core::constants::{ABLETON_VID, RGBA_FRAME_BYTES};
 use push3_core::sysex::{
     AftertouchMode, device_identity_request, set_aftertouch_mode, set_per_pad_pitch_bend,
 };
 use push3_core::{
-    DisplayWireFrame, EncoderBank, EncoderConfig, LedColor, PadCoord, Push3Button, Push3Encoder,
-    Push3Event, Push3Session, SessionConfig, decode_midi_event,
+    DirectUsbDisplay, DisplayTransport, DisplayWireFrame, EncoderBank, EncoderConfig, LedColor,
+    PadCoord, Push3Button, Push3Encoder, Push3Event, Push3Session, SessionConfig,
+    decode_midi_event,
 };
 use push3_ui::demo::{DemoAppState, DemoPage};
 use push3_ui::{Push3Canvas, Theme};
@@ -268,19 +266,8 @@ fn run_info() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn run_display(seconds: u64, pattern: PatternArg) -> Result<(), Box<dyn std::error::Error>> {
-    let dev_info = nusb::list_devices()
-        .wait()?
-        .find(|d| d.vendor_id() == ABLETON_VID && d.product_id() == PUSH3_PID)
-        .ok_or("Push 3 Controller (VID 0x2982, PID 0x1969) not found")?;
-
-    println!(
-        "Opening Push 3 Display (interface={DISPLAY_INTERFACE_INDEX}, ep=0x{DISPLAY_BULK_OUT_ENDPOINT:02X})..."
-    );
-    let device = dev_info.open().wait()?;
-    let interface = device.claim_interface(DISPLAY_INTERFACE_INDEX).wait()?;
-    let mut writer = interface
-        .endpoint::<Bulk, Out>(DISPLAY_BULK_OUT_ENDPOINT)?
-        .writer(16384);
+    println!("Opening Push 3 Display (`DirectUsbDisplay::open`)...");
+    let mut display = DirectUsbDisplay::open()?;
 
     // Pre-allocate both RGBA canvas and wire buffer once (zero per-frame allocations).
     let mut rgba = vec![0u8; RGBA_FRAME_BYTES];
@@ -301,11 +288,7 @@ fn run_display(seconds: u64, pattern: PatternArg) -> Result<(), Box<dyn std::err
         }
 
         wire.encode_rgba(&rgba)?;
-        // Discrete 16-byte USB bulk short packet sync header, followed by 327,680-byte payload.
-        writer.write_all(wire.header())?;
-        writer.flush()?;
-        writer.write_all(wire.payload())?;
-        writer.flush()?;
+        display.send_frame(&wire)?;
 
         frame_count += 1;
         if let Some(remaining) = frame_period.checked_sub(frame_start.elapsed()) {

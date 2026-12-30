@@ -24,6 +24,7 @@ prefix_with_name = true
 include = [
     "Push3Status",
     "Push3AftertouchMode",
+    "Push3MpeBendMode",
     "Push3LedAnimation",
     "Push3EventKind",
     "Push3EventC",

@@ -7,7 +7,7 @@
 - **Verified on Real Hardware:** 960×160 color LCD streaming at **~60 fps**, 64 RGB MPE pads (X/Y/Z), Jog Wheel (capacitive touch, rotate, click, left/right tilt), 10 touch-sensitive encoders, touchstrip, and all **71 physical buttons** empirically verified against Ableton Push 3 Controller (Firmware `v1.0 build 91`).
 
 > **Scope:** Ableton Push 3 **Controller Mode** (tethered USB). Push 2 and Push 3 Standalone OS internals are out of scope.  
-> **Flagship Consumer:** [`vcv-push3`](https://github.com/nostromatic/vcv-push3) — Deep Ableton Push 3 integration for VCV Rack 2.
+> **Example Downstream Consumer:** [`vcv-push3`](https://github.com/nostromatic/vcv-push3) (separate project).
 
 ---
 
@@ -80,9 +80,8 @@ assert_eq!(bottom_left.to_note(), 36);
 | Milestone | Status | Deliverables |
 |---|---|---|
 | **M0 — Hardware Verification & Core Codecs** | **Done** | Verified 960×160 BGR565 + discrete 16-byte `FF CC AA 88` header (~60 fps via `nusb`), all 71 buttons, Jog Wheel, 10 encoders, touchstrip, multi-voice MPE, `push3-core` codecs + 2,442-event real HW fixture replay suite, `push3-probe` CLI. |
-| **M1 — Full Reusable Library & Simulator** | **Done** | `DisplayTransport`/`MidiTransport` traits, threaded 60 fps `Push3Session` (`nusb` + `midir`) with keepalive watchdog, `LedSurface` dirty-diff engine, `MpeTracker` (with pre-NoteOn `CC 74` latching), `push3-ui` headless CPU renderer (`tiny-skia` + `fontdue`) + 4 deterministic golden PNGs, panic-safe `push3-ffi` C11/C++17 SDK (`include/push3/push3.h`), `push3-sim` desktop simulator, and live `push3-probe ui-demo`. |
-| **M2–M3 — Flagship VCV Rack Plugin** | *Next* | Built in [`vcv-push3`](https://github.com/nostromatic/vcv-push3) (`Push3 Core` + `MPE` / `Seq` / `Matrix` expanders). |
-| **M4 — Ableton Live VST Bridge & Multi-OS** | *Planned* | `bridges/ableton-m4l/` (`grab_control` + Live 13 `live.push` Shared Memory + UDP bridge), macOS (`IOKit` + CoreMIDI), Linux (`usbdevfs` + ALSA). |
+| **M1 — Reusable Core Library, Headless UI, C11 SDK & Simulator** | **Done** | `DisplayTransport`/`MidiTransport` traits, threaded 60 fps `Push3Session` (`nusb` + `midir`) with keepalive & hotplug recovery, `LedSurface` dirty-diff + custom 24-bit RGB palette & animations, `MpeTracker` + verified ±48 st `MpeBendMode`, `EncoderBank` ballistics (`Shift` fine / resolution presets / acceleration), `push3-ui` headless CPU renderer (`tiny-skia` + crisp 1:1 pixel typography) + golden PNG tests, panic-safe `push3-ffi` C11/C++17 SDK (`include/push3/push3.h`), `push3-sim` desktop simulator, and `push3-probe` interactive lab (`ui-demo`, `sharpness`, `hw-verify`, `mpe-sweep`, `hotplug`). |
+| **M2 — Ableton Live Max for Live Bridge & Multi-OS** | *Planned* | `bridges/ableton-m4l/` (`grab_control` + Live 13 `live.push` Shared Memory + UDP IPC transport), macOS (`IOKit` + CoreMIDI), Linux (`usbdevfs` + ALSA). |
 
 ---
 
@@ -91,12 +90,12 @@ assert_eq!(bottom_left.to_note(), 36);
 ```text
 libpush3/
 ├── crates/
-│   ├── push3-core/          # Protocol codecs, Display/MIDI transports, Push3Session, LedSurface, MpeTracker
-│   ├── push3-ui/            # Headless CPU 2D renderer (tiny-skia + fontdue) & 8-column Push 3 widgets
+│   ├── push3-core/          # Protocol codecs, transports, Push3Session, LedSurface, MpeTracker, EncoderBank
+│   ├── push3-ui/            # Headless CPU 2D renderer (tiny-skia + 1:1 pixel font) & 8-column Push 3 widgets
 │   ├── push3-ffi/           # Panic-safe C11/C++17 ABI facade (staticlib + cdylib, cbindgen)
 │   ├── push3-sim/           # Pure-Rust desktop Push 3 simulator (winit + softbuffer)
-│   └── push3-probe/         # Hardware diagnostic & showcase CLI (info, display, ui-demo, midi, led-test)
-├── bridges/ableton-m4l/     # [M4] Generic Ableton Live Max for Live VST takeover bridge
+│   └── push3-probe/         # Hardware diagnostic & verification lab CLI (info, display, ui-demo, sharpness, hw-verify, mpe-sweep, hotplug)
+├── bridges/ableton-m4l/     # [M2] Generic Ableton Live Max for Live takeover bridge
 ├── include/push3/push3.h    # Auto-generated C11/C++17 header (`just headers`)
 ├── tests/fixtures/          # Real Push 3 Controller M0 hardware captures (replayed in cargo test!)
 ├── tests/golden/            # Deterministic 960x160 golden-image PNG UI regression baselines

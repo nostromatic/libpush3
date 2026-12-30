@@ -1,6 +1,6 @@
 # SPEC-01: `libpush3` Reusable Hardware, Display & UI Library
 
-> **Status:** Draft v0.2 (Pre-Implementation Specification — Rust-First + C11 ABI)  
+> **Status:** Active v0.3 (Milestones M0–M1 Implemented & Hardware Verified — Rust-First + C11 ABI)  
 > **License:** Apache License 2.0  
 > **Scope:** Ableton Push 3 **Controller Mode** only (tethered USB). Push 2 and Push 3 Standalone OS internals are explicitly out of scope.
 
@@ -11,10 +11,10 @@
 `libpush3` is a standalone, zero-LGPL, cross-platform **Rust Cargo workspace** (with an auto-generated **C11 ABI** in `include/push3/push3.h` via `cbindgen`) enabling *any* desktop application, DAW plugin, audio engine, or creative coding tool (in Rust, C/C++, Python, Go, C#, or Max) to communicate natively with an **Ableton Push 3 Controller**—driving its 960×160 color LCD display, 64 MPE pads, 11 touch-sensitive encoders, jog wheel, touchstrip, buttons, and RGB LEDs.
 
 It is organized into five clean workspace crates:
-1. **`push3-core`** (`#![forbid(unsafe_code)]`): Transport traits, USB display encoder/streamer (`nusb`), MIDI/SysEx/MPE protocol codec (`midir`), LED diff engine, and hotplug state machine.
-2. **`push3-ui`** (`#![forbid(unsafe_code)]`): Optional headless CPU 2D canvas (`tiny-skia` + `fontdue` + optional `resvg`) and Push 3 widget toolkit (parameter dials, lists, scopes, sequencer grids, overlays).
-3. **`push3-ffi`**: Isolated C11 ABI boundary (`cdylib` + `staticlib`) with `cbindgen` header generation and mandatory `std::panic::catch_unwind` guards.
-4. **`push3-probe`**: CLI hardware verification & protocol capture binary (Milestone M0).
+1. **`push3-core`** (`#![forbid(unsafe_code)]`): Transport traits, threaded 60 fps USB display encoder/streamer (`nusb`), MIDI/SysEx/MPE protocol codec (`midir`), LED dirty-diff & custom RGB palette engine, `EncoderBank` ballistics, and hotplug state machine.
+2. **`push3-ui`** (`#![forbid(unsafe_code)]`): Headless CPU 2D canvas (`tiny-skia` + crisp 1:1 pixel bitmap typography + optional `fontdue` vector faces) and 8-column Push 3 widget toolkit (parameter dials, lists, scopes, sequencer grids, toast overlays).
+3. **`push3-ffi`**: Isolated C11/C++17 ABI boundary (`cdylib` + `staticlib`) with `cbindgen` header generation (`include/push3/push3.h`) and mandatory `std::panic::catch_unwind` guards.
+4. **`push3-probe`**: CLI hardware verification, interactive UI showcase, and protocol capture lab (`info`, `display`, `ui-demo`, `sharpness`, `hw-verify`, `mpe-sweep`, `hotplug`, `midi`, `led-test`, `clear-leds`).
 5. **`push3-sim`**: Pure-Rust desktop interactive Push 3 simulator (`winit` + `softbuffer`) for hardware-free development.
 
 ---
@@ -47,9 +47,10 @@ It is organized into five clean workspace crates:
   - `Touchstrip` (normalized position `0..1`, touch state)
   - `Pedal` (foot pedal 1/2 states)
 - **`REQ-LIB-021` (MPE & Non-MPE Mode Switching):** `push3-core` shall support runtime switching between:
-  - **MPE Mode:** Sends Push 3 MPE SysEx (`1E 02`) + per-pad pitch bend config (`26 07 08 ...`), mapping per-pad channels `2..16` back to `(row, col)` coordinates cleanly.
+  - **MPE Mode:** Sends Push 3 MPE SysEx (`1E 02`) + per-pad pitch bend axis (`26 07 08 <00=Off|01=Vertical|02=Horizontal> 00`, ±48 semitones = `170.67` raw steps/pad), mapping per-pad channels `2..16` back to `(row, col)` coordinates with pre-`NoteOn` `CC 74` latching.
   - **Poly Aftertouch Mode:** Sends `1E 01`.
   - **Channel Aftertouch / Classic Mode:** Sends `1E 00`.
+- **`REQ-LIB-024` (Configurable Encoder Ballistics):** `push3-core` shall provide reusable rotary encoder ballistics (`EncoderBank`) supporting user-selectable sensitivity presets (`Coarse` / `Medium` / `Fine` / `Custom`), `Shift` 10× fine precision mode, optional velocity acceleration, and discrete stepped detent accumulation.
 - **`REQ-LIB-022` (RGB LED & Palette Management with Diffing):**
   - Maintain a shadow buffer of all 64 pad LEDs, all illuminated buttons, and the 31-segment touchstrip LEDs.
   - Support programmable RGB palette entries (`0..127`) via SysEx and LED animations (solid, pulse, blink synced to clock).
@@ -72,7 +73,7 @@ It is organized into five clean workspace crates:
 
 ## 3. Functional Requirements (`push3-ui`)
 
-- **`REQ-LIB-050` (Headless CPU 2D Rendering):** `push3-ui` shall render exclusively on CPU into an offscreen `960 × 160` RGBA8888 `tiny-skia::Pixmap` using `tiny-skia`, `fontdue`, and optional `resvg`, with zero GPU/OpenGL/window-system or runtime-JIT dependency.
+- **`REQ-LIB-050` (Headless CPU 2D Rendering):** `push3-ui` shall render exclusively on CPU into an offscreen `960 × 160` RGBA8888 `tiny-skia::Pixmap` using `tiny-skia` for anti-aliased vector graphics and a crisp 1:1 pixel bitmap font (`FontFace::Pixel` / `PixelBold`, plus optional `fontdue` vector faces), with zero GPU/OpenGL/window-system or runtime-JIT dependency.
 - **`REQ-LIB-051` (Built-In Push 3 Widget Primitives):** Provide reusable, DPI-crisp 960×160 layout primitives matching Push 3's physical 8-column alignment (120 px per encoder column):
   - `ColumnHeaderBar` (aligned to top 8 display buttons)
   - `ColumnFooterBar` (aligned to bottom 8 display buttons)

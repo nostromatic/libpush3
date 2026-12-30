@@ -181,3 +181,55 @@ pub fn draw_pixel_text_into_pixmap(
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::canvas::{FontFace, Push3Canvas, TextAlign};
+
+    #[test]
+    fn printable_ascii_glyphs_have_pixels_and_measure_consistently() {
+        assert_eq!(measure_pixel_text("", 1, false), 0);
+        assert_eq!(measure_pixel_text("A", 1, false), 5);
+        assert_eq!(measure_pixel_text("AB", 1, false), 11);
+        assert_eq!(measure_pixel_text("AB", 2, false), 22);
+        assert_eq!(measure_pixel_text("A", 1, true), 6);
+
+        for code in 0x21u8..=0x7Eu8 {
+            let ch = char::from(code);
+            let rows = glyph_5x9(ch);
+            assert!(
+                rows.iter().any(|&r| r != 0),
+                "printable ASCII glyph '{ch}' (0x{code:02X}) must not be blank"
+            );
+        }
+    }
+
+    #[test]
+    fn canvas_clips_out_of_bounds_and_truncates_long_pixel_strings() {
+        let mut canvas = Push3Canvas::new();
+        canvas.clear(Color::rgb(0, 0, 0));
+        // Must never panic when drawing partially outside LCD bounds
+        canvas.draw_text(
+            "VERY LONG LABEL THAT EXCEEDS COLUMN WIDTH",
+            -20.0,
+            4.0,
+            60.0,
+            FontFace::Pixel,
+            10.0,
+            TextAlign::Left,
+            Color::rgb(255, 255, 255),
+        );
+        canvas.draw_text(
+            "RIGHT EDGE",
+            920.0,
+            158.0,
+            60.0,
+            FontFace::PixelBold,
+            10.0,
+            TextAlign::Right,
+            Color::rgb(0, 255, 128),
+        );
+        assert!(canvas.rgba_bytes().iter().any(|&b| b > 0));
+    }
+}

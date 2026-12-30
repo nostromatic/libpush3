@@ -9,9 +9,10 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::slice;
 
 use push3_core::constants::RGBA_FRAME_BYTES;
+use push3_core::sysex::set_mpe_bend_mode;
 use push3_core::{
-    AftertouchMode, ConnectionState, LedAnimation, LedColor, PadCoord, Push3Button, Push3Encoder,
-    Push3Error, Push3Event, Push3Session, SessionConfig, SimulatorHandle,
+    AftertouchMode, ConnectionState, LedAnimation, LedColor, MpeBendMode, PadCoord, Push3Button,
+    Push3Encoder, Push3Error, Push3Event, Push3Session, Rgb8, SessionConfig, SimulatorHandle,
 };
 
 /// Status code returned by all fallible C ABI functions (`REQ-LIB-041`).
@@ -54,6 +55,28 @@ impl From<Push3AftertouchMode> for AftertouchMode {
             Push3AftertouchMode::Channel => Self::Channel,
             Push3AftertouchMode::Polyphonic => Self::Poly,
             Push3AftertouchMode::Mpe => Self::Mpe,
+        }
+    }
+}
+
+/// Push 3 per-pad MPE pitch bend axis (`SysEx 0x26 07 08 <mode> 00`).
+#[repr(C)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Push3MpeBendMode {
+    /// Per-pad pitch bend disabled (`0x00`).
+    Off = 0,
+    /// Vertical / Y-axis pitch bend (`0x01`).
+    Vertical = 1,
+    /// Horizontal / X-axis cross-pad pitch bend (`0x02`, ±48 semitones = 1 semitone/pad).
+    Horizontal = 2,
+}
+
+impl From<Push3MpeBendMode> for MpeBendMode {
+    fn from(value: Push3MpeBendMode) -> Self {
+        match value {
+            Push3MpeBendMode::Off => Self::Off,
+            Push3MpeBendMode::Vertical => Self::Vertical,
+            Push3MpeBendMode::Horizontal => Self::Horizontal,
         }
     }
 }
@@ -676,6 +699,77 @@ pub unsafe extern "C" fn push3_set_aftertouch_mode(
     })
 }
 
+/// Configures Push 3's per-pad MPE pitch bend axis (`Off`, `Vertical`, or `Horizontal`).
+///
+/// # Safety
+/// `handle` must be a valid live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn push3_set_mpe_bend_mode(
+    handle: *mut Push3Handle,
+    mode: Push3MpeBendMode,
+) -> Push3Status {
+    ffi_guard(|| {
+        if handle.is_null() {
+            return Push3Status::NullPointer;
+        }
+        // SAFETY: caller guarantees exclusive access to a live `Push3Handle`.
+        let h = unsafe { &mut *handle };
+        match h.session.send_raw_midi(&set_mpe_bend_mode(mode.into())) {
+            Ok(()) => Push3Status::Ok,
+            Err(err) => map_error(&err),
+        }
+    })
+}
+
+/// Programs a custom 24-bit RGB color into Push 3's hardware LED palette (`entry_index` `0..=127`).
+/// Call [`push3_reapply_palette`] after updating entries to make changes visible immediately.
+///
+/// # Safety
+/// `handle` must be a valid live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn push3_set_palette_entry(
+    handle: *mut Push3Handle,
+    entry_index: u8,
+    r: u8,
+    g: u8,
+    b: u8,
+    white: u8,
+) -> Push3Status {
+    ffi_guard(|| {
+        if handle.is_null() {
+            return Push3Status::NullPointer;
+        }
+        // SAFETY: caller guarantees exclusive access to a live `Push3Handle`.
+        let h = unsafe { &mut *handle };
+        match h
+            .session
+            .set_palette_entry(entry_index, Rgb8::new(r, g, b), white)
+        {
+            Ok(()) => Push3Status::Ok,
+            Err(err) => map_error(&err),
+        }
+    })
+}
+
+/// Commits previously uploaded custom LED palette entries immediately (`SysEx 0x05`).
+///
+/// # Safety
+/// `handle` must be a valid live handle.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn push3_reapply_palette(handle: *mut Push3Handle) -> Push3Status {
+    ffi_guard(|| {
+        if handle.is_null() {
+            return Push3Status::NullPointer;
+        }
+        // SAFETY: caller guarantees exclusive access to a live `Push3Handle`.
+        let h = unsafe { &mut *handle };
+        match h.session.reapply_palette() {
+            Ok(()) => Push3Status::Ok,
+            Err(err) => map_error(&err),
+        }
+    })
+}
+
 /// Returns total display frames transmitted by the session's background thread (`0` if `handle` is `NULL`).
 ///
 /// # Safety
@@ -854,6 +948,17 @@ mod tests {
             assert!(ev.value_f32 > 0.7);
 
             assert!(!push3_poll_event(handle, &raw mut ev));
+
+            // Custom RGB palette + MPE bend mode over C ABI
+            assert_eq!(
+                push3_set_palette_entry(handle, 100, 255, 0, 170, 0),
+                Push3Status::Ok
+            );
+            assert_eq!(push3_reapply_palette(handle), Push3Status::Ok);
+            assert_eq!(
+                push3_set_mpe_bend_mode(handle, Push3MpeBendMode::Horizontal),
+                Push3Status::Ok
+            );
 
             push3_close(handle);
         }

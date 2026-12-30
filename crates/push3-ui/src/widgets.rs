@@ -238,7 +238,7 @@ pub fn draw_rotary_dial(
     );
 }
 
-/// Draws a Jog Wheel–driven scrollable list (e.g., VCV Rack Zero-Mouse Patch Module Browser).
+/// Draws a Jog Wheel–driven scrollable list (e.g., device or parameter bank browser).
 #[allow(clippy::too_many_arguments)]
 pub fn draw_scrollable_list(
     canvas: &mut Push3Canvas,

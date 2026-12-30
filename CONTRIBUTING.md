@@ -1,46 +1,43 @@
-# Contributing Guide
+# Contributing Guide (`libpush3`)
 
-This project follows **Spec-Driven Development (SDD)**, **Architecture Decision Records (ADRs)**, and **local-first Test-Driven Development (TDD)** in **Rust** (with a thin C++ shell for the VCV Rack 2 SDK boundary).
+`libpush3` follows **Spec-Driven Development (SDD)**, **Architecture Decision Records (ADRs)**, and **local-first Test-Driven Development (TDD)** in pure safe **Rust** (with an isolated, panic-safe C11 FFI facade in `push3-ffi`).
 
 ## Engineering Principles
 
-1. **Spec First (SDD):** Every new feature or protocol capability must trace to a numbered requirement (`REQ-LIB-xxx`, `REQ-VCV-xxx`, `REQ-M4L-xxx`) in `docs/specs/`. Update specs before changing behavior.
-2. **Record Big Decisions (ADR):** Any significant architectural, crate, protocol, or UX trade-off must be documented as an ADR in `docs/adr/` using MADR format before implementation.
+1. **Spec First (SDD):** Every new feature or protocol capability must trace to a numbered requirement (`REQ-LIB-xxx` or `REQ-M4L-xxx`) in `docs/specs/`. Update specs before changing behavior.
+2. **Record Big Decisions (ADR):** Any significant architectural, crate, protocol, or ABI trade-off must be documented as an ADR in `docs/adr/` using MADR format before implementation.
 3. **Test First (TDD — Local Workflow):**
-   - Write failing unit, property (`proptest`), or golden-image PNG tests *before* writing implementation code.
-   - Keep pure logic (protocol codecs, sequencer engine, MPE allocator, layout state machines, parameter formatters) 100% decoupled from OS drivers and VCV Rack GUI widgets so `cargo test` runs in seconds without hardware.
-   - Hardware-dependent tests must be marked `#[ignore = "hil"]` (Hardware-in-the-Loop) and executed explicitly with `cargo test -- --ignored` when a Push 3 is connected.
-4. **Zero-LGPL / Apache-2.0 Purity:** Every crate and C/C++ dependency must be Apache-2.0 compatible (Apache-2.0, MIT, BSD-2/3, Zlib, ISC, Public Domain). Run `cargo deny check licenses` locally before committing dependency changes.
-5. **FFI & Real-Time Audio Safety:**
-   - Minimize `unsafe`: isolate all FFI in dedicated `ffi` modules; keep 95%+ of Rust code `#![forbid(unsafe_code)]`.
-   - Every `extern "C"` entry point **must** wrap logic in `std::panic::catch_unwind` and return a typed error status—never unwind a Rust panic across FFI into VCV Rack or a DAW.
-   - Zero heap allocations, zero blocking syscalls, and zero mutex contention on VCV Rack's `Module::process()` audio thread (use lock-free `rtrb` SPSC ring buffers).
+   - Write failing unit, property (`proptest`), hardware-fixture replay, or golden-image PNG tests *before* writing implementation code.
+   - Keep pure logic (display wire codecs, MIDI/SysEx/MPE decoders, LED diffing, encoder ballistics, UI layout rendering) 100% decoupled from OS drivers via `DisplayTransport` / `MidiTransport` so `cargo test` runs in seconds without hardware.
+   - Hardware-dependent tests must be marked `#[ignore = "hil"]` (Hardware-in-the-Loop) and executed explicitly with `just hil` when a Push 3 is connected.
+4. **Zero-LGPL / Apache-2.0 Purity:** Every crate and asset must be Apache-2.0 compatible (Apache-2.0, MIT, BSD-2/3, Zlib, ISC, OFL-1.1). Run `cargo deny check licenses` locally before committing dependency changes.
+5. **Strict Safety & Panic-Free FFI:**
+   - Workspace enforces `#![forbid(unsafe_code)]` everywhere except `crates/push3-ffi`.
+   - Every `extern "C"` entry point in `push3-ffi` **must** wrap execution in `std::panic::catch_unwind` and return a typed `Push3Status` — never unwind a Rust panic across the C ABI.
+   - Regenerate `include/push3/push3.h` via `just headers` whenever `push3-ffi` exports change, and verify C11/C++17 header compilation.
 
 ## Development Environment Setup
 
-- **Windows:** Follow the CLI-first [Windows Development Setup Guide](docs/dev-setup-windows.md) (MSYS2 `MINGW64` + Rust `stable-x86_64-pc-windows-gnu`).
+- **Windows:** Follow the CLI-first [Windows Development Setup Guide](docs/dev-setup-windows.md) (MSYS2 `MINGW64` + Rust `stable-x86_64-pc-windows-gnu`). Do **not** install Zadig.
 
 ## Local Pre-Commit Quality Checklist (No CI)
 
-Run these locally before committing:
+Run `just check` locally before committing:
 
 ```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo deny check licenses
-```
-
-When modifying the VCV Rack C++ shell (inside MSYS2 MinGW-w64):
-
-```bash
-make clean && make && make install
+just check
+# Equivalent to:
+#   cargo fmt --all -- --check
+#   cargo clippy --workspace --all-targets -- -D warnings
+#   cargo test --workspace
+#   cargo test --workspace --doc
+#   cargo deny check licenses
 ```
 
 ## Commit Conventions
 
-- Use **Conventional Commits**: `feat(core): ...`, `fix(usb): ...`, `docs(adr): ...`, `test(seq): ...`, `chore(deps): ...`.
-- Reference requirement IDs in commit bodies (e.g., `Implements REQ-LIB-012, REQ-LIB-014`).
+- Use **Conventional Commits**: `feat(core): ...`, `feat(ui): ...`, `feat(ffi): ...`, `fix(usb): ...`, `docs(adr): ...`, `chore(deps): ...`.
+- Reference requirement IDs in commit bodies (e.g., `Implements REQ-LIB-012, REQ-LIB-022`).
 
 ## License
 
