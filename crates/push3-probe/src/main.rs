@@ -91,6 +91,10 @@ enum Commands {
         /// Optional JSONL output file to save captured events as M0 protocol fixtures.
         #[arg(long)]
         save: Option<PathBuf>,
+
+        /// Also print/record `0xFE` MIDI Active Sensing heartbeat messages (hidden by default).
+        #[arg(long)]
+        show_active_sensing: bool,
     },
 
     /// Briefly illuminate an RGB rainbow across all 64 pads to verify Live MIDI OUT control.
@@ -145,7 +149,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             mpe,
             port_substr,
             save,
-        } => run_midi(seconds, mpe, port_substr.as_deref(), save.as_deref()),
+            show_active_sensing,
+        } => run_midi(
+            seconds,
+            mpe,
+            port_substr.as_deref(),
+            save.as_deref(),
+            show_active_sensing,
+        ),
         Commands::LedTest { port_substr } => run_led_test(port_substr.as_deref()),
     }
 }
@@ -279,7 +290,11 @@ fn run_display(
         };
 
         wire.encode_rgba(&rgba, pixel_order)?;
+        // CRITICAL: Push 2/3 display hardware requires the 16-byte frame header to arrive
+        // as its own discrete 16-byte USB bulk transfer (short packet), separate from the
+        // 327,680-byte pixel payload transfers.
         writer.write_all(header.bytes())?;
+        writer.flush()?;
         writer.write_all(wire.payload())?;
         writer.flush()?;
 
@@ -349,6 +364,7 @@ fn run_midi(
     enable_mpe: bool,
     port_substr: Option<&str>,
     save_path: Option<&std::path::Path>,
+    show_active_sensing: bool,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let mut midi_in = MidiInput::new("push3-probe-in")?;
     midi_in.ignore(Ignore::None);
@@ -379,6 +395,10 @@ fn run_midi(
         &in_ports[in_idx],
         "push3-probe-listen",
         move |_stamp_us, msg, ()| {
+            // Push 3 emits 0xFE Active Sensing every ~270 ms; hide by default for clean captures.
+            if !show_active_sensing && msg == [0xFE] {
+                return;
+            }
             let elapsed_ms = start.elapsed().as_millis();
             let raw_hex = format_hex(msg);
             let summary = format_midi_summary(msg);

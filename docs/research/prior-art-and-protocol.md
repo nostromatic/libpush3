@@ -56,9 +56,9 @@ A comprehensive search of GitHub, VCV Rack community forums, Ableton documentati
 | **Display Resolution** | `960 × 160` pixels | **Verified** | Native hardware LCD dimensions. |
 | **Pixel Format** | 16-bit `BGR565` (little-endian: `5B 6G 5R`) | **Verified** | Exact bit layout to double-check in M0 probe (RGB565 vs BGR565 channel order). |
 | **Row Stride** | `2048` bytes/line (`1920` px bytes + `128` padding bytes) | **Verified** | `160 × 2048 = 327,680` bytes per full frame (`640 × 512`-byte USB bulk packets). |
-| **Frame Header** | 16 bytes starting with magic bytes (`FF CC AA 88` or `EF CD AB 89` + 12 zero bytes) | **Verify in M0** | Official Push 2 spec lists `FF CC AA 88` (some community docs mention `EF CD AB 89`—**must verify on real Push 3 hardware in M0**; never send unverified headers blindly). |
-| **Pixel Data XOR Mask** | Repeating 4-byte pattern `0xE7, 0xF3, 0xE7, 0xFF` (`0xFFE7F3E7` LE) | **Verified** | Applied to pixel payload bytes before USB transfer to prevent static USB signaling artifacts. |
-| **USB Bulk Endpoint** | Interface `0` (`MI_00`), Bulk OUT endpoint `0x01` | **Interface 0 verified on HW** (verify endpoint `0x01` in M0) | Confirmed via Windows PnP on Push 3: `MI_00` = `Ableton Push 3 Display` (`WINUSB`), `MI_01` = Audio (`AbletonAudio`), `MI_04` = MIDI (`usbaudio`), `MI_06` = `xPort` (unused). |
+| **Frame Header** | **16-byte discrete USB bulk short packet**: `FF CC AA 88` + 12 zero bytes | **VERIFIED ON HW** | **Critical framing detail verified in M0:** Must be flushed as its own separate 16-byte USB bulk OUT transfer before the 327,680-byte pixel payload; coalescing with payload causes Push 3 to ignore frames. |
+| **Pixel Data XOR Mask** | Repeating 4-byte pattern `0xE7, 0xF3, 0xE7, 0xFF` (`0xFFE7F3E7` LE) | **VERIFIED ON HW** | Confirmed live on Push 3 Controller at **58.8 fps** via pure-Rust `nusb` WinUSB (zero `libusb`, zero Zadig). |
+| **USB Bulk Endpoint** | Interface `0` (`MI_00`), Bulk OUT endpoint `0x01` (`max_packet=512`) | **VERIFIED ON HW** | Confirmed via `nusb` on Push 3 (`VID 0x2982`, `PID 0x1969`, Firmware `v1.0 build 91`): `MI_00` = Display (`WINUSB`, EP `0x01` OUT / `0x81` IN), `MI_01..03` = Audio, `MI_04..05` = MIDI (`Ableton Push 3 MIDI` / `MIDIIN2` / `MIDIIN3`), `MI_06` = `xPort`. |
 | **Frame Keepalive** | Continuous stream up to 60 fps; hardware blanks/reverts after ~2 s timeout without frames | **Verified** | Requires background frame pacer thread sending frames (or periodic keepalive refresh). |
 
 ### 2.2 Windows Driver & OS Coexistence Analysis
