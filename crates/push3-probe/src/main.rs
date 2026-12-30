@@ -8,6 +8,7 @@
 //! - `clear-leds`: Turn off all button and pad LEDs cleanly.
 //! - `ui-demo`: Stream interactive `push3-ui` screens onto the physical Push 3 LCD at 60 fps.
 
+mod lab;
 mod midi_io;
 mod patterns;
 
@@ -112,6 +113,34 @@ enum Commands {
         #[arg(long, default_value_t = 20)]
         seconds: u64,
     },
+
+    /// Test B: 5-column 1:1 physical pixel & font sharpness lab on Push 3 LCD.
+    Sharpness {
+        /// Duration in seconds to hold the sharpness comparison screen.
+        #[arg(long, default_value_t = 20)]
+        seconds: u64,
+    },
+
+    /// Test C: Guided verification of LCD/LED brightness, native Pulse/Blink animations, and custom RGB palette.
+    HwVerify,
+
+    /// Test D: Interactive MPE `0x26` cross-pad glide sweep & live X/Y/Z monitor.
+    MpeSweep {
+        /// Duration in seconds to run the interactive MPE sweep.
+        #[arg(long, default_value_t = 25)]
+        seconds: u64,
+
+        /// Optional text log file for captured MPE events.
+        #[arg(long)]
+        save: Option<PathBuf>,
+    },
+
+    /// Test E: Monitor USB-C hotplug disconnect/reconnect and Ableton Live `DeviceBusy` detection.
+    Hotplug {
+        /// Duration in seconds to monitor connection state.
+        #[arg(long, default_value_t = 25)]
+        seconds: u64,
+    },
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -155,6 +184,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(())
         }
         Commands::UiDemo { seconds } => run_ui_demo(seconds),
+        Commands::Sharpness { seconds } => lab::run_sharpness_lab(seconds),
+        Commands::HwVerify => lab::run_hw_verify(),
+        Commands::MpeSweep { seconds, save } => lab::run_mpe_sweep(seconds, save.as_deref()),
+        Commands::Hotplug { seconds } => {
+            lab::run_hotplug_probe(seconds);
+            Ok(())
+        }
     }
 }
 

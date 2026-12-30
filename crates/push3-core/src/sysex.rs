@@ -89,10 +89,30 @@ pub fn set_aftertouch_mode(mode: AftertouchMode) -> Vec<u8> {
     build_ableton_sysex(0x1E, &[mode as u8])
 }
 
+/// Push 3 per-pad MPE pitch bend axis (`Command 0x26 07 08 <mode> 00`), empirically verified in M1.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+pub enum MpeBendMode {
+    /// Per-pad pitch bend disabled (`0x00`).
+    Off = 0x00,
+    /// Vertical / Y-axis pitch bend (`0x01`).
+    Vertical = 0x01,
+    /// Horizontal / X-axis cross-pad pitch bend (`0x02`, ±48 semitones = `170.67` raw steps/pad).
+    Horizontal = 0x02,
+}
+
+/// Builds Push 3 `Set Per-Pad MPE Pitch Bend Mode` (`0x26 07 08 <mode> 00`).
+pub fn set_mpe_bend_mode(mode: MpeBendMode) -> Vec<u8> {
+    build_ableton_sysex(0x26, &[0x07, 0x08, mode as u8, 0x00])
+}
+
 /// Builds Push 3 `Set Per-Pad Pitch Bend (MPE X-Axis)` (`0x26 07 08 <02|00> 00`).
 pub fn set_per_pad_pitch_bend(enabled: bool) -> Vec<u8> {
-    let flag = if enabled { 0x02 } else { 0x00 };
-    build_ableton_sysex(0x26, &[0x07, 0x08, flag, 0x00])
+    set_mpe_bend_mode(if enabled {
+        MpeBendMode::Horizontal
+    } else {
+        MpeBendMode::Off
+    })
 }
 
 /// Builds `Set Display Brightness` (`0x08 <lsb 7-bit> <msb 7-bit>`, range `0..=255`).

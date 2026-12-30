@@ -7,6 +7,7 @@
 
 pub mod canvas;
 pub mod demo;
+pub mod pixel_font;
 pub mod theme;
 pub mod widgets;
 

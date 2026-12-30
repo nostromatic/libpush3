@@ -10,7 +10,9 @@ use crate::constants::RGBA_FRAME_BYTES;
 use crate::controls::{Push3Event, decode_midi_event};
 use crate::display::DisplayWireFrame;
 use crate::error::Push3Error;
-use crate::led::{LedSurface, set_led_brightness_sysex};
+use crate::led::{
+    LedSurface, Rgb8, reapply_palette_sysex, set_led_brightness_sysex, set_palette_entry_sysex,
+};
 use crate::mpe::MpeTracker;
 use crate::sysex::{
     AftertouchMode, MidiMode, set_aftertouch_mode, set_display_brightness, set_midi_mode,
@@ -265,6 +267,38 @@ impl Push3Session {
     /// Returns [`Push3Error::TransportIo`] if MIDI output fails.
     pub fn set_led_brightness(&mut self, brightness: u8) -> Result<(), Push3Error> {
         self.midi.send_midi(&set_led_brightness_sysex(brightness))
+    }
+
+    /// Programs a custom 24-bit RGB color into Push 3's hardware LED palette (`0..=127`, `SysEx 0x03`).
+    /// Call [`Self::reapply_palette`] after updating entries to make changes visible immediately.
+    ///
+    /// # Errors
+    /// Returns [`Push3Error::TransportIo`] if MIDI output fails.
+    pub fn set_palette_entry(
+        &mut self,
+        entry_index: u8,
+        rgb: Rgb8,
+        white: u8,
+    ) -> Result<(), Push3Error> {
+        self.midi
+            .send_midi(&set_palette_entry_sysex(entry_index, rgb, white))
+    }
+
+    /// Applies previously uploaded custom LED palette entries immediately (`SysEx 0x05`).
+    ///
+    /// # Errors
+    /// Returns [`Push3Error::TransportIo`] if MIDI output fails.
+    pub fn reapply_palette(&mut self) -> Result<(), Push3Error> {
+        self.midi.send_midi(&reapply_palette_sysex())
+    }
+
+    /// Sends a raw MIDI or `SysEx` message on Push 3's Live MIDI OUT port (e.g., MIDI Clock `0xF8`
+    /// or experimental `SysEx` probes).
+    ///
+    /// # Errors
+    /// Returns [`Push3Error::TransportIo`] if MIDI output fails.
+    pub fn send_raw_midi(&mut self, msg: &[u8]) -> Result<(), Push3Error> {
+        self.midi.send_midi(msg)
     }
 
     /// Returns the current display transport connection state.

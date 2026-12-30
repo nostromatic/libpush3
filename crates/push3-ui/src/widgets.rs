@@ -103,8 +103,12 @@ pub fn draw_header_bar(canvas: &mut Push3Canvas, theme: &Theme, slots: &[HeaderS
             x + 6.0,
             16.0,
             COLUMN_WIDTH - 12.0,
-            FontFace::Sans,
-            12.0,
+            if slot.active {
+                FontFace::PixelBold
+            } else {
+                FontFace::Pixel
+            },
+            10.0,
             TextAlign::Center,
             text_color,
         );
@@ -134,10 +138,14 @@ pub fn draw_footer_bar(canvas: &mut Push3Canvas, theme: &Theme, slots: &[FooterS
         canvas.draw_text(
             slot.label,
             x + 6.0,
-            152.0,
+            151.0,
             COLUMN_WIDTH - 12.0,
-            FontFace::Sans,
-            11.5,
+            if slot.active {
+                FontFace::PixelBold
+            } else {
+                FontFace::Pixel
+            },
+            10.0,
             TextAlign::Center,
             text_color,
         );
@@ -174,10 +182,14 @@ pub fn draw_rotary_dial(
     canvas.draw_text(
         spec.name,
         card_x + 6.0,
-        42.0,
+        41.0,
         card_w - 12.0,
-        FontFace::Sans,
-        12.5,
+        if spec.touched {
+            FontFace::PixelBold
+        } else {
+            FontFace::Pixel
+        },
+        10.0,
         TextAlign::Center,
         if spec.touched {
             theme.text_primary
@@ -217,10 +229,10 @@ pub fn draw_rotary_dial(
     canvas.draw_text(
         spec.value_text,
         card_x + 4.0,
-        126.0,
+        125.0,
         card_w - 8.0,
-        FontFace::Mono,
-        13.0,
+        FontFace::PixelBold,
+        10.0,
         TextAlign::Center,
         theme.text_primary,
     );
@@ -243,10 +255,10 @@ pub fn draw_scrollable_list(
     canvas.draw_text(
         title,
         x + 10.0,
-        y + 16.0,
+        y + 15.0,
         w - 20.0,
-        FontFace::Sans,
-        12.5,
+        FontFace::PixelBold,
+        10.0,
         TextAlign::Left,
         theme.accent,
     );
@@ -258,8 +270,8 @@ pub fn draw_scrollable_list(
             x + 10.0,
             y + 48.0,
             w - 20.0,
-            FontFace::Sans,
-            13.0,
+            FontFace::Pixel,
+            10.0,
             TextAlign::Center,
             theme.text_muted,
         );
@@ -300,20 +312,24 @@ pub fn draw_scrollable_list(
         canvas.draw_text(
             item.title,
             x + 14.0,
-            ry + 13.5,
+            ry + 13.0,
             w - 110.0,
-            FontFace::Sans,
-            12.5,
+            if is_sel {
+                FontFace::PixelBold
+            } else {
+                FontFace::Pixel
+            },
+            10.0,
             TextAlign::Left,
             title_col,
         );
         canvas.draw_text(
             item.badge,
             x + w - 96.0,
-            ry + 13.5,
+            ry + 13.0,
             78.0,
-            FontFace::Mono,
-            11.0,
+            FontFace::Pixel,
+            10.0,
             TextAlign::Right,
             theme.text_muted,
         );
@@ -372,10 +388,10 @@ pub fn draw_waveform_scope(
     canvas.draw_text(
         label,
         x + 8.0,
-        y + 14.0,
+        y + 13.0,
         w - 16.0,
-        FontFace::Mono,
-        11.0,
+        FontFace::Pixel,
+        10.0,
         TextAlign::Left,
         theme.text_muted,
     );
@@ -460,20 +476,20 @@ pub fn draw_toast(canvas: &mut Push3Canvas, theme: &Theme, title: &str, subtitle
     canvas.draw_text(
         title,
         x + 12.0,
-        y + 24.0,
+        y + 26.0,
         w - 24.0,
-        FontFace::Sans,
-        15.0,
+        FontFace::Pixel,
+        16.0,
         TextAlign::Center,
         theme.text_primary,
     );
     canvas.draw_text(
         subtitle,
         x + 12.0,
-        y + 44.0,
+        y + 46.0,
         w - 24.0,
-        FontFace::Mono,
-        12.0,
+        FontFace::PixelBold,
+        10.0,
         TextAlign::Center,
         theme.accent,
     );

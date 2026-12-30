@@ -10,17 +10,22 @@ use fontdue::{Font, FontSettings, Metrics};
 use push3_core::constants::{DISPLAY_HEIGHT, DISPLAY_WIDTH};
 use tiny_skia::{FillRule, LineCap, LineJoin, Paint, PathBuilder, Pixmap, Rect, Stroke, Transform};
 
+use crate::pixel_font::{CELL_WIDTH, draw_pixel_text_into_pixmap, measure_pixel_text};
 use crate::theme::Color;
 
 static FONT_SANS_BYTES: &[u8] = include_bytes!("../assets/fonts/Nunito-Bold.ttf");
 static FONT_MONO_BYTES: &[u8] = include_bytes!("../assets/fonts/ShareTechMono-Regular.ttf");
 
-/// Embedded open-source typeface selector (SIL OFL 1.1).
+/// Embedded open-source typeface selector (SIL OFL 1.1 vector + built-in 1:1 crisp pixel font).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum FontFace {
-    /// Clean geometric sans-serif (`Nunito Bold`) for titles, labels, and tabs.
+    /// Razor-sharp 1:1 pixel-exact bitmap font (`5x9` with descenders, zero AA blur) — default for Push 3 LCD.
+    Pixel,
+    /// Bold 1:1 pixel-exact bitmap font (2px horizontal stems, zero AA blur) for active tabs & values.
+    PixelBold,
+    /// Clean geometric sans-serif (`Nunito Bold`, anti-aliased) for large `>= 16px` headings.
     Sans,
-    /// Crisp monospace (`Share Tech Mono`) for live numeric parameter readouts (`440.0 Hz`, `-6.2 dB`).
+    /// Monospace (`Share Tech Mono`, anti-aliased) for large vector readouts.
     Mono,
 }
 
@@ -239,22 +244,41 @@ impl Push3Canvas {
             .stroke_path(&path, &paint, &stroke, Transform::identity(), None);
     }
 
-    fn font(&self, face: FontFace) -> &Font {
+    fn vector_font(&self, face: FontFace) -> Option<&Font> {
         match face {
-            FontFace::Sans => &self.font_sans,
-            FontFace::Mono => &self.font_mono,
+            FontFace::Sans => Some(&self.font_sans),
+            FontFace::Mono => Some(&self.font_mono),
+            FontFace::Pixel | FontFace::PixelBold => None,
         }
+    }
+
+    const fn pixel_scale(size_px: f32) -> usize {
+        if size_px >= 15.0 { 2 } else { 1 }
     }
 
     /// Measures pixel width of a string at the given font face and pixel size.
     pub fn measure_text(&self, text: &str, face: FontFace, size_px: f32) -> f32 {
-        let font = self.font(face);
-        text.chars()
-            .map(|ch| font.metrics(ch, size_px).advance_width)
-            .sum()
+        match face {
+            FontFace::Pixel | FontFace::PixelBold => {
+                let scale = Self::pixel_scale(size_px);
+                let bold = face == FontFace::PixelBold;
+                #[allow(clippy::cast_precision_loss)]
+                {
+                    measure_pixel_text(text, scale, bold) as f32
+                }
+            }
+            FontFace::Sans | FontFace::Mono => {
+                let Some(font) = self.vector_font(face) else {
+                    return 0.0;
+                };
+                text.chars()
+                    .map(|ch| font.metrics(ch, size_px).advance_width)
+                    .sum()
+            }
+        }
     }
 
-    /// Draws crisp anti-aliased text aligned inside `[x, x + max_width]` with automatic truncation.
+    /// Draws text aligned inside `[x, x + max_width]` with automatic ellipsis truncation.
     /// `baseline_y` is the typographic baseline in pixels from the top of the `960x160` screen.
     #[allow(clippy::too_many_arguments)]
     pub fn draw_text(
@@ -277,6 +301,21 @@ impl Push3Canvas {
             TextAlign::Right => x + (max_width - text_w),
         };
 
+        if matches!(face, FontFace::Pixel | FontFace::PixelBold) {
+            let scale = Self::pixel_scale(size_px);
+            let bold = face == FontFace::PixelBold;
+            draw_pixel_text_into_pixmap(
+                self.pixmap.data_mut(),
+                &display_str,
+                pen_x.round() as i32,
+                baseline_y.round() as i32,
+                scale,
+                bold,
+                color,
+            );
+            return;
+        }
+
         #[allow(clippy::cast_sign_loss)]
         let px_tenths = (size_px.max(1.0) * 10.0).round() as u16;
 
@@ -287,8 +326,8 @@ impl Push3Canvas {
                 px_tenths,
             };
             let font = match face {
-                FontFace::Sans => &self.font_sans,
                 FontFace::Mono => &self.font_mono,
+                FontFace::Sans | FontFace::Pixel | FontFace::PixelBold => &self.font_sans,
             };
             let (metrics, bitmap) = self
                 .glyph_cache
@@ -326,14 +365,32 @@ impl Push3Canvas {
         let ell_w = self.measure_text(ellipsis, face, size_px);
         let mut out = String::new();
         let mut acc = 0.0f32;
-        let font = self.font(face);
-        for ch in text.chars() {
-            let adv = font.metrics(ch, size_px).advance_width;
-            if acc + adv + ell_w > max_width {
-                break;
+        match face {
+            FontFace::Pixel | FontFace::PixelBold => {
+                let scale = Self::pixel_scale(size_px);
+                let bold = face == FontFace::PixelBold;
+                #[allow(clippy::cast_precision_loss)]
+                let char_adv = ((CELL_WIDTH + usize::from(bold)) * scale) as f32;
+                for ch in text.chars() {
+                    if acc + char_adv + ell_w > max_width {
+                        break;
+                    }
+                    out.push(ch);
+                    acc += char_adv;
+                }
             }
-            out.push(ch);
-            acc += adv;
+            FontFace::Sans | FontFace::Mono => {
+                if let Some(font) = self.vector_font(face) {
+                    for ch in text.chars() {
+                        let adv = font.metrics(ch, size_px).advance_width;
+                        if acc + adv + ell_w > max_width {
+                            break;
+                        }
+                        out.push(ch);
+                        acc += adv;
+                    }
+                }
+            }
         }
         out.push_str(ellipsis);
         out

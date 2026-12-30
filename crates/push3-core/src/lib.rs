@@ -53,7 +53,7 @@ pub use error::Push3Error;
 pub use led::{LedAnimation, LedColor, LedSurface, Rgb8};
 pub use mpe::{MpeTracker, MpeVoice};
 pub use session::{Push3Session, SessionConfig};
-pub use sysex::{AftertouchMode, MidiMode, Push3SysExMessage, parse_sysex};
+pub use sysex::{AftertouchMode, MidiMode, MpeBendMode, Push3SysExMessage, parse_sysex};
 pub use transport::{
     ConnectionState, DisplayTransport, MidiTransport, SimulatorDisplay, SimulatorHandle,
     SimulatorMidi,

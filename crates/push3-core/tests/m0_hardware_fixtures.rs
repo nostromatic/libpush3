@@ -200,3 +200,34 @@ fn verified_71_button_fixture_matches_push3_button_enum_one_to_one() {
         );
     }
 }
+
+#[test]
+fn replay_m1_mpe_cross_pad_glide_verifies_48_semitone_scaling() {
+    let content = std::fs::read_to_string(fixture_path("m1-mpe-glide-capture.jsonl")).unwrap();
+    let mut tracker = MpeTracker::new();
+    let mut min_bend_semitones = 0.0f32;
+    let mut max_polyphony = 0usize;
+
+    for line in content.lines() {
+        let rec: CapturedRecord = serde_json::from_str(line).unwrap();
+        let ev = decode_midi_event(&rec.bytes)
+            .unwrap_or_else(|| panic!("Unrecognized M1 glide message: {:02X?}", rec.bytes));
+        tracker.handle_event(&ev);
+        max_polyphony = max_polyphony.max(tracker.active_voices().count());
+        if let Push3Event::MpePitchBend { normalized, .. } = ev {
+            min_bend_semitones = min_bend_semitones.min(normalized * 48.0);
+        }
+    }
+
+    // Verified on Push 3 hardware: gliding 2 pads left produces raw=7851 (-2.00 semitones at +/-48 st range)
+    assert!(
+        min_bend_semitones < -1.9 && min_bend_semitones > -2.1,
+        "expected ~-2.0 semitone horizontal glide in M1 fixture, got {min_bend_semitones:.2}"
+    );
+    assert!(max_polyphony >= 1);
+    assert_eq!(
+        tracker.active_voices().count(),
+        0,
+        "expected all glide voices cleanly released at end of capture"
+    );
+}

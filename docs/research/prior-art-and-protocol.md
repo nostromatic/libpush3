@@ -146,3 +146,24 @@ All hardware unknowns were empirically captured and verified against a physical 
 5. **All 71 Physical Buttons (100% Verified in `m0-push3-buttons-verified.json`):**
    - Key Push 3 deltas vs Push 2: `CC 32` (`Add`), `CC 33` (`Swap`), `CC 34` (`SessionOverview` — verify icon vs `CC 51` `Session`), `CC 35` (`Convert`), `CC 65` (`Capture`), `CC 80` (`Sets`), `CC 81` (`Learn`), `CC 82` (`Save`), `CC 83` (`Lock`), `CC 91` (`Session D-Pad Center`), `CC 92` (`New`, moved from `CC 87`), `CC 43..=36` (Scene buttons top-to-bottom).
    - *(Minor note: `CC 34` and `CC 51` were both initially typed as `"Session"` — confirm `CC 34`'s exact physical icon vs `CC 51` if distinct.)*
+
+---
+
+## 7. Empirically Verified Hardware Results — Milestone M1 Lab (Tests A–E)
+
+Verified on physical **Ableton Push 3 Controller** (Serial `37908333`, Firmware `v1.0 build 91`, Windows 11 `WinUSB`):
+
+1. **Display 1:1 Physical Pixel Mapping (`push3-probe sharpness`):**
+   - 1 px alternating vertical lines, 1 px horizontal lines, and 1 px checkerboard render **razor-sharp** with zero scaling moiré — confirming native 1:1 `960×160` physical pixel mapping.
+   - Because `fontdue` is unhinted and Push 3 uses `BGR565`, small anti-aliased vector text (`11–13 px`) looks soft on the LCD; `push3-ui` therefore defaults to a **1:1 hard-pixel bitmap font (`FontFace::Pixel` / `PixelBold`)** for text while retaining smooth `tiny-skia` anti-aliasing for vector dials, needles, waveforms, and rounded surfaces.
+2. **MPE Cross-Pad Glide & Exact Pitch-Bend Scaling (`tests/fixtures/m1-mpe-glide-capture.jsonl` & `push3-probe mpe-sweep`):**
+   - **Horizontal glide (`0x26 07 08 02 00` — `MpeBendMode::Horizontal`):** Gliding smoothly across adjacent horizontal pads stays locked to **1 MPE channel** without retriggering neighbor pads. Full-scale pitch bend equals **±48 semitones** (`170.67` raw 14-bit steps = **1.00 semitone = 1 pad**; e.g., 2 pads left = `raw 7851` = `-2.00 st`). In `vcv-push3`, `1V/Oct` bend is therefore `normalized * 4.0 V`.
+   - **Vertical glide (`0x26 07 08 01 00` — `MpeBendMode::Vertical`):** Maps pitch bend to vertical Y-axis movement instead of horizontal X cross-pad gliding; `0x26 07 08 00 00` (`MpeBendMode::Off`) disables per-pad pitch bend.
+   - **Vertical row crossings:** Sliding vertically across pad rows always releases the source pad and triggers the adjacent row's pad (because vertical axis is MPE Y-Slide `CC 74`, not cross-pad pitch).
+3. **Brightness, Hardware Animations & Custom 24-bit RGB Palette (`push3-probe hw-verify`):**
+   - **LCD Backlight (`SysEx 0x08`):** Smooth dimming `255 → 15 → 255` verified.
+   - **LED Brightness (`SysEx 0x06`):** Smooth dimming `127 → 7 → 127` verified.
+   - **Hardware LED Animations (`LedAnimation::Pulse*` / `Blink*` on MIDI ch `1..15`):** Verified on Push 3 pads (`Row 0 = Solid`, `Rows 1..3 = Pulse/Blink`).
+   - **Custom 24-bit RGB Palette (`SysEx 0x03` + `0x05` Reapply):** Verified uploading arbitrary RGB colors into palette slots `100..107`.
+4. **USB-C Hotplug & Reconnect Recovery (`push3-probe hotplug`):**
+   - Verified cleanly across multiple unplug/replug cycles **both with external PSU and USB-bus-powered** — immediate `DISCONNECTED` detection, graceful handling of Windows `WinUSB` interface re-enumeration, and automatic `RECONNECTED` 60 fps LCD recovery with zero hangs or crashes.
