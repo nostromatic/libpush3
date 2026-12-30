@@ -1,0 +1,17 @@
+[package]
+name = "push3-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Core Ableton Push 3 Controller protocol, display wire encoder, and MIDI/SysEx/MPE codecs."
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

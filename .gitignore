@@ -1,0 +1,23 @@
+# Rust / Cargo
+/target/
+**/target/
+Cargo.lock
+
+# Golden image diffs & local test artifacts
+/tests/golden-diffs/
+**/*.profraw
+**/*.profdata
+
+# C/C++ / Max External build outputs (bridges/ableton-m4l)
+/bridges/ableton-m4l/build/
+**/*.mxe64
+**/*.mxo
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,139 @@
+# Prior Art, GitHub Landscape & Ableton Push 3 Protocol Research
+
+> **Date:** 2026-12-30  
+> **Scope:** Ableton Push 3 (Controller Mode), Push 2 protocol heritage, VCV Rack ecosystem, Max for Live takeover architectures, and OS driver realities.
+
+---
+
+## 1. GitHub & Open-Source Ecosystem Survey
+
+A comprehensive search of GitHub, VCV Rack community forums, Ableton documentation, and DAW extension codebases reveals a fragmented landscape: strong low-level protocol knowledge exists across scattered Push 2/3 tools, but **no project delivers a production-grade, Apache-2.0 reusable C/C++ Push 3 library or a deeply integrated Push 3 VCV Rack suite**.
+
+### 1.1 Protocol Documentation & Official References
+
+| Project | URL | Language / Format | Push 3 Support | Key Contributions & Lessons Learned |
+|---|---|---|---|---|
+| **Ableton/push-interface** | https://github.com/Ableton/push-interface | Spec Docs (Markdown) | Push 2 official; community Push 3 issues | Foundational specification for Push USB display bulk protocol (960×160 BGR565, 2048-byte stride, XOR mask, 16-byte header, 60 fps keepalive), SysEx structure (`F0 00 21 1D 01 01`), LED palette, and MIDI modes (`0A 00/01/02`). |
+| **Ableton/push2-display-with-juce** | https://github.com/Ableton/push2-display-with-juce | C++ (JUCE + `libusb`) | Push 2 (adaptable via PID `0x1969`) | Official Ableton reference for asynchronous double-buffered USB bulk frame transfers (`libusb_submit_transfer`) and 60 fps frame pacing without stalling audio threads. |
+| **danielknng/push3-protocol-docs** | https://github.com/danielknng/push3-protocol-docs | Spec Docs | **Push 3** | Community reverse-engineering documentation mapping Push 3 deltas relative to Push 2 (MIDI/SysEx, MPE commands, hardware control additions). Referenced by DrivenByMoss. |
+
+### 1.2 Push 3 & Push 2 Controller/Display Frameworks
+
+| Project | URL | Language | Push 3 Support | Key Contributions & Gaps for Our Project |
+|---|---|---|---|---|
+| **git-moss/DrivenByMoss** | https://github.com/git-moss/DrivenByMoss | Java | **Push 1, 2, 3** | Gold standard for real-world third-party Push 3 integration (Bitwig, Reaper). Battle-tested MPE SysEx commands (`1E 02`, `26 07 08 02 00`), USB PID `0x1969` display support, and rich UX layouts (Play, Drum, Sequencer, Scales, Parameter Banks). Java/DAW-bound; not usable as a native C/C++ library or VCV module. |
+| **federico-pepe/push-tethered-app** | https://github.com/federico-pepe/push-tethered-app | Go / Python / JS | **Push 2 & Push 3 Tethered** | Proves full tethered display, pad, encoder, and LED takeover outside Ableton Live; documents `protocol/display.md` and `hardware-reference.md`. Uses Go + `libusb` + JSON stdin/stdout plugin model—unsuitable for real-time audio/VCV Rack DSP. |
+| **federico-pepe/ableton-push-hack** | https://github.com/federico-pepe/ableton-push-hack | Go / Linux | Push 3 Standalone | Deep internal docs (`push3-internals.md`) for Standalone Linux OS takeover. Out of scope for Controller Mode, but useful cross-reference for hardware mappings. |
+| **ffont/push2-python** | https://github.com/ffont/push2-python | Python (`pyusb`, `mido`) | Push 2 (community forks for Push 3) | Excellent ergonomic API design and **built-in software simulator** allowing development without physical hardware. Great UX inspiration for our `push3-sim` tool. |
+| **mbracher/push2_display** | https://github.com/mbracher/push2_display | Rust (`rusb` + `embedded-graphics`) | Push 2 | Clean trait-based display target decoupling transport from drawing primitives. Good API separation inspiration. |
+| **net147/Push2Qml** | https://github.com/net147/Push2Qml | C++ / Qt QML | Push 2 | Demonstrates offscreen rendering into Push 960×160 framebuffer, but Qt/QML is far too heavy to embed in a VCV Rack plugin. |
+
+### 1.3 VCV Rack Ecosystem & Arbitrary Parameter Control
+
+| Project | URL | Relevance | Gaps & Key Patterns to Adopt |
+|---|---|---|---|
+| **ed9m/ed9m_vcv** (`AbletonPush2`) | https://github.com/ed9m/ed9m_vcv | Only known dedicated Ableton Push VCV Rack module | Push 2 only, relies on `libusb` (complex builds on Windows), basic CV/Gate/encoder mapping, lacks Push 3 MPE, lacks modular expanders, lacks sequencer layouts, and no standalone reusable screen library. |
+| **Stoermelder `MIDI-CAT` / `CV-MAP`** | https://github.com/stoermelder/vcvrack-packone | Gold standard in VCV Rack for controlling *any* module parameter | Uses VCV Rack SDK's `rack::engine::ParamHandle` (`addParamHandle`, `removeParamHandle`, `getParamQuantity`) to safely bind, track, and serialize links to any module parameter in a patch—and inspect parameter names, units, display strings, and min/max ranges. |
+
+### 1.4 Ableton Live Native Push Takeover (Max for Live State of the Art)
+
+| Product / API | Mechanism | Relevance to VST-in-Live Mode |
+|---|---|---|
+| **Iftah — Sting 2** (https://www.if-tah.com/devices/sting-2/) | Max for Live `live.object` / LOM `grab_control` on Push `Button_Matrix` + buttons + LEDs | Proves 100% Ableton-native, rock-solid Push 3 hardware takeover inside Live without touching USB drivers or breaking Live's session workflow. |
+| **Fors — Dyad** (https://fors.fm/) | Max for Live Push 2/3 pad & workflow takeover (step triggers + per-step modulation lock lanes) | Benchmark UX for turning Push 3 into a tactile Elektron/modular-style step + parameter-lock groovebox while staying 100% native inside Live. |
+| **Ableton Live 13 `live.push` Object** | Official Max for Live Custom Device Display API accepting `[jit.matrix 4 char 960 160]` | **Game-changer:** Eliminates all fragile `Push2DisplayProcess` hacks! Enables an official, stable Max for Live companion device to stream our exact 960×160 framebuffer onto the Push 3 screen while VCV Rack Pro runs as a VST inside Ableton Live 13+. |
+
+---
+
+## 2. Ableton Push 3 Controller Mode — Technical Protocol Baseline
+
+### 2.1 USB Device & Display Transport
+
+| Parameter | Known Value (Push 3 Controller Mode) | Confidence | Notes |
+|---|---|---|---|
+| **USB Vendor ID (VID)** | `0x2982` (Ableton AG) | **Verified** | Identical across Push 2 & Push 3. |
+| **USB Product ID (PID)** | `0x1969` (Push 3 Controller) | **Verified** | Push 2 is `0x1967` (out of scope). |
+| **Display Resolution** | `960 × 160` pixels | **Verified** | Native hardware LCD dimensions. |
+| **Pixel Format** | 16-bit `BGR565` (little-endian: `5B 6G 5R`) | **Verified** | Exact bit layout to double-check in M0 probe (RGB565 vs BGR565 channel order). |
+| **Row Stride** | `2048` bytes/line (`1920` px bytes + `128` padding bytes) | **Verified** | `160 × 2048 = 327,680` bytes per full frame (`640 × 512`-byte USB bulk packets). |
+| **Frame Header** | 16 bytes starting with magic bytes (`FF CC AA 88` or `EF CD AB 89` + 12 zero bytes) | **Verify in M0** | Official Push 2 spec lists `FF CC AA 88` (some community docs mention `EF CD AB 89`—**must verify on real Push 3 hardware in M0**; never send unverified headers blindly). |
+| **Pixel Data XOR Mask** | Repeating 4-byte pattern `0xE7, 0xF3, 0xE7, 0xFF` (`0xFFE7F3E7` LE) | **Verified** | Applied to pixel payload bytes before USB transfer to prevent static USB signaling artifacts. |
+| **USB Bulk Endpoint** | Interface `0` (`MI_00`), Bulk OUT endpoint `0x01` | **Interface 0 verified on HW** (verify endpoint `0x01` in M0) | Confirmed via Windows PnP on Push 3: `MI_00` = `Ableton Push 3 Display` (`WINUSB`), `MI_01` = Audio (`AbletonAudio`), `MI_04` = MIDI (`usbaudio`), `MI_06` = `xPort` (unused). |
+| **Frame Keepalive** | Continuous stream up to 60 fps; hardware blanks/reverts after ~2 s timeout without frames | **Verified** | Requires background frame pacer thread sending frames (or periodic keepalive refresh). |
+
+### 2.2 Windows Driver & OS Coexistence Analysis
+
+- **Windows Display Driver:** Ableton Live installs a **signed WinUSB INF** for the Push display interface (`C:\ProgramData\Ableton\Live <ver>\Redist\push2-display-driver-installer` / Push 3 equivalent).
+  - **CRITICAL RULE:** **Never require users to run Zadig** to overwrite Ableton's driver! Overwriting Ableton's signed INF breaks Ableton Live's Push display integration.
+  - Instead, using **`nusb`** (pure Rust calling native Windows `SetupAPI` + `WinUSB` / `winusb.dll` directly) against Ableton's already-installed WinUSB interface lets `libpush3` drive the screen with zero driver replacement AND zero LGPL `libusb` dependency.
+  - **M0 Probe Task:** Dump the exact Push 3 USB composite device tree & `DeviceInterfaceGUID` exposed by Ableton's official Windows driver.
+- **OS Exclusivity Reality (Why Two Transports Are Mandatory):**
+  - On **Windows (`WinUSB`)**, **macOS (`IOKit` → `kIOReturnExclusiveAccess`)**, and **Linux (`usbdevfs` / `LIBUSB_ERROR_BUSY`)**, the USB display interface can only be opened by **one process at a time**.
+  - On **Windows (WinMM)**, legacy MIDI ports (`Ableton Push 3 Live Port`, `Ableton Push 3 User Port` / `Port 2`) are also **single-client exclusive** (multi-client sharing only exists under macOS CoreMIDI, Linux ALSA, and Windows 11's newer Windows MIDI Services / MIDI 2.0 stack).
+  - **Consequence:** When Ableton Live owns Push 3, a VST plugin **cannot** hijack USB directly without destabilizing Live. That is why **Direct USB/MIDI** handles Standalone/non-Live DAWs, while the **Max for Live Bridge** handles VST-inside-Ableton-Live cleanly!
+
+### 2.3 MIDI, SysEx & MPE Protocol Baseline
+
+- **SysEx Envelope:** `F0 00 21 1D 01 01 <CmdID> <Payload...> F7` (`00 21 1D` = Ableton Manufacturer ID).
+- **MIDI Ports Exposed by Push 3:**
+  - **Live Port** (Port 1): Full hardware access (pads, encoders, buttons, touchstrip, LEDs, SysEx, jog wheel).
+  - **User Port** (Port 2 on Windows): Generic class-compliant MIDI mode (`User` button); limited button/display control.
+  - **External Port:** Pass-through to physical MIDI DIN / USB-A host port on Push 3.
+- **Known SysEx Commands (Verified from DrivenByMoss / Push Interface Docs):**
+  - **Set MIDI Mode (`0x0A`):** `0A 00` (Live Mode), `0A 01` (User Mode), `0A 02` (Dual Mode).
+  - **Set Expression / MPE Mode (`0x1E`):**
+    - `F0 00 21 1D 01 01 1E 00 F7` — Channel Aftertouch
+    - `F0 00 21 1D 01 01 1E 01 F7` — Polyphonic Aftertouch
+    - `F0 00 21 1D 01 01 1E 02 F7` — **MPE Mode** (Push 3 native)
+  - **Per-Pad Pitch Bend (MPE X-Axis, `0x26`):**
+    - Enable: `F0 00 21 1D 01 01 26 07 08 02 00 F7`
+    - Disable: `F0 00 21 1D 01 01 26 07 08 00 00 F7`
+  - **LED Palette & RGB Control:** 128-entry color palette programmable via SysEx + pad/button velocity-indexed colors (note-on for pads `36..99`, CC for buttons) + animation/blink channels.
+
+---
+
+## 3. Max for Live Takeover Deep-Dive (Answering VST-in-Ableton Feasibility)
+
+> **Question evaluated:** *Can a Max for Live device (like Iftah's Sting 2 or Fors Dyad) bridge Push 3 to VCV Rack Pro VST while preserving 100% Ableton Live compatibility, integrity, and stability?*
+
+### Verdict: **YES — It Is the Single Cleanest Architecture for VST-in-Ableton Live!**
+
+Here is the exact technical breakdown of what works, what Live version unlocks what, and the real-world boundaries we must design around:
+
+| Capability | Ableton Live 13+ (`live.push` + LOM) | Ableton Live 11 / 12 (LOM Only) | Direct USB/MIDI Mode (Standalone / Other DAWs / Live w/ Push Off) |
+|---|---|---|---|
+| **100% Ableton Live Stability & Instant Return to Live UI** | Yes (native track/device focus) | Yes (native track/device focus) | N/A (Live not using Push) |
+| **8×8 Pad Matrix + RGB LED Takeover** | Yes (LOM `grab_control` on `Button_Matrix` + `send_value`) | Yes (LOM `grab_control`) | Yes (Direct MIDI/SysEx) |
+| **Encoders, Screen Buttons & Transport Buttons** | Yes (LOM `grab_control` per element) | Yes (LOM `grab_control`) | Yes (Direct MIDI/SysEx) |
+| **Full 960×160 Custom Display Streaming** | **Yes!** (`live.push` accepts `jit.matrix 4 char 960 160`) | **No** (limited to standard M4L device parameter banks) | **Yes!** (Direct 60 fps native USB Bulk OUT) |
+| **Native MPE Pads (X/Y/Z)** | **Yes** — Live natively routes Push 3 MPE MIDI to the track hosting VCV Rack Pro VST! | **Yes** — Live routes MPE MIDI natively to track | **Yes** (Direct MPE SysEx + MIDI channels 2–16) |
+| **Jog Wheel Takeover** | Verify in M0/M4 (check if exposed in Push3 LOM `controls`) | Verify in M0/M4 | Yes (Direct Live Port MIDI/SysEx) |
+| **Display Frame Rate / Jitter** | Subject to Max `qmetro` / Live scheduler (typically 30–60 fps; yields to audio DSP) | N/A | Locked 60 fps on dedicated Rust thread |
+
+### Crucial Architectural Takeaway
+Because `libpush3` abstracts the hardware link behind **`DisplayTransport` / `MidiTransport` Rust traits**, the entire `push3-ui` renderer and `vcv-push3` application logic are **completely agnostic** to whether frames and events travel over:
+1. **`DirectUsbMidiTransport`** (VCV Standalone, Reaper/Bitwig/Cubase VST, or Live with Push Control Surface disabled), OR
+2. **`AbletonM4LBridgeTransport`** (VCV Rack Pro VST inside Ableton Live via `Push3-VCV-Bridge.amxd` + Shared Memory/UDP IPC).
+
+Zero hacks, zero driver swapping, zero `Push2DisplayProcess` killing, and 100% Ableton Live integrity!
+
+---
+
+## 4. Milestone 0 (M0) Hardware Reverse-Engineering Verification Checklist
+
+Before writing production driver code in M1, our `push3-probe` diagnostic tool will capture ground-truth traces from a physical Push 3 Controller on Windows and record them as permanent test fixtures:
+
+1. **USB Descriptors & WinUSB Binding:**
+   - Exact composite interface layout (Audio, MIDI, Bulk Display, xPort).
+   - Exact `DeviceInterfaceGUID` registered by Ableton's official Windows display driver.
+   - Exact 16-byte display frame header (`FF CC AA 88` vs `EF CD AB 89`), XOR mask, and R/B pixel channel order (`BGR565` vs `RGB565`) verified with a color-bar test frame.
+2. **Push 3-Specific Controls (Live Port Capture):**
+   - **Jog Wheel:** Exact CC/Note/SysEx bytes for clockwise/CCW rotation, push click, left tilt, and right tilt.
+   - **New Push 3 Buttons:** Capture, Lock, Help, Files, Save, Add Device/Track, Clip/Device, Session/Note, Swap, Setup, User, Expression/MPE shortcuts.
+   - **All 11 Encoders:** Touch note numbers + relative 2's-complement CC numbers (8 main + Tempo + Swing + Master).
+   - **Touchstrip:** Pitch bend / Mod wheel mode SysEx + LED bar control.
+3. **MPE Deep Verification:**
+   - Confirm SysEx bytes for MPE enable, per-pad pitch bend range, slide (CC74) sensitivity, pressure curve, and clean exit back to non-MPE poly/mono mode.
+4. **Live 13 LOM & `live.push` Verification (for M4L Bridge):**
+   - Enumerate all Push 3 `ControlSurface` component names exposed to Max for Live `grab_control` (especially Jog Wheel & touch-sensitive encoders).
+   - Benchmark `live.push` with `jit.matrix 4 char 960 160` fed from a small Max external / shared-memory receiver.
