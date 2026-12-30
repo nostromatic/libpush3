@@ -15,5 +15,6 @@ clap.workspace = true
 midir.workspace = true
 nusb.workspace = true
 push3-core = { path = "../push3-core" }
+push3-ui = { path = "../push3-ui" }
 serde.workspace = true
 serde_json.workspace = true

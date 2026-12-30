@@ -18,35 +18,15 @@ pub fn pick_push3_live_port_index(
     names: &[String],
     override_substr: Option<&str>,
 ) -> Result<usize, String> {
-    if let Some(sub) = override_substr {
-        let needle = sub.to_ascii_lowercase();
-        return names
-            .iter()
-            .position(|n| n.to_ascii_lowercase().contains(&needle))
-            .ok_or_else(|| format!("No MIDI port matching '{sub}'"));
-    }
-
-    // Prefer Push 3 Live Port (exclude Windows MIDIIN2/MIDIOUT2/3, User, External ports).
-    if let Some(idx) = names.iter().position(|n| {
-        let lower = n.to_ascii_lowercase();
-        lower.contains("push 3")
-            && !lower.contains("user")
-            && !lower.contains("external")
-            && !lower.contains("midiin2")
-            && !lower.contains("midiout2")
-            && !lower.contains("midiin3")
-            && !lower.contains("midiout3")
-    }) {
-        return Ok(idx);
-    }
-
-    names
-        .iter()
-        .position(|n| n.to_ascii_lowercase().contains("push"))
-        .ok_or_else(|| {
-            "No Ableton Push 3 MIDI port found. Run `push3-probe info` to inspect ports."
-                .to_string()
-        })
+    push3_core::transport::pick_push3_live_port_index(names, override_substr).map_err(|_| {
+        override_substr.map_or_else(
+            || {
+                "No Ableton Push 3 MIDI port found. Run `push3-probe info` to inspect ports."
+                    .to_string()
+            },
+            |sub| format!("No MIDI port matching '{sub}'"),
+        )
+    })
 }
 
 /// Opens a `midir` MIDI input client and locates the Push 3 Live input port.

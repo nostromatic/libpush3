@@ -28,7 +28,13 @@ cargo run --release -p push3-probe -- display --seconds 5 --pattern bars
 # 3. Light up an 8x8 RGB rainbow across the pads
 cargo run --release -p push3-probe -- led-test
 
-# 4. Monitor live decoded MPE pads, Jog Wheel, encoders & buttons
+# 4. Stream the interactive 60 fps `push3-ui` showcase directly to your Push 3 LCD
+cargo run --release -p push3-probe -- ui-demo --seconds 20
+
+# 5. Or launch the desktop Push 3 simulator (no hardware required!)
+cargo run --release -p push3-sim
+
+# 6. Monitor live decoded MPE pads, Jog Wheel, encoders & buttons
 cargo run --release -p push3-probe -- midi --mpe --seconds 20
 ```
 
@@ -74,8 +80,8 @@ assert_eq!(bottom_left.to_note(), 36);
 | Milestone | Status | Deliverables |
 |---|---|---|
 | **M0 — Hardware Verification & Core Codecs** | **Done** | Verified 960×160 BGR565 + discrete 16-byte `FF CC AA 88` header (~60 fps via `nusb`), all 71 buttons, Jog Wheel, 10 encoders, touchstrip, multi-voice MPE, `push3-core` codecs + 2,442-event real HW fixture replay suite, `push3-probe` CLI. |
-| **M1 — Full Reusable Library & Simulator** | *Next* | `DisplayTransport`/`MidiTransport` traits, threaded 60 fps `DirectUsbMidiTransport` with keepalive & hotplug, LED dirty-diff engine, `push3-ui` headless CPU renderer (`tiny-skia` + `fontdue`) + golden PNG tests, `push3-ffi` C SDK (`push3.h`), `push3-sim` desktop simulator. |
-| **M2–M3 — Flagship VCV Rack Plugin** | *Planned* | Built in [`vcv-push3`](https://github.com/nostromatic/vcv-push3) (`Push3 Core` + `MPE` / `Seq` / `Matrix` expanders). |
+| **M1 — Full Reusable Library & Simulator** | **Done** | `DisplayTransport`/`MidiTransport` traits, threaded 60 fps `Push3Session` (`nusb` + `midir`) with keepalive watchdog, `LedSurface` dirty-diff engine, `MpeTracker` (with pre-NoteOn `CC 74` latching), `push3-ui` headless CPU renderer (`tiny-skia` + `fontdue`) + 4 deterministic golden PNGs, panic-safe `push3-ffi` C11/C++17 SDK (`include/push3/push3.h`), `push3-sim` desktop simulator, and live `push3-probe ui-demo`. |
+| **M2–M3 — Flagship VCV Rack Plugin** | *Next* | Built in [`vcv-push3`](https://github.com/nostromatic/vcv-push3) (`Push3 Core` + `MPE` / `Seq` / `Matrix` expanders). |
 | **M4 — Ableton Live VST Bridge & Multi-OS** | *Planned* | `bridges/ableton-m4l/` (`grab_control` + Live 13 `live.push` Shared Memory + UDP bridge), macOS (`IOKit` + CoreMIDI), Linux (`usbdevfs` + ALSA). |
 
 ---
@@ -85,14 +91,15 @@ assert_eq!(bottom_left.to_note(), 36);
 ```text
 libpush3/
 ├── crates/
-│   ├── push3-core/          # Protocol constants, BGR565+XOR wire encoder, SysEx, Push3Event/Button/Encoder
-│   ├── push3-probe/         # Hardware diagnostic CLI (info, display, midi, led-test, clear-leds)
-│   ├── push3-ui/            # [M1] Headless CPU 2D renderer (tiny-skia + fontdue) & Push 3 widgets
-│   ├── push3-ffi/           # [M1] Isolated C ABI (push3.h via cbindgen, catch_unwind protected)
-│   └── push3-sim/           # [M1] Pure-Rust desktop Push 3 simulator (winit + softbuffer)
+│   ├── push3-core/          # Protocol codecs, Display/MIDI transports, Push3Session, LedSurface, MpeTracker
+│   ├── push3-ui/            # Headless CPU 2D renderer (tiny-skia + fontdue) & 8-column Push 3 widgets
+│   ├── push3-ffi/           # Panic-safe C11/C++17 ABI facade (staticlib + cdylib, cbindgen)
+│   ├── push3-sim/           # Pure-Rust desktop Push 3 simulator (winit + softbuffer)
+│   └── push3-probe/         # Hardware diagnostic & showcase CLI (info, display, ui-demo, midi, led-test)
 ├── bridges/ableton-m4l/     # [M4] Generic Ableton Live Max for Live VST takeover bridge
-├── include/push3/           # [M1] Auto-generated C header (push3.h)
+├── include/push3/push3.h    # Auto-generated C11/C++17 header (`just headers`)
 ├── tests/fixtures/          # Real Push 3 Controller M0 hardware captures (replayed in cargo test!)
+├── tests/golden/            # Deterministic 960x160 golden-image PNG UI regression baselines
 └── docs/                    # Protocol research, stack proposal, SDD specs, ADRs & Windows setup
 ```
 

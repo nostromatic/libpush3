@@ -1,0 +1,17 @@
+[package]
+name = "push3-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Interactive desktop Ableton Push 3 LCD & LED simulator backed by libpush3 SimulatorTransport."
+
+[lints]
+workspace = true
+
+[dependencies]
+push3-core = { path = "../push3-core" }
+push3-ui = { path = "../push3-ui" }
+softbuffer.workspace = true
+winit.workspace = true

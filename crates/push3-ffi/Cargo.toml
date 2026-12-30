@@ -1,0 +1,27 @@
+[package]
+name = "push3-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "C11 ABI facade over libpush3 with cbindgen headers and panic-safe FFI boundaries."
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+push3-core = { path = "../push3-core" }
+
+# `push3-ffi` is the ONLY crate in the workspace permitted to use `unsafe` for C ABI pointers.
+[lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_lossless = "allow"
+must_use_candidate = "allow"

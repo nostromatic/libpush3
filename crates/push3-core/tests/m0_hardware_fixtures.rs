@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use push3_core::controls::{Push3Button, Push3Encoder, Push3Event, decode_midi_event};
+use push3_core::mpe::MpeTracker;
 use push3_core::sysex::Push3SysExMessage;
 use serde::Deserialize;
 
@@ -90,11 +91,15 @@ fn replay_m0_two_pad_mpe_capture() {
     let mut mpe_y = 0usize;
     let mut mpe_z = 0usize;
     let mut channels = std::collections::BTreeSet::new();
+    let mut tracker = MpeTracker::new();
+    let mut max_polyphony = 0usize;
 
     for line in content.lines() {
         let rec: CapturedRecord = serde_json::from_str(line).unwrap();
         let ev = decode_midi_event(&rec.bytes)
             .unwrap_or_else(|| panic!("Unrecognized M0 MPE message: {:02X?}", rec.bytes));
+        tracker.handle_event(&ev);
+        max_polyphony = max_polyphony.max(tracker.active_voices().count());
 
         match ev {
             Push3Event::PadPress { channel, .. } => {
@@ -143,6 +148,15 @@ fn replay_m0_two_pad_mpe_capture() {
     assert!(mpe_x > 50, "expected MPE X pitch bend updates");
     assert!(mpe_y > 500, "expected MPE Y CC74 updates");
     assert!(mpe_z > 150, "expected MPE Z pressure updates");
+    assert!(
+        max_polyphony >= 2,
+        "expected simultaneous multi-pad polyphony in MpeTracker, got {max_polyphony}"
+    );
+    assert_eq!(
+        tracker.active_voices().count(),
+        0,
+        "expected all MPE voices cleanly released at end of capture"
+    );
 }
 
 #[test]

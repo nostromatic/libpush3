@@ -2,7 +2,10 @@
 resolver = "2"
 members = [
     "crates/push3-core",
+    "crates/push3-ui",
+    "crates/push3-ffi",
     "crates/push3-probe",
+    "crates/push3-sim",
 ]
 
 [workspace.package]
@@ -20,6 +23,11 @@ nusb = "0.2"
 midir = "0.11"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+tiny-skia = "0.12"
+fontdue = "0.9"
+png = "0.18"
+winit = "0.30"
+softbuffer = "0.4"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

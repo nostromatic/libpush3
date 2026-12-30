@@ -1,8 +1,10 @@
-//! Core Ableton Push 3 Controller protocol, display wire encoding, and MIDI/`SysEx`/MPE codecs.
+//! Core Ableton Push 3 Controller protocol, display wire encoding, LED diffing, MPE tracker,
+//! and pluggable USB/MIDI/Simulator transports.
 //!
-//! `push3-core` is **100% safe Rust (`#![forbid(unsafe_code)]`)** with zero OS driver dependencies,
-//! making all display encoding, `SysEx` framing, and hardware event decoding deterministic and
-//! testable without physical hardware.
+//! `push3-core` is **100% safe Rust (`#![forbid(unsafe_code)]`)**. All hardware I/O sits behind
+//! [`DisplayTransport`] and [`MidiTransport`] traits, allowing identical code to run against
+//! physical Push 3 hardware (`nusb` + `midir`), an Ableton Live M4L bridge, or the in-memory
+//! [`SimulatorHandle`].
 //!
 //! # Quick Example
 //!
@@ -39,9 +41,22 @@ pub mod constants;
 pub mod controls;
 pub mod display;
 pub mod error;
+pub mod led;
+pub mod mpe;
+pub mod session;
 pub mod sysex;
+pub mod transport;
 
 pub use controls::{PadCoord, Push3Button, Push3Encoder, Push3Event, decode_midi_event};
 pub use display::{DisplayWireFrame, encode_rgba_frame_into, pack_bgr565};
 pub use error::Push3Error;
+pub use led::{LedAnimation, LedColor, LedSurface, Rgb8};
+pub use mpe::{MpeTracker, MpeVoice};
+pub use session::{Push3Session, SessionConfig};
 pub use sysex::{AftertouchMode, MidiMode, Push3SysExMessage, parse_sysex};
+pub use transport::{
+    ConnectionState, DisplayTransport, MidiTransport, SimulatorDisplay, SimulatorHandle,
+    SimulatorMidi,
+};
+#[cfg(feature = "direct-usb")]
+pub use transport::{DirectMidi, DirectUsbDisplay};

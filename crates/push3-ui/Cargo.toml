@@ -1,0 +1,17 @@
+[package]
+name = "push3-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Headless CPU 2D renderer (tiny-skia + fontdue) and 8-column widget toolkit for Ableton Push 3's 960x160 LCD."
+
+[lints]
+workspace = true
+
+[dependencies]
+fontdue.workspace = true
+png.workspace = true
+push3-core = { path = "../push3-core" }
+tiny-skia.workspace = true

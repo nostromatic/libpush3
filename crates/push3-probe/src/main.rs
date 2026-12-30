@@ -6,6 +6,7 @@
 //! - `midi`: Query Push 3 identity/firmware, optionally enable MPE, and log/save decoded events.
 //! - `led-test`: Illuminate a brief RGB rainbow across the 8x8 pad grid.
 //! - `clear-leds`: Turn off all button and pad LEDs cleanly.
+//! - `ui-demo`: Stream interactive `push3-ui` screens onto the physical Push 3 LCD at 60 fps.
 
 mod midi_io;
 mod patterns;
@@ -27,7 +28,12 @@ use push3_core::constants::{
 use push3_core::sysex::{
     AftertouchMode, device_identity_request, set_aftertouch_mode, set_per_pad_pitch_bend,
 };
-use push3_core::{DisplayWireFrame, PadCoord, decode_midi_event};
+use push3_core::{
+    DisplayWireFrame, LedColor, PadCoord, Push3Button, Push3Encoder, Push3Event, Push3Session,
+    SessionConfig, decode_midi_event,
+};
+use push3_ui::demo::{DemoAppState, DemoPage};
+use push3_ui::{Push3Canvas, Theme};
 use serde::Serialize;
 
 use crate::midi_io::{clear_all_leds, find_live_midi_in, format_hex, open_live_midi_out};
@@ -96,6 +102,16 @@ enum Commands {
         #[arg(long)]
         port_substr: Option<String>,
     },
+
+    /// Stream interactive `push3-ui` screens onto the physical Push 3 LCD at 60 fps.
+    ///
+    /// Use Upper Display buttons 1..3 to switch screens, Encoders 1..8 to turn dials,
+    /// Jog Wheel to scroll the module browser, and press pads to see live LED feedback.
+    UiDemo {
+        /// Duration in seconds to run the interactive UI showcase.
+        #[arg(long, default_value_t = 20)]
+        seconds: u64,
+    },
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -138,6 +154,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Cleared all button & pad LEDs on: {name}");
             Ok(())
         }
+        Commands::UiDemo { seconds } => run_ui_demo(seconds),
     }
 }
 
@@ -360,5 +377,128 @@ fn run_led_test(port_substr: Option<&str>) -> Result<(), Box<dyn std::error::Err
     thread::sleep(Duration::from_secs(3));
     clear_all_leds(&mut out_conn);
     println!("LED test complete (all LEDs cleared).");
+    Ok(())
+}
+
+fn update_ui_demo_button_leds(session: &mut Push3Session, page: DemoPage) {
+    let active_idx = match page {
+        DemoPage::ParameterBank => 0,
+        DemoPage::ModuleBrowser => 1,
+        DemoPage::SequencerScope => 2,
+    };
+    for i in 0..3u8 {
+        let color = if i == active_idx {
+            LedColor::WHITE
+        } else {
+            LedColor::DIM_WHITE
+        };
+        session
+            .leds_mut()
+            .set_button(Push3Button::UpperDisplay(i), color);
+    }
+}
+
+fn run_ui_demo(seconds: u64) -> Result<(), Box<dyn std::error::Error>> {
+    println!("Opening Push 3 interactive UI showcase (`Push3Session::open_direct`)...");
+    let mut session = Push3Session::open_direct(SessionConfig::default())?;
+    let mut canvas = Push3Canvas::new();
+    let theme = Theme::default();
+    let mut state = DemoAppState::default();
+    let mut events = Vec::with_capacity(64);
+
+    update_ui_demo_button_leds(&mut session, state.page);
+    session.flush_leds()?;
+
+    println!("Running interactive `push3-ui` demo for {seconds}s:");
+    println!("  - Upper Display buttons 1..3 : switch pages (PARAMS / PATCH / SEQ)");
+    println!("  - Encoders 1..8              : touch & turn dials live");
+    println!("  - Jog Wheel                  : scroll Patch Module Browser");
+    println!("  - Any Pad                    : lights up cyan while held");
+
+    let start = Instant::now();
+    let duration = Duration::from_secs(seconds);
+    let mut last_tick = Instant::now();
+    let mut step_accum = 0.0f32;
+
+    while start.elapsed() < duration {
+        let now = Instant::now();
+        let dt = now.duration_since(last_tick).as_secs_f32().min(0.1);
+        last_tick = now;
+
+        state.scope_phase = (state.scope_phase + dt * 5.0) % std::f32::consts::TAU;
+        step_accum += dt;
+        if step_accum >= 0.25 {
+            step_accum -= 0.25;
+            state.playhead = (state.playhead + 1) % 16;
+        }
+
+        events.clear();
+        session.drain_events(&mut events);
+        for ev in &events {
+            match *ev {
+                Push3Event::Button {
+                    button: Push3Button::UpperDisplay(0),
+                    pressed: true,
+                } => {
+                    state.page = DemoPage::ParameterBank;
+                    update_ui_demo_button_leds(&mut session, state.page);
+                }
+                Push3Event::Button {
+                    button: Push3Button::UpperDisplay(1),
+                    pressed: true,
+                } => {
+                    state.page = DemoPage::ModuleBrowser;
+                    update_ui_demo_button_leds(&mut session, state.page);
+                }
+                Push3Event::Button {
+                    button: Push3Button::UpperDisplay(2),
+                    pressed: true,
+                } => {
+                    state.page = DemoPage::SequencerScope;
+                    update_ui_demo_button_leds(&mut session, state.page);
+                }
+                Push3Event::EncoderTouch {
+                    encoder: Push3Encoder::Main(idx),
+                    touched,
+                } if usize::from(idx) < 8 => {
+                    state.dial_touched[usize::from(idx)] = touched;
+                }
+                Push3Event::EncoderTurn {
+                    encoder: Push3Encoder::Main(idx),
+                    delta,
+                } if usize::from(idx) < 8 => {
+                    let slot = usize::from(idx);
+                    state.dial_values[slot] =
+                        (state.dial_values[slot] + f32::from(delta) * 0.015).clamp(0.0, 1.0);
+                }
+                Push3Event::JogWheelRotate { delta } => {
+                    if delta > 0 {
+                        state.browser_selected = (state.browser_selected + 1).min(5);
+                    } else if delta < 0 {
+                        state.browser_selected = state.browser_selected.saturating_sub(1);
+                    }
+                }
+                Push3Event::PadPress { pad, .. } => {
+                    session.leds_mut().set_pad(pad, LedColor::CYAN);
+                }
+                Push3Event::PadRelease { pad, .. } => {
+                    session.leds_mut().set_pad(pad, LedColor::OFF);
+                }
+                _ => {}
+            }
+        }
+
+        state.render(&mut canvas, &theme);
+        session.submit_rgba(canvas.rgba_bytes())?;
+        let _ = session.flush_leds();
+        thread::sleep(Duration::from_millis(16));
+    }
+
+    session.leds_mut().clear_all();
+    let _ = session.flush_leds();
+    println!(
+        "UI demo complete! Streamed {} frames over Push3Session.",
+        session.frames_sent()
+    );
     Ok(())
 }
