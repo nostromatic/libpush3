@@ -1,8 +1,8 @@
 //! Hardware and wire-protocol constants for the Ableton Push 3 Controller.
 //!
-//! References:
-//! - `docs/research/prior-art-and-protocol.md`
-//! - `docs/specs/01-libpush3-spec.md`
+//! Every constant in this module was empirically verified against a physical
+//! Ableton Push 3 Controller (Firmware `v1.0 build 91`, Windows `WINUSB`) in Milestone M0.
+//! See `docs/research/prior-art-and-protocol.md` for full hardware capture traces.
 
 /// Ableton AG USB Vendor ID (`0x2982`).
 pub const ABLETON_VID: u16 = 0x2982;
@@ -10,10 +10,10 @@ pub const ABLETON_VID: u16 = 0x2982;
 /// Ableton Push 3 (Controller Mode) USB Product ID (`0x1969`).
 pub const PUSH3_PID: u16 = 0x1969;
 
-/// Push 3 USB Display composite interface index (`MI_00`, verified on Windows `PnP` `WINUSB`).
+/// Push 3 USB Display composite interface index (`MI_00`, `Ableton Push 3 Display`).
 pub const DISPLAY_INTERFACE_INDEX: u8 = 0;
 
-/// Push 3 USB Display Bulk OUT endpoint address (`0x01`, verified in M0 probe).
+/// Push 3 USB Display Bulk OUT endpoint address (`0x01`, `max_packet_size = 512`).
 pub const DISPLAY_BULK_OUT_ENDPOINT: u8 = 0x01;
 
 /// Native Push 3 LCD width in pixels.
@@ -46,15 +46,12 @@ pub const WIRE_FRAME_PAYLOAD_BYTES: usize = DISPLAY_HEIGHT * WIRE_LINE_STRIDE_BY
 /// Mandatory 16-byte display frame header length.
 pub const FRAME_HEADER_BYTES: usize = 16;
 
-/// Official Ableton Push Display 16-byte frame header (`FF CC AA 88` + 12 zero bytes).
-pub const FRAME_HEADER_FFCC: [u8; FRAME_HEADER_BYTES] = [
+/// Verified Push 3 Display 16-byte frame sync header (`FF CC AA 88` + 12 zero bytes).
+///
+/// **Framing requirement:** Must be transmitted as a discrete 16-byte USB bulk short packet
+/// before the `327,680`-byte pixel payload transfer(s).
+pub const FRAME_HEADER: [u8; FRAME_HEADER_BYTES] = [
     0xFF, 0xCC, 0xAA, 0x88, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-];
-
-/// Alternative frame header seen in some Push 2/3 reference docs (`EF CD AB 89` + 12 zero bytes).
-/// Exposed for M0 empirical verification via `push3-probe display --header efcd`.
-pub const FRAME_HEADER_EFCD: [u8; FRAME_HEADER_BYTES] = [
-    0xEF, 0xCD, 0xAB, 0x89, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 ];
 
 /// Repeating 4-byte XOR signal-shaping mask applied to every 32-bit word of pixel payload.
@@ -66,8 +63,8 @@ pub const ABLETON_SYSEX_PREFIX: [u8; 6] = [0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01];
 /// `SysEx` end-of-exclusive terminator byte.
 pub const SYSEX_END: u8 = 0xF7;
 
-/// First MIDI note number of the 8x8 pad grid (bottom-left pad = Note 36 / C1).
+/// First MIDI note number of the 8x8 pad grid (bottom-left pad `(0, 0)` = Note `36`).
 pub const PAD_NOTE_MIN: u8 = 36;
 
-/// Last MIDI note number of the 8x8 pad grid (top-right pad = Note 99 / D#6).
+/// Last MIDI note number of the 8x8 pad grid (top-right pad `(7, 7)` = Note `99`).
 pub const PAD_NOTE_MAX: u8 = 99;

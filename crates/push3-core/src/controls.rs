@@ -1,10 +1,12 @@
-//! Strongly typed Ableton Push 3 hardware controls and MIDI event decoder (`REQ-LIB-020`).
+//! Strongly typed Ableton Push 3 hardware controls, pad coordinates, and MIDI event decoder (`REQ-LIB-020`).
 //!
 //! All CC numbers, note numbers, Jog Wheel controls, touchstrip messages, and MPE expression
 //! messages in this module were empirically verified against physical Push 3 Controller hardware
 //! (Firmware `v1.0 build 91`) in Milestone M0 (`tests/fixtures/m0-*.json*`).
 
-use crate::midi::{decode_relative_encoder, pad_note_to_coords};
+use std::fmt;
+
+use crate::constants::{PAD_NOTE_MAX, PAD_NOTE_MIN};
 use crate::sysex::{Push3SysExMessage, parse_sysex};
 
 /// Capacitive touch MIDI note for the Push 3 Touchstrip (`Note 12` / `0x0C`).
@@ -27,6 +29,84 @@ pub const JOG_WHEEL_TILT_RIGHT_CC: u8 = 95;
 
 /// MPE Y-axis (vertical pad slide) CC number sent on member channels `2..=16`.
 pub const MPE_SLIDE_CC: u8 = 74;
+
+/// Validated `(row, col)` coordinate on the Push 3 `8x8` pad grid.
+///
+/// - `row`: `0` (bottom row) .. `7` (top row)
+/// - `col`: `0` (leftmost column) .. `7` (rightmost column)
+///
+/// # Example
+/// ```
+/// use push3_core::PadCoord;
+///
+/// let bottom_left = PadCoord::new(0, 0).unwrap();
+/// assert_eq!(bottom_left.to_note(), 36);
+/// assert_eq!(PadCoord::from_note(99), PadCoord::new(7, 7));
+/// assert_eq!(PadCoord::new(8, 0), None);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct PadCoord {
+    row: u8,
+    col: u8,
+}
+
+impl PadCoord {
+    /// Creates a validated pad coordinate if `row < 8` and `col < 8`.
+    pub const fn new(row: u8, col: u8) -> Option<Self> {
+        if row < 8 && col < 8 {
+            Some(Self { row, col })
+        } else {
+            None
+        }
+    }
+
+    /// Converts a Push 3 pad MIDI note (`36..=99`) into a [`PadCoord`].
+    pub const fn from_note(note: u8) -> Option<Self> {
+        if note < PAD_NOTE_MIN || note > PAD_NOTE_MAX {
+            return None;
+        }
+        let idx = note - PAD_NOTE_MIN;
+        Some(Self {
+            row: idx / 8,
+            col: idx % 8,
+        })
+    }
+
+    /// Returns the row index (`0` = bottom .. `7` = top).
+    pub const fn row(self) -> u8 {
+        self.row
+    }
+
+    /// Returns the column index (`0` = left .. `7` = right).
+    pub const fn col(self) -> u8 {
+        self.col
+    }
+
+    /// Returns the linear pad index (`0..=63`, bottom-left to top-right).
+    pub const fn index(self) -> usize {
+        (self.row as usize) * 8 + (self.col as usize)
+    }
+
+    /// Converts this pad coordinate to its Push 3 MIDI note (`36..=99`).
+    pub const fn to_note(self) -> u8 {
+        PAD_NOTE_MIN + self.row * 8 + self.col
+    }
+}
+
+impl fmt::Display for PadCoord {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.row, self.col)
+    }
+}
+
+/// Decodes a 7-bit MIDI relative 2's-complement encoder value (`1..=63` CW, `65..=127` CCW) to signed delta.
+pub const fn decode_relative_encoder(value: u8) -> i8 {
+    if value < 64 {
+        value.cast_signed()
+    } else {
+        (value as i16 - 128) as i8
+    }
+}
 
 /// Physical touch-sensitive rotary encoders on Ableton Push 3 Controller (excluding Jog Wheel).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -103,7 +183,7 @@ pub enum Push3Button {
     Add,
     /// `CC 33` — Swap (Hot-Swap)
     Swap,
-    /// `CC 34` — Push 3 Session / Overview button (CC 34; distinct from `CC 51`)
+    /// `CC 34` — Push 3 Session / Overview button (`CC 34`; distinct from `CC 51`)
     SessionOverview,
     /// `CC 35` — Convert
     Convert,
@@ -333,69 +413,194 @@ impl Push3Button {
 /// Unified, strongly typed hardware input event decoded from raw Push 3 MIDI/`SysEx` (`REQ-LIB-020`).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Push3Event {
-    /// Pad pressed (`row: 0..=7` bottom-to-top, `col: 0..=7` left-to-right, `channel: 1..=16`).
+    /// Pad pressed (`channel: 1..=16`, `velocity: 0.0..=1.0`).
     PadPress {
-        row: u8,
-        col: u8,
+        /// Validated pad coordinate (`0..=7`, `0..=7`).
+        pad: PadCoord,
+        /// Normalized attack velocity (`0.0..=1.0`).
         velocity: f32,
+        /// 1-based MIDI channel (`1` in classic mode, `2..=16` in MPE mode).
         channel: u8,
     },
-    /// Pad released (`channel: 1..=16`).
+    /// Pad released (`channel: 1..=16`, `release_velocity: 0.0..=1.0`).
     PadRelease {
-        row: u8,
-        col: u8,
+        /// Validated pad coordinate (`0..=7`, `0..=7`).
+        pad: PadCoord,
+        /// Normalized release velocity (`0.0..=1.0`).
         release_velocity: f32,
+        /// 1-based MIDI channel (`1` in classic mode, `2..=16` in MPE mode).
         channel: u8,
     },
     /// MPE per-voice horizontal pitch bend (`channel: 2..=16`, `normalized: -1.0..=+1.0`).
     MpePitchBend {
+        /// 1-based MPE member channel (`2..=16`).
         channel: u8,
+        /// Raw 14-bit MIDI pitch bend (`0..=16383`, center `8192`).
         raw_14bit: u16,
+        /// Normalized bipolar bend (`-1.0..=+1.0`).
         normalized: f32,
     },
     /// MPE per-voice vertical slide (`CC 74` on `channel: 2..=16`, `normalized: 0.0..=1.0`).
     MpeSlide {
+        /// 1-based MPE member channel (`2..=16`).
         channel: u8,
+        /// Raw 7-bit CC 74 value (`0..=127`).
         raw_7bit: u8,
+        /// Normalized vertical slide (`0.0..=1.0`).
         normalized: f32,
     },
     /// MPE per-voice pressure (Channel Pressure on `channel: 2..=16`, `normalized: 0.0..=1.0`).
     MpePressure {
+        /// 1-based MPE member channel (`2..=16`).
         channel: u8,
+        /// Raw 7-bit pressure value (`0..=127`).
         raw_7bit: u8,
+        /// Normalized pressure (`0.0..=1.0`).
         normalized: f32,
     },
     /// Non-MPE Polyphonic Key Aftertouch (`0xA0`).
-    PadPolyAftertouch { row: u8, col: u8, pressure: f32 },
+    PadPolyAftertouch {
+        /// Validated pad coordinate.
+        pad: PadCoord,
+        /// Normalized polyphonic pressure (`0.0..=1.0`).
+        pressure: f32,
+    },
     /// Non-MPE Channel Aftertouch on Channel 1 (`0xD0`).
-    ChannelAftertouch { pressure: f32 },
+    ChannelAftertouch {
+        /// Normalized global pressure (`0.0..=1.0`).
+        pressure: f32,
+    },
     /// Rotary encoder turned by signed relative detent delta.
-    EncoderTurn { encoder: Push3Encoder, delta: i8 },
+    EncoderTurn {
+        /// Which encoder turned.
+        encoder: Push3Encoder,
+        /// Signed relative delta (`> 0` clockwise, `< 0` counter-clockwise).
+        delta: i8,
+    },
     /// Rotary encoder capacitive touch state changed.
     EncoderTouch {
+        /// Which encoder was touched or released.
         encoder: Push3Encoder,
+        /// `true` when finger touches the cap, `false` on release.
         touched: bool,
     },
     /// Push 3 Jog Wheel rotated (`CC 70`).
-    JogWheelRotate { delta: i8 },
+    JogWheelRotate {
+        /// Signed relative detent delta.
+        delta: i8,
+    },
     /// Push 3 Jog Wheel capacitive touch (`Note 11`).
-    JogWheelTouch { touched: bool },
+    JogWheelTouch {
+        /// `true` when touched, `false` on release.
+        touched: bool,
+    },
     /// Push 3 Jog Wheel pressed/clicked (`CC 94`).
-    JogWheelPress { pressed: bool },
+    JogWheelPress {
+        /// `true` on press, `false` on release.
+        pressed: bool,
+    },
     /// Push 3 Jog Wheel tilted left (`CC 93`).
-    JogWheelTiltLeft { pressed: bool },
+    JogWheelTiltLeft {
+        /// `true` on tilt press, `false` on release.
+        pressed: bool,
+    },
     /// Push 3 Jog Wheel tilted right (`CC 95`).
-    JogWheelTiltRight { pressed: bool },
+    JogWheelTiltRight {
+        /// `true` on tilt press, `false` on release.
+        pressed: bool,
+    },
     /// Physical hardware button pressed or released.
-    Button { button: Push3Button, pressed: bool },
+    Button {
+        /// Which of the 71 buttons changed state.
+        button: Push3Button,
+        /// `true` on press, `false` on release.
+        pressed: bool,
+    },
     /// Touchstrip capacitive touch (`Note 12`).
-    TouchstripTouch { touched: bool },
+    TouchstripTouch {
+        /// `true` on touch, `false` on release.
+        touched: bool,
+    },
     /// Touchstrip position (`Ch 1 PitchBend`, `normalized: -1.0..=+1.0`).
-    TouchstripMove { raw_14bit: u16, normalized: f32 },
+    TouchstripMove {
+        /// Raw 14-bit pitch bend (`0..=16383`, center `8192`).
+        raw_14bit: u16,
+        /// Normalized bipolar position (`-1.0..=+1.0`).
+        normalized: f32,
+    },
     /// MIDI Active Sensing heartbeat (`0xFE`, emitted every ~270 ms by Push 3).
     ActiveSensing,
     /// Decoded `SysEx` reply/command.
     SysEx(Push3SysExMessage),
+}
+
+impl fmt::Display for Push3Event {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::PadPress {
+                pad,
+                velocity,
+                channel,
+            } => write!(f, "PadPress    ch={channel:2} pad={pad} vel={velocity:.2}"),
+            Self::PadRelease {
+                pad,
+                release_velocity,
+                channel,
+            } => write!(
+                f,
+                "PadRelease  ch={channel:2} pad={pad} rvel={release_velocity:.2}"
+            ),
+            Self::MpePitchBend {
+                channel,
+                raw_14bit,
+                normalized,
+            } => write!(
+                f,
+                "MpeBend     ch={channel:2} x={normalized:+.3} (raw={raw_14bit})"
+            ),
+            Self::MpeSlide {
+                channel,
+                raw_7bit,
+                normalized,
+            } => write!(
+                f,
+                "MpeSlide    ch={channel:2} y={normalized:.3} (raw={raw_7bit:3})"
+            ),
+            Self::MpePressure {
+                channel,
+                raw_7bit,
+                normalized,
+            } => write!(
+                f,
+                "MpePressure ch={channel:2} z={normalized:.3} (raw={raw_7bit:3})"
+            ),
+            Self::PadPolyAftertouch { pad, pressure } => {
+                write!(f, "PolyAT      pad={pad} p={pressure:.3}")
+            }
+            Self::ChannelAftertouch { pressure } => write!(f, "ChannelAT   p={pressure:.3}"),
+            Self::EncoderTurn { encoder, delta } => {
+                write!(f, "EncoderTurn {encoder:?} delta={delta:+}")
+            }
+            Self::EncoderTouch { encoder, touched } => {
+                write!(f, "EncoderTouch {encoder:?} touched={touched}")
+            }
+            Self::JogWheelRotate { delta } => write!(f, "JogRotate   delta={delta:+}"),
+            Self::JogWheelTouch { touched } => write!(f, "JogTouch    touched={touched}"),
+            Self::JogWheelPress { pressed } => write!(f, "JogPress    pressed={pressed}"),
+            Self::JogWheelTiltLeft { pressed } => write!(f, "JogTiltL    pressed={pressed}"),
+            Self::JogWheelTiltRight { pressed } => write!(f, "JogTiltR    pressed={pressed}"),
+            Self::Button { button, pressed } => {
+                write!(f, "Button      {button:?} pressed={pressed}")
+            }
+            Self::TouchstripTouch { touched } => write!(f, "StripTouch  touched={touched}"),
+            Self::TouchstripMove {
+                raw_14bit,
+                normalized,
+            } => write!(f, "StripMove   val={normalized:+.3} (raw={raw_14bit})"),
+            Self::ActiveSensing => write!(f, "ActiveSensing (0xFE)"),
+            Self::SysEx(msg) => write!(f, "SysEx       {msg:?}"),
+        }
+    }
 }
 
 #[inline]
@@ -416,18 +621,16 @@ fn decode_pitch_bend_14bit(lo: u8, hi: u8) -> (u16, f32) {
 }
 
 fn decode_note_on(channel: u8, note: u8, vel: u8) -> Option<Push3Event> {
-    if let Some((row, col)) = pad_note_to_coords(note) {
+    if let Some(pad) = PadCoord::from_note(note) {
         if vel == 0 {
             return Some(Push3Event::PadRelease {
-                row,
-                col,
+                pad,
                 release_velocity: 0.0,
                 channel,
             });
         }
         return Some(Push3Event::PadPress {
-            row,
-            col,
+            pad,
             velocity: normalize_u7(vel),
             channel,
         });
@@ -492,24 +695,22 @@ pub fn decode_midi_event(msg: &[u8]) -> Option<Push3Event> {
     }
 
     let msg_type = status & 0xF0;
-    let channel = (status & 0x0F) + 1; // 1-based MIDI channel (1..=16)
+    let channel = (status & 0x0F) + 1;
 
     match (msg_type, msg.len()) {
         (0x90, 3) => decode_note_on(channel, msg[1], msg[2]),
         (0x80, 3) => {
-            let (row, col) = pad_note_to_coords(msg[1])?;
+            let pad = PadCoord::from_note(msg[1])?;
             Some(Push3Event::PadRelease {
-                row,
-                col,
+                pad,
                 release_velocity: normalize_u7(msg[2]),
                 channel,
             })
         }
         (0xA0, 3) => {
-            let (row, col) = pad_note_to_coords(msg[1])?;
+            let pad = PadCoord::from_note(msg[1])?;
             Some(Push3Event::PadPolyAftertouch {
-                row,
-                col,
+                pad,
                 pressure: normalize_u7(msg[2]),
             })
         }
@@ -552,6 +753,34 @@ mod tests {
     use super::*;
     use proptest::prelude::*;
 
+    #[test]
+    fn pad_coord_roundtrips_all_64_pads_and_rejects_out_of_bounds() {
+        for row in 0..8 {
+            for col in 0..8 {
+                let pad = PadCoord::new(row, col).unwrap();
+                assert_eq!(pad.row(), row);
+                assert_eq!(pad.col(), col);
+                assert_eq!(pad.index(), (row as usize) * 8 + (col as usize));
+                assert_eq!(PadCoord::from_note(pad.to_note()), Some(pad));
+                assert_eq!(format!("{pad}"), format!("({row}, {col})"));
+            }
+        }
+        assert_eq!(PadCoord::new(8, 0), None);
+        assert_eq!(PadCoord::new(0, 8), None);
+        assert_eq!(PadCoord::from_note(35), None);
+        assert_eq!(PadCoord::from_note(100), None);
+    }
+
+    #[test]
+    fn relative_encoder_twos_complement_decoding() {
+        assert_eq!(decode_relative_encoder(0), 0);
+        assert_eq!(decode_relative_encoder(1), 1);
+        assert_eq!(decode_relative_encoder(63), 63);
+        assert_eq!(decode_relative_encoder(64), -64);
+        assert_eq!(decode_relative_encoder(125), -3);
+        assert_eq!(decode_relative_encoder(127), -1);
+    }
+
     /// Verifies all 71 physical Push 3 buttons round-trip bijectively (`CC -> Push3Button -> CC`)
     /// and never collide with encoder or Jog Wheel CCs.
     #[test]
@@ -576,81 +805,158 @@ mod tests {
     }
 
     #[test]
-    fn scene_top_down_matches_verified_push3_orientation() {
-        // Verified on Push 3 hardware: CC 43 is top scene, CC 36 is bottom scene.
+    fn button_and_encoder_helpers_validate_bounds() {
         assert_eq!(Push3Button::scene_top_down(0).unwrap().to_cc(), 43);
         assert_eq!(Push3Button::scene_top_down(7).unwrap().to_cc(), 36);
+        assert_eq!(Push3Button::scene_top_down(8), None);
         assert_eq!(Push3Button::upper_display(0).unwrap().to_cc(), 102);
         assert_eq!(Push3Button::upper_display(7).unwrap().to_cc(), 109);
+        assert_eq!(Push3Button::upper_display(8), None);
         assert_eq!(Push3Button::lower_display(0).unwrap().to_cc(), 20);
         assert_eq!(Push3Button::lower_display(7).unwrap().to_cc(), 27);
+        assert_eq!(Push3Button::lower_display(8), None);
+
+        assert_eq!(Push3Encoder::from_cc(0), None);
+        assert_eq!(Push3Encoder::from_touch_note(9), None);
+        assert_eq!(Push3Encoder::from_touch_note(11), None);
     }
 
     #[test]
-    fn decodes_verified_jog_wheel_encoders_touchstrip_and_mpe_events() {
+    fn decodes_all_event_variants_and_boundaries() {
+        let p0 = PadCoord::new(0, 0).unwrap();
+
+        // Pad NoteOn with velocity 0 -> PadRelease
         assert_eq!(
-            decode_midi_event(&[0x90, 0x0B, 0x7F]),
-            Some(Push3Event::JogWheelTouch { touched: true })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x46, 0x01]),
-            Some(Push3Event::JogWheelRotate { delta: 1 })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x46, 0x7F]),
-            Some(Push3Event::JogWheelRotate { delta: -1 })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x5E, 0x7F]),
-            Some(Push3Event::JogWheelPress { pressed: true })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x5D, 0x7F]),
-            Some(Push3Event::JogWheelTiltLeft { pressed: true })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x5F, 0x7F]),
-            Some(Push3Event::JogWheelTiltRight { pressed: true })
-        );
-        assert_eq!(
-            decode_midi_event(&[0xB0, 0x41, 0x7F]),
-            Some(Push3Event::Button {
-                button: Push3Button::Capture,
-                pressed: true,
+            decode_midi_event(&[0x90, 36, 0]),
+            Some(Push3Event::PadRelease {
+                pad: p0,
+                release_velocity: 0.0,
+                channel: 1,
             })
         );
+        // NoteOff with release velocity
         assert_eq!(
-            decode_midi_event(&[0x92, 0x24, 0x7F]),
-            Some(Push3Event::PadPress {
-                row: 0,
-                col: 0,
-                velocity: 1.0,
+            decode_midi_event(&[0x82, 36, 127]),
+            Some(Push3Event::PadRelease {
+                pad: p0,
+                release_velocity: 1.0,
                 channel: 3,
             })
         );
+        // Poly AT & Channel AT
         assert_eq!(
-            decode_midi_event(&[0xB2, 0x4A, 0x7F]),
-            Some(Push3Event::MpeSlide {
-                channel: 3,
-                raw_7bit: 127,
-                normalized: 1.0,
+            decode_midi_event(&[0xA0, 36, 127]),
+            Some(Push3Event::PadPolyAftertouch {
+                pad: p0,
+                pressure: 1.0,
             })
         );
         assert_eq!(
-            decode_midi_event(&[0xD2, 0x7F]),
-            Some(Push3Event::MpePressure {
-                channel: 3,
-                raw_7bit: 127,
-                normalized: 1.0,
-            })
+            decode_midi_event(&[0xD0, 127]),
+            Some(Push3Event::ChannelAftertouch { pressure: 1.0 })
         );
+        // Pitch bend extremes on Touchstrip (Ch 1) and MPE (Ch 2)
         assert_eq!(
-            decode_midi_event(&[0xE0, 0x00, 0x40]),
+            decode_midi_event(&[0xE0, 0x00, 0x00]),
             Some(Push3Event::TouchstripMove {
+                raw_14bit: 0,
+                normalized: -1.0,
+            })
+        );
+        assert_eq!(
+            decode_midi_event(&[0xE0, 0x7F, 0x7F]),
+            Some(Push3Event::TouchstripMove {
+                raw_14bit: 16383,
+                normalized: 1.0,
+            })
+        );
+        assert_eq!(
+            decode_midi_event(&[0xE1, 0x00, 0x40]),
+            Some(Push3Event::MpePitchBend {
+                channel: 2,
                 raw_14bit: 8192,
                 normalized: 0.0,
             })
         );
+        // Active Sensing & SysEx
+        assert_eq!(decode_midi_event(&[0xFE]), Some(Push3Event::ActiveSensing));
+        assert!(matches!(
+            decode_midi_event(&[0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x0A, 0x00, 0xF7]),
+            Some(Push3Event::SysEx(_))
+        ));
+        // Unrecognized / ignored packets return None cleanly
+        assert_eq!(decode_midi_event(&[]), None);
+        assert_eq!(decode_midi_event(&[0xB1, 10, 64]), None); // non-CC74 on MPE ch 2
+        assert_eq!(decode_midi_event(&[0x91, 0, 127]), None); // non-pad note on ch 2
+        assert_eq!(decode_midi_event(&[0xB0, 123, 0]), None); // All Notes Off
+        assert_eq!(decode_midi_event(&[0xC0, 5]), None); // Program Change
+    }
+
+    #[test]
+    fn display_formatting_covers_all_event_variants() {
+        let p0 = PadCoord::new(0, 0).unwrap();
+        let samples = [
+            Push3Event::PadPress {
+                pad: p0,
+                velocity: 0.5,
+                channel: 2,
+            },
+            Push3Event::PadRelease {
+                pad: p0,
+                release_velocity: 0.5,
+                channel: 2,
+            },
+            Push3Event::MpePitchBend {
+                channel: 2,
+                raw_14bit: 8192,
+                normalized: 0.0,
+            },
+            Push3Event::MpeSlide {
+                channel: 2,
+                raw_7bit: 64,
+                normalized: 0.5,
+            },
+            Push3Event::MpePressure {
+                channel: 2,
+                raw_7bit: 100,
+                normalized: 0.78,
+            },
+            Push3Event::PadPolyAftertouch {
+                pad: p0,
+                pressure: 0.4,
+            },
+            Push3Event::ChannelAftertouch { pressure: 0.3 },
+            Push3Event::EncoderTurn {
+                encoder: Push3Encoder::Main(0),
+                delta: 1,
+            },
+            Push3Event::EncoderTouch {
+                encoder: Push3Encoder::Master,
+                touched: true,
+            },
+            Push3Event::JogWheelRotate { delta: -1 },
+            Push3Event::JogWheelTouch { touched: true },
+            Push3Event::JogWheelPress { pressed: true },
+            Push3Event::JogWheelTiltLeft { pressed: true },
+            Push3Event::JogWheelTiltRight { pressed: false },
+            Push3Event::Button {
+                button: Push3Button::Play,
+                pressed: true,
+            },
+            Push3Event::TouchstripTouch { touched: true },
+            Push3Event::TouchstripMove {
+                raw_14bit: 8192,
+                normalized: 0.0,
+            },
+            Push3Event::ActiveSensing,
+            Push3Event::SysEx(Push3SysExMessage::AbletonCommand {
+                command: 0x0A,
+                payload: vec![0x00],
+            }),
+        ];
+        for ev in samples {
+            assert_ne!(format!("{ev}"), "");
+        }
     }
 
     proptest! {

@@ -21,30 +21,41 @@ pub enum MidiMode {
 pub enum AftertouchMode {
     /// Monophonic Channel Aftertouch.
     Channel = 0x00,
-    /// Polyphonic Key Pressure (Push 2 compatible).
+    /// Polyphonic Key Pressure (classic per-pad pressure without MPE channels).
     Poly = 0x01,
-    /// Native Push 3 MIDI Polyphonic Expression (MPE).
+    /// Native Push 3 MIDI Polyphonic Expression (MPE on channels `2..=16`).
     Mpe = 0x02,
 }
 
-/// Decoded Push 3 or Universal MIDI `SysEx` reply.
+/// Decoded Push 3 or Universal MIDI `SysEx` message.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Push3SysExMessage {
     /// Standard Universal Non-Realtime MIDI Device Identity Reply (`F0 7E ... F7`).
     DeviceIdentityReply {
+        /// 1-byte or 3-byte extended MIDI manufacturer ID (`[0x00, 0x21, 0x1D]` for Ableton).
         manufacturer_id: Vec<u8>,
+        /// Device family identifier (14-bit little-endian).
         family: u16,
+        /// Hardware model identifier (`3` for Ableton Push 3).
         model: u16,
+        /// Firmware major version byte.
         firmware_major: u8,
+        /// Firmware minor version byte.
         firmware_minor: u8,
+        /// Firmware build number (14-bit little-endian).
         build: u16,
     },
     /// Ableton Push 3 `SysEx` command (`F0 00 21 1D 01 01 <cmd> <payload...> F7`).
-    AbletonCommand { command: u8, payload: Vec<u8> },
+    AbletonCommand {
+        /// Ableton command byte (e.g., `0x0A` MIDI mode, `0x1E` aftertouch mode).
+        command: u8,
+        /// Command payload bytes (excluding `F7`).
+        payload: Vec<u8>,
+    },
 }
 
 /// Builds a standard Universal MIDI Device Identity Request (`F0 7E 7F 06 01 F7`).
-pub fn device_identity_request() -> [u8; 6] {
+pub const fn device_identity_request() -> [u8; 6] {
     [0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7]
 }
 
@@ -59,6 +70,16 @@ pub fn build_ableton_sysex(command: u8, payload: &[u8]) -> Vec<u8> {
 }
 
 /// Builds `Set MIDI Mode` (`0x0A`).
+///
+/// # Example
+/// ```
+/// use push3_core::sysex::{MidiMode, set_midi_mode};
+///
+/// assert_eq!(
+///     set_midi_mode(MidiMode::Live),
+///     vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x0A, 0x00, 0xF7]
+/// );
+/// ```
 pub fn set_midi_mode(mode: MidiMode) -> Vec<u8> {
     build_ableton_sysex(0x0A, &[mode as u8])
 }
@@ -102,9 +123,8 @@ pub fn parse_sysex(bytes: &[u8]) -> Result<Push3SysExMessage, Push3Error> {
         return Ok(Push3SysExMessage::AbletonCommand { command, payload });
     }
 
-    // Universal Non-Realtime Identity Reply: F0 7E <chan> 06 02 <mfr...> <fam lo hi> <mod lo hi> <ver 4 bytes> ... F7
-    if bytes.len() >= 17 && bytes[1] == 0x7E && bytes[3] == 0x06 && bytes[4] == 0x02 {
-        // Extended 3-byte manufacturer ID starts with 0x00 (Ableton = 00 21 1D)
+    // Universal Non-Realtime Identity Reply: F0 7E <chan> 06 02 <mfr...> <fam 2> <mod 2> <ver 4> ... F7
+    if bytes.len() >= 15 && bytes[1] == 0x7E && bytes[3] == 0x06 && bytes[4] == 0x02 {
         let (mfr_end, mfr_id) = if bytes[5] == 0x00 {
             if bytes.len() < 17 {
                 return Err(Push3Error::InvalidSysEx(
@@ -144,9 +164,13 @@ mod tests {
     use super::*;
     use proptest::prelude::*;
 
-    /// Verifies `REQ-LIB-021`: MPE & per-pad pitch bend `SysEx` frames match documented Push 3 wire bytes.
+    /// Verifies `REQ-LIB-021`: All MIDI mode, aftertouch, and per-pad pitch bend `SysEx` frames.
     #[test]
     fn mpe_and_mode_sysex_builders_match_spec() {
+        assert_eq!(
+            device_identity_request(),
+            [0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7]
+        );
         assert_eq!(
             set_midi_mode(MidiMode::Live),
             vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x0A, 0x00, 0xF7]
@@ -154,6 +178,18 @@ mod tests {
         assert_eq!(
             set_midi_mode(MidiMode::User),
             vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x0A, 0x01, 0xF7]
+        );
+        assert_eq!(
+            set_midi_mode(MidiMode::Dual),
+            vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x0A, 0x02, 0xF7]
+        );
+        assert_eq!(
+            set_aftertouch_mode(AftertouchMode::Channel),
+            vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x1E, 0x00, 0xF7]
+        );
+        assert_eq!(
+            set_aftertouch_mode(AftertouchMode::Poly),
+            vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x1E, 0x01, 0xF7]
         );
         assert_eq!(
             set_aftertouch_mode(AftertouchMode::Mpe),
@@ -185,13 +221,17 @@ mod tests {
             vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x08, 0x7F, 0x00, 0xF7]
         );
         assert_eq!(
+            set_display_brightness(128),
+            vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x08, 0x00, 0x01, 0xF7]
+        );
+        assert_eq!(
             set_display_brightness(255),
             vec![0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0x08, 0x7F, 0x01, 0xF7]
         );
     }
 
     #[test]
-    fn parse_sysex_roundtrips_ableton_command_and_identity_reply() {
+    fn parse_sysex_handles_valid_and_malformed_frames() {
         let mpe_cmd = set_aftertouch_mode(AftertouchMode::Mpe);
         assert_eq!(
             parse_sysex(&mpe_cmd),
@@ -201,22 +241,36 @@ mod tests {
             })
         );
 
-        // Simulated Ableton Push 3 identity reply
-        let id_reply = [
-            0xF0, 0x7E, 0x01, 0x06, 0x02, 0x00, 0x21, 0x1D, 0x69, 0x19, 0x00, 0x00, 0x01, 0x04,
-            0x10, 0x00, 0xF7,
+        // 1-byte manufacturer ID identity reply
+        let short_mfr = [
+            0xF0, 0x7E, 0x00, 0x06, 0x02, 0x41, 0x01, 0x00, 0x02, 0x00, 0x03, 0x04, 0x05, 0x00,
+            0xF7,
         ];
         assert_eq!(
-            parse_sysex(&id_reply),
+            parse_sysex(&short_mfr),
             Ok(Push3SysExMessage::DeviceIdentityReply {
-                manufacturer_id: vec![0x00, 0x21, 0x1D],
-                family: 0x69 | (0x19 << 7),
-                model: 0,
-                firmware_major: 1,
+                manufacturer_id: vec![0x41],
+                family: 1,
+                model: 2,
+                firmware_major: 3,
                 firmware_minor: 4,
-                build: 16,
+                build: 5,
             })
         );
+
+        // Error branches
+        assert!(parse_sysex(&[]).is_err());
+        assert!(parse_sysex(&[0xF0, 0x01, 0xF7]).is_err());
+        assert!(parse_sysex(&[0xF0, 0x00, 0x21, 0x1D, 0x01, 0x01, 0xF7]).is_err());
+        assert!(parse_sysex(&[0xF0, 0x7E, 0x01, 0x06, 0x02, 0x00, 0x21, 0x1D, 0xF7]).is_err());
+        assert!(
+            parse_sysex(&[
+                0xF0, 0x7E, 0x01, 0x06, 0x02, 0x00, 0x21, 0x1D, 0x69, 0x32, 0x03, 0x00, 0x01, 0x00,
+                0x5B, 0xF7
+            ])
+            .is_err()
+        );
+        assert!(parse_sysex(&[0xF0, 0x01, 0x02, 0x03, 0xF7]).is_err());
     }
 
     proptest! {

@@ -7,11 +7,21 @@ use thiserror::Error;
 pub enum Push3Error {
     /// Source RGBA framebuffer length did not match `960 * 160 * 4` (`614,400` bytes).
     #[error("invalid RGBA framebuffer length: expected {expected} bytes, got {actual}")]
-    InvalidRgbaBufferLength { expected: usize, actual: usize },
+    InvalidRgbaBufferLength {
+        /// Expected byte length (`614,400`).
+        expected: usize,
+        /// Actual byte length provided by caller.
+        actual: usize,
+    },
 
     /// Destination wire payload buffer length did not match `327,680` bytes.
     #[error("invalid wire payload buffer length: expected {expected} bytes, got {actual}")]
-    InvalidWireBufferLength { expected: usize, actual: usize },
+    InvalidWireBufferLength {
+        /// Expected byte length (`327,680`).
+        expected: usize,
+        /// Actual byte length provided by caller.
+        actual: usize,
+    },
 
     /// Malformed or unrecognized `SysEx` message.
     #[error("invalid SysEx message: {0}")]
