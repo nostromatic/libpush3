@@ -4,8 +4,8 @@
 
 ## Engineering Principles
 
-1. **Spec First (SDD):** Every new feature or protocol capability must trace to a numbered requirement (`REQ-LIB-xxx` or `REQ-M4L-xxx`) in `docs/specs/`. Update specs before changing behavior.
-2. **Record Big Decisions (ADR):** Any significant architectural, crate, protocol, or ABI trade-off must be documented as an ADR in `docs/adr/` using MADR format before implementation.
+1. **Spec First (SDD):** Every new feature or protocol capability must trace to a numbered requirement (`REQ-LIB-xxx` or `REQ-M4L-xxx`) in [docs/spec.md](docs/spec.md). Update the spec before changing behavior.
+2. **Record Big Decisions:** Any significant architectural, crate, protocol, or ABI trade-off must be recorded in the Architecture Decisions section of [docs/spec.md](docs/spec.md) before implementation.
 3. **Test First (TDD — Local Workflow):**
    - Write failing unit, property (`proptest`), hardware-fixture replay, or golden-image PNG tests *before* writing implementation code.
    - Keep pure logic (display wire codecs, MIDI/SysEx/MPE decoders, LED diffing, encoder ballistics, UI layout rendering) 100% decoupled from OS drivers via `DisplayTransport` / `MidiTransport` so `cargo test` runs in seconds without hardware.

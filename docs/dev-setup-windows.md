@@ -123,4 +123,4 @@ If the Push 3 display interface shows a missing driver (no `WINUSB` service) and
 |---|---|---|
 | `error: linker 'link.exe' not found` | Rust is using `stable-x86_64-pc-windows-msvc` without Visual Studio Build Tools. | Run `rustup default stable-x86_64-pc-windows-gnu` and verify `gcc --version` works in PowerShell. |
 | `gcc` not found in PowerShell | `C:\msys64\mingw64\bin` not in User `PATH` or PowerShell not restarted. | Re-run Step 1.3 and open a new PowerShell window. |
-| `Push3Error::DeviceBusy` | Ableton Live (or another MIDI/USB app) holds exclusive access to Push 3. | Close Ableton Live for Direct USB mode, or use `AbletonM4LBridgeTransport` inside Live (M4). |
+| `Push3Error::DeviceBusy` | Ableton Live (or another MIDI/USB app) holds exclusive access to Push 3. | Close Ableton Live for Direct USB mode, or use `AbletonM4LBridgeTransport` inside Live (M2). |

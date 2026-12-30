@@ -99,7 +99,7 @@ libpush3/
 ├── include/push3/push3.h    # Auto-generated C11/C++17 header (`just headers`)
 ├── tests/fixtures/          # Real Push 3 Controller M0 hardware captures (replayed in cargo test!)
 ├── tests/golden/            # Deterministic 960x160 golden-image PNG UI regression baselines
-└── docs/                    # Protocol research, stack proposal, SDD specs, ADRs & Windows setup
+└── docs/                    # Verified Push 3 protocol, spec & ADRs, and Windows setup guide
 ```
 
 ---
@@ -117,15 +117,11 @@ just check
 #   cargo deny check licenses
 ```
 
-### Documentation Index
-- [Windows CLI Development Setup Guide](docs/dev-setup-windows.md)
+### Documentation
+- [Push 3 Controller Protocol Reference](docs/protocol.md) — Empirically verified USB display, MIDI/SysEx, MPE, buttons & WinUSB findings
+- [Specification, Architecture Decisions & Verification Plan](docs/spec.md) — `libpush3` requirements (`REQ-LIB-*`, `REQ-M4L-*`), core ADRs & local TDD pyramid
+- [Windows CLI Development Setup Guide](docs/dev-setup-windows.md) — MSYS2 `MINGW64` + Rust GNU (zero Zadig)
 - [Contributing Guide](CONTRIBUTING.md)
-- [Prior-Art & Empirically Verified Push 3 Protocol Reference](docs/research/prior-art-and-protocol.md)
-- [Technology Stack & Apache-2.0 License Audit](docs/architecture/stack-proposal.md)
-- [SPEC-01: `libpush3` Library Specification](docs/specs/01-libpush3-spec.md)
-- [SPEC-03: Ableton Live Max for Live Bridge Specification](docs/specs/03-ableton-m4l-bridge-spec.md)
-- [SPEC-04: Local-First TDD, SDD & Verification Plan](docs/specs/04-tdd-sdd-verification-plan.md)
-- [Architecture Decision Records (ADRs)](docs/adr/README.md)
 
 ---
 

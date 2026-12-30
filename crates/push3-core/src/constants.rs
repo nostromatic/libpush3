@@ -2,7 +2,7 @@
 //!
 //! Every constant in this module was empirically verified against a physical
 //! Ableton Push 3 Controller (Firmware `v1.0 build 91`, Windows `WINUSB`) in Milestone M0.
-//! See `docs/research/prior-art-and-protocol.md` for full hardware capture traces.
+//! See `docs/protocol.md` for full empirically verified hardware capture results.
 
 /// Ableton AG USB Vendor ID (`0x2982`).
 pub const ABLETON_VID: u16 = 0x2982;
