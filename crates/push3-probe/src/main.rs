@@ -30,8 +30,8 @@ use push3_core::sysex::{
     AftertouchMode, device_identity_request, set_aftertouch_mode, set_per_pad_pitch_bend,
 };
 use push3_core::{
-    DisplayWireFrame, LedColor, PadCoord, Push3Button, Push3Encoder, Push3Event, Push3Session,
-    SessionConfig, decode_midi_event,
+    DisplayWireFrame, EncoderBank, EncoderConfig, LedColor, PadCoord, Push3Button, Push3Encoder,
+    Push3Event, Push3Session, SessionConfig, decode_midi_event,
 };
 use push3_ui::demo::{DemoAppState, DemoPage};
 use push3_ui::{Push3Canvas, Theme};
@@ -416,7 +416,12 @@ fn run_led_test(port_substr: Option<&str>) -> Result<(), Box<dyn std::error::Err
     Ok(())
 }
 
-fn update_ui_demo_button_leds(session: &mut Push3Session, page: DemoPage) {
+fn sync_ui_demo_leds(
+    session: &mut Push3Session,
+    page: DemoPage,
+    accel_on: bool,
+    fine_active: bool,
+) {
     let active_idx = match page {
         DemoPage::ParameterBank => 0,
         DemoPage::ModuleBrowser => 1,
@@ -432,24 +437,71 @@ fn update_ui_demo_button_leds(session: &mut Push3Session, page: DemoPage) {
             .leds_mut()
             .set_button(Push3Button::UpperDisplay(i), color);
     }
+    session
+        .leds_mut()
+        .set_button(Push3Button::LowerDisplay(0), LedColor::WHITE);
+    session.leds_mut().set_button(
+        Push3Button::LowerDisplay(1),
+        if accel_on {
+            LedColor::WHITE
+        } else {
+            LedColor::DIM_WHITE
+        },
+    );
+    session.leds_mut().set_button(
+        Push3Button::LowerDisplay(2),
+        if fine_active {
+            LedColor::CYAN
+        } else {
+            LedColor::DIM_WHITE
+        },
+    );
 }
 
+#[allow(clippy::too_many_lines)]
 fn run_ui_demo(seconds: u64) -> Result<(), Box<dyn std::error::Error>> {
+    const DIAL_NAMES: [&str; 8] = [
+        "Cutoff",
+        "Resonance",
+        "FM Index",
+        "Morph",
+        "Decay",
+        "Drive",
+        "Reverb",
+        "Master",
+    ];
+
     println!("Opening Push 3 interactive UI showcase (`Push3Session::open_direct`)...");
     let mut session = Push3Session::open_direct(SessionConfig::default())?;
     let mut canvas = Push3Canvas::new();
     let theme = Theme::default();
-    let mut state = DemoAppState::default();
+    let defaults = DemoAppState::default();
+    let mut state = DemoAppState {
+        dial_touched: [false; 8],
+        footer_slot0_label: Some("Res: MED".to_string()),
+        footer_slot1_label: Some("Accel ON".to_string()),
+        footer_slot1_active: true,
+        ..defaults.clone()
+    };
+    let mut encoders = EncoderBank::new(EncoderConfig::default());
+    let mut shift_held = false;
+    let mut fine_latched = false;
+    let mut delete_held = false;
+    let mut toast_until: Option<Instant> = None;
     let mut events = Vec::with_capacity(64);
 
-    update_ui_demo_button_leds(&mut session, state.page);
+    sync_ui_demo_leds(&mut session, state.page, true, false);
     session.flush_leds()?;
 
     println!("Running interactive `push3-ui` demo for {seconds}s:");
-    println!("  - Upper Display buttons 1..3 : switch pages (PARAMS / PATCH / SEQ)");
-    println!("  - Encoders 1..8              : touch & turn dials live");
-    println!("  - Jog Wheel                  : scroll Patch Module Browser");
-    println!("  - Any Pad                    : lights up cyan while held");
+    println!("  - Upper Display 1..3 : switch pages (PARAMS / PATCH / SEQ)");
+    println!("  - Lower Display 1    : cycle encoder resolution (COARSE / MED / FINE)");
+    println!("  - Lower Display 2    : toggle velocity acceleration (Accel ON / Linear)");
+    println!("  - Shift / Lower 3    : 10x Fine precision mode");
+    println!("  - Delete + Touch Enc : reset dial to default value");
+    println!("  - Encoders 1..8      : capacitive touch highlights card, turn adjusts dial");
+    println!("  - Jog Wheel          : scroll Patch Module Browser");
+    println!("  - Any Pad            : lights up cyan while held");
 
     let start = Instant::now();
     let duration = Duration::from_secs(seconds);
@@ -467,6 +519,12 @@ fn run_ui_demo(seconds: u64) -> Result<(), Box<dyn std::error::Error>> {
             step_accum -= 0.25;
             state.playhead = (state.playhead + 1) % 16;
         }
+        if let Some(deadline) = toast_until
+            && now >= deadline
+        {
+            state.toast = None;
+            toast_until = None;
+        }
 
         events.clear();
         session.drain_events(&mut events);
@@ -477,35 +535,147 @@ fn run_ui_demo(seconds: u64) -> Result<(), Box<dyn std::error::Error>> {
                     pressed: true,
                 } => {
                     state.page = DemoPage::ParameterBank;
-                    update_ui_demo_button_leds(&mut session, state.page);
+                    sync_ui_demo_leds(
+                        &mut session,
+                        state.page,
+                        encoders.config().acceleration > 0.0,
+                        state.fine_active,
+                    );
                 }
                 Push3Event::Button {
                     button: Push3Button::UpperDisplay(1),
                     pressed: true,
                 } => {
                     state.page = DemoPage::ModuleBrowser;
-                    update_ui_demo_button_leds(&mut session, state.page);
+                    sync_ui_demo_leds(
+                        &mut session,
+                        state.page,
+                        encoders.config().acceleration > 0.0,
+                        state.fine_active,
+                    );
                 }
                 Push3Event::Button {
                     button: Push3Button::UpperDisplay(2),
                     pressed: true,
                 } => {
                     state.page = DemoPage::SequencerScope;
-                    update_ui_demo_button_leds(&mut session, state.page);
+                    sync_ui_demo_leds(
+                        &mut session,
+                        state.page,
+                        encoders.config().acceleration > 0.0,
+                        state.fine_active,
+                    );
+                }
+                Push3Event::Button {
+                    button: Push3Button::LowerDisplay(0),
+                    pressed: true,
+                } => {
+                    let next = encoders.config().sensitivity.next_preset();
+                    encoders.config_mut().sensitivity = next;
+                    state.footer_slot0_label = Some(format!("Res: {}", next.short_label()));
+                    state.toast = Some((
+                        format!("ENCODER: {}", next.short_label()),
+                        format!("{:.0} DETENTS / FULL SWEEP", next.steps_per_sweep()),
+                    ));
+                    toast_until = Some(now + Duration::from_millis(1200));
+                }
+                Push3Event::Button {
+                    button: Push3Button::LowerDisplay(1),
+                    pressed: true,
+                } => {
+                    let next_accel = if encoders.config().acceleration > 0.0 {
+                        0.0
+                    } else {
+                        0.35
+                    };
+                    encoders.config_mut().acceleration = next_accel;
+                    let on = next_accel > 0.0;
+                    state.footer_slot1_label =
+                        Some(if on { "Accel ON" } else { "Linear" }.to_string());
+                    state.footer_slot1_active = on;
+                    sync_ui_demo_leds(&mut session, state.page, on, state.fine_active);
+                    state.toast = Some((
+                        if on { "ACCELERATION ON" } else { "LINEAR MODE" }.to_string(),
+                        if on {
+                            "FAST SPINS SWEEP QUICKER"
+                        } else {
+                            "STRICT 1:1 DETENT STEPPING"
+                        }
+                        .to_string(),
+                    ));
+                    toast_until = Some(now + Duration::from_millis(1200));
+                }
+                Push3Event::Button {
+                    button: Push3Button::LowerDisplay(2),
+                    pressed: true,
+                } => {
+                    fine_latched = !fine_latched;
+                    state.fine_active = shift_held || fine_latched;
+                    sync_ui_demo_leds(
+                        &mut session,
+                        state.page,
+                        encoders.config().acceleration > 0.0,
+                        state.fine_active,
+                    );
+                }
+                Push3Event::Button {
+                    button: Push3Button::Shift,
+                    pressed,
+                } => {
+                    shift_held = pressed;
+                    state.fine_active = shift_held || fine_latched;
+                    sync_ui_demo_leds(
+                        &mut session,
+                        state.page,
+                        encoders.config().acceleration > 0.0,
+                        state.fine_active,
+                    );
+                }
+                Push3Event::Button {
+                    button: Push3Button::Delete,
+                    pressed,
+                } => {
+                    delete_held = pressed;
+                    if pressed {
+                        // Also reset any encoder currently being touched
+                        for slot in 0..8 {
+                            if state.dial_touched[slot] {
+                                state.dial_values[slot] = defaults.dial_values[slot];
+                                state.toast = Some((
+                                    format!("RESET: {}", DIAL_NAMES[slot]),
+                                    "RESTORED DEFAULT VALUE".to_string(),
+                                ));
+                                toast_until = Some(now + Duration::from_millis(1000));
+                            }
+                        }
+                    }
                 }
                 Push3Event::EncoderTouch {
                     encoder: Push3Encoder::Main(idx),
                     touched,
                 } if usize::from(idx) < 8 => {
-                    state.dial_touched[usize::from(idx)] = touched;
+                    let slot = usize::from(idx);
+                    state.dial_touched[slot] = touched;
+                    if touched && delete_held {
+                        state.dial_values[slot] = defaults.dial_values[slot];
+                        state.toast = Some((
+                            format!("RESET: {}", DIAL_NAMES[slot]),
+                            "RESTORED DEFAULT VALUE".to_string(),
+                        ));
+                        toast_until = Some(now + Duration::from_millis(1000));
+                    }
                 }
                 Push3Event::EncoderTurn {
-                    encoder: Push3Encoder::Main(idx),
+                    encoder: enc @ Push3Encoder::Main(idx),
                     delta,
                 } if usize::from(idx) < 8 => {
                     let slot = usize::from(idx);
-                    state.dial_values[slot] =
-                        (state.dial_values[slot] + f32::from(delta) * 0.015).clamp(0.0, 1.0);
+                    state.dial_values[slot] = encoders.apply_continuous(
+                        enc,
+                        state.dial_values[slot],
+                        delta,
+                        state.fine_active,
+                    );
                 }
                 Push3Event::JogWheelRotate { delta } => {
                     if delta > 0 {

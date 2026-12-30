@@ -38,6 +38,14 @@ pub struct DemoAppState {
     pub scope_phase: f32,
     /// Optional active toast banner (`(title, subtitle)`).
     pub toast: Option<(String, String)>,
+    /// Whether encoder Fine (`10x`) mode is currently active (highlights `Fine` footer tab).
+    pub fine_active: bool,
+    /// Optional dynamic label override for footer slot 0 (defaults to `"Bank 1"`).
+    pub footer_slot0_label: Option<String>,
+    /// Optional dynamic label override for footer slot 1 (defaults to `"Bank 2"`).
+    pub footer_slot1_label: Option<String>,
+    /// Whether footer slot 1 is highlighted active.
+    pub footer_slot1_active: bool,
 }
 
 impl Default for DemoAppState {
@@ -50,6 +58,10 @@ impl Default for DemoAppState {
             playhead: 4,
             scope_phase: 0.0,
             toast: None,
+            fine_active: false,
+            footer_slot0_label: None,
+            footer_slot1_label: None,
+            footer_slot1_active: false,
         }
     }
 }
@@ -109,21 +121,23 @@ impl DemoAppState {
             DemoPage::SequencerScope => self.render_sequencer_scope(canvas, theme),
         }
 
+        let slot0 = self.footer_slot0_label.as_deref().unwrap_or("Bank 1");
+        let slot1 = self.footer_slot1_label.as_deref().unwrap_or("Bank 2");
         let footers = [
             FooterSlot {
-                label: "Bank 1",
+                label: slot0,
                 active: true,
                 accent: None,
             },
             FooterSlot {
-                label: "Bank 2",
-                active: false,
+                label: slot1,
+                active: self.footer_slot1_active,
                 accent: None,
             },
             FooterSlot {
                 label: "Fine",
-                active: false,
-                accent: None,
+                active: self.fine_active,
+                accent: Some(Color::rgb(64, 206, 255)),
             },
             FooterSlot {
                 label: "Learn",

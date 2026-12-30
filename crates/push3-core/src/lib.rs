@@ -40,6 +40,7 @@
 pub mod constants;
 pub mod controls;
 pub mod display;
+pub mod encoder;
 pub mod error;
 pub mod led;
 pub mod mpe;
@@ -49,6 +50,7 @@ pub mod transport;
 
 pub use controls::{PadCoord, Push3Button, Push3Encoder, Push3Event, decode_midi_event};
 pub use display::{DisplayWireFrame, encode_rgba_frame_into, pack_bgr565};
+pub use encoder::{EncoderBank, EncoderConfig, EncoderSensitivity, encoder_slot};
 pub use error::Push3Error;
 pub use led::{LedAnimation, LedColor, LedSurface, Rgb8};
 pub use mpe::{MpeTracker, MpeVoice};
