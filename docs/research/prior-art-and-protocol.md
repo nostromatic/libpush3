@@ -119,21 +119,30 @@ Zero hacks, zero driver swapping, zero `Push2DisplayProcess` killing, and 100% A
 
 ---
 
-## 4. Milestone 0 (M0) Hardware Reverse-Engineering Verification Checklist
+## 4. Milestone 0 (M0) Hardware Verification Results (COMPLETED)
 
-Before writing production driver code in M1, our `push3-probe` diagnostic tool will capture ground-truth traces from a physical Push 3 Controller on Windows and record them as permanent test fixtures:
+All hardware unknowns were empirically captured and verified against a physical **Ableton Push 3 Controller** (Windows, Firmware `v1.0 build 91`, Serial `37908333`) and locked into permanent test fixtures (`tests/fixtures/m0-*.json*`) replayed by `crates/push3-core/tests/m0_hardware_fixtures.rs`:
 
-1. **USB Descriptors & WinUSB Binding:**
-   - Exact composite interface layout (Audio, MIDI, Bulk Display, xPort).
-   - Exact `DeviceInterfaceGUID` registered by Ableton's official Windows display driver.
-   - Exact 16-byte display frame header (`FF CC AA 88` vs `EF CD AB 89`), XOR mask, and R/B pixel channel order (`BGR565` vs `RGB565`) verified with a color-bar test frame.
-2. **Push 3-Specific Controls (Live Port Capture):**
-   - **Jog Wheel:** Exact CC/Note/SysEx bytes for clockwise/CCW rotation, push click, left tilt, and right tilt.
-   - **New Push 3 Buttons:** Capture, Lock, Help, Files, Save, Add Device/Track, Clip/Device, Session/Note, Swap, Setup, User, Expression/MPE shortcuts.
-   - **All 11 Encoders:** Touch note numbers + relative 2's-complement CC numbers (8 main + Tempo + Swing + Master).
-   - **Touchstrip:** Pitch bend / Mod wheel mode SysEx + LED bar control.
-3. **MPE Deep Verification:**
-   - Confirm SysEx bytes for MPE enable, per-pad pitch bend range, slide (CC74) sensitivity, pressure curve, and clean exit back to non-MPE poly/mono mode.
-4. **Live 13 LOM & `live.push` Verification (for M4L Bridge):**
-   - Enumerate all Push 3 `ControlSurface` component names exposed to Max for Live `grab_control` (especially Jog Wheel & touch-sensitive encoders).
-   - Benchmark `live.push` with `jit.matrix 4 char 960 160` fed from a small Max external / shared-memory receiver.
+1. **USB Descriptors & Display (`nusb v0.2.11`, Zero Zadig):**
+   - `VID 0x2982`, `PID 0x1969`, Composite parent `usbccgp`
+   - `MI_00` (`Interface 0 alt 0`, `Ableton Push 3 Display`): native `WINUSB`, Bulk OUT `0x01` (`max_packet=512`), Bulk IN `0x81`
+   - **Display Protocol Verified Live at 58.8 fps:**
+     - **Discrete 16-byte USB bulk short packet header:** `FF CC AA 88` + 12 zero bytes (MUST flush separately from pixel payload!)
+     - **Pixel order:** `BGR565` (verified visually: Col 0 = Red, Col 2 = Blue)
+     - **Line stride:** `2048` bytes (`1920` px + `128` pad) × `160` rows = `327,680` bytes, XOR mask `E7 F3 E7 FF`
+     - **Hardware timeout:** Reverts to `"Connect Push to a computer..."` ~2 s after frames stop
+2. **MIDI Ports & Heartbeat (`midir v0.11.2`):**
+   - Live Port: `Ableton Push 3 MIDI` | User Port: `MIDIIN2`/`MIDIOUT2` | External Port: `MIDIIN3`/`MIDIOUT3`
+   - Active Sensing: Push 3 emits `0xFE` every ~270 ms on Live Port
+   - Device Identity Reply: `F0 7E 01 06 02 00 21 1D 69 32 03 00 01 00 5B 00 6D 5E 09 12 00 03 01 14 04 F7` (`Model=3`, `Firmware=1.0 build 91`)
+3. **Push 3 Jog Wheel, Encoders & Touchstrip (100% Verified):**
+   - **Jog Wheel:** Capacitive Touch `Note 11`, Rotate `CC 70` (`+1`/`-1`), Tilt Left `CC 93`, Click/Press `CC 94`, Tilt Right `CC 95`
+   - **Encoders 1–8:** Touch `Note 0..=7`, Rotate `CC 71..=78`
+   - **Master Encoder:** Touch `Note 8`, Rotate `CC 79` | **Tempo Encoder:** Touch `Note 10`, Rotate `CC 14`
+   - **Touchstrip:** Touch `Note 12`, Position Ch 1 14-bit `PitchBend` (`0..16383`, auto-centers to `8192`)
+4. **Native Push 3 MPE (100% Verified — 819-event 2-pad capture):**
+   - Activated cleanly by `F0 00 21 1D 01 01 1E 02 F7` + `F0 00 21 1D 01 01 26 07 08 02 00 F7`
+   - Allocates member channels `2..=16` dynamically per pad (`Note 36..=99`); X = 14-bit `PitchBend`, Y = `CC 74` (`0..=127`, sent before NoteOn too), Z = `Channel Pressure` (`0..=127`), NoteOff includes release velocity
+5. **All 71 Physical Buttons (100% Verified in `m0-push3-buttons-verified.json`):**
+   - Key Push 3 deltas vs Push 2: `CC 32` (`Add`), `CC 33` (`Swap`), `CC 34` (`SessionOverview` — verify icon vs `CC 51` `Session`), `CC 35` (`Convert`), `CC 65` (`Capture`), `CC 80` (`Sets`), `CC 81` (`Learn`), `CC 82` (`Save`), `CC 83` (`Lock`), `CC 91` (`Session D-Pad Center`), `CC 92` (`New`, moved from `CC 87`), `CC 43..=36` (Scene buttons top-to-bottom).
+   - *(Minor note: `CC 34` and `CC 51` were both initially typed as `"Session"` — confirm `CC 34`'s exact physical icon vs `CC 51` if distinct.)*

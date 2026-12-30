@@ -1,0 +1,1623 @@
+{"elapsed_ms":170,"raw_hex":"F0 00 21 1D 01 01 0A 00 F7","bytes":[240,0,33,29,1,1,10,0,247],"summary":"SysEx: AbletonCommand { command: 10, payload: [0] }"}
+{"elapsed_ms":170,"raw_hex":"F0 7E 01 06 02 00 21 1D 69 32 03 00 01 00 5B 00 6D 5E 09 12 00 03 01 14 04 F7","bytes":[240,126,1,6,2,0,33,29,105,50,3,0,1,0,91,0,109,94,9,18,0,3,1,20,4,247],"summary":"SysEx: DeviceIdentityReply { manufacturer_id: [0, 33, 29], family: 6505, model: 3, firmware_major: 1, firmware_minor: 0, build: 91 }"}
+{"elapsed_ms":176,"raw_hex":"B0 7B 00","bytes":[176,123,0],"summary":"CC         ch= 1 cc=123 val=  0 (rel= +0)"}
+{"elapsed_ms":5053,"raw_hex":"90 0B 7F","bytes":[144,11,127],"summary":"NoteOn     ch= 1 note= 11 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":5544,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":5700,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":5875,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":6119,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":6314,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":6502,"raw_hex":"B0 46 01","bytes":[176,70,1],"summary":"CC         ch= 1 cc= 70 val=  1 (rel= +1)"}
+{"elapsed_ms":6777,"raw_hex":"90 0B 00","bytes":[144,11,0],"summary":"NoteOn     ch= 1 note= 11 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":6901,"raw_hex":"90 0B 7F","bytes":[144,11,127],"summary":"NoteOn     ch= 1 note= 11 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":7727,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":7831,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":7982,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":8154,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":8350,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":8553,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":8805,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":8997,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":9360,"raw_hex":"B0 46 7F","bytes":[176,70,127],"summary":"CC         ch= 1 cc= 70 val=127 (rel= -1)"}
+{"elapsed_ms":9743,"raw_hex":"90 0B 00","bytes":[144,11,0],"summary":"NoteOn     ch= 1 note= 11 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":10082,"raw_hex":"90 0B 7F","bytes":[144,11,127],"summary":"NoteOn     ch= 1 note= 11 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":11152,"raw_hex":"B0 5E 7F","bytes":[176,94,127],"summary":"CC         ch= 1 cc= 94 val=127 (rel= -1)"}
+{"elapsed_ms":11378,"raw_hex":"B0 5E 00","bytes":[176,94,0],"summary":"CC         ch= 1 cc= 94 val=  0 (rel= +0)"}
+{"elapsed_ms":11722,"raw_hex":"90 0B 00","bytes":[144,11,0],"summary":"NoteOn     ch= 1 note= 11 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":12186,"raw_hex":"90 0B 7F","bytes":[144,11,127],"summary":"NoteOn     ch= 1 note= 11 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":13696,"raw_hex":"B0 5D 7F","bytes":[176,93,127],"summary":"CC         ch= 1 cc= 93 val=127 (rel= -1)"}
+{"elapsed_ms":13984,"raw_hex":"B0 5D 00","bytes":[176,93,0],"summary":"CC         ch= 1 cc= 93 val=  0 (rel= +0)"}
+{"elapsed_ms":15376,"raw_hex":"B0 5F 7F","bytes":[176,95,127],"summary":"CC         ch= 1 cc= 95 val=127 (rel= -1)"}
+{"elapsed_ms":15676,"raw_hex":"B0 5F 00","bytes":[176,95,0],"summary":"CC         ch= 1 cc= 95 val=  0 (rel= +0)"}
+{"elapsed_ms":15977,"raw_hex":"90 0B 00","bytes":[144,11,0],"summary":"NoteOn     ch= 1 note= 11 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":17581,"raw_hex":"90 00 7F","bytes":[144,0,127],"summary":"NoteOn     ch= 1 note=  0 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":17721,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17737,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17749,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17761,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17769,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17777,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17785,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17793,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17797,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17801,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17809,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17813,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17821,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17825,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17829,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17833,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17841,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17845,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17849,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17852,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17857,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17861,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17864,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17869,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17872,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17880,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17885,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17889,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17893,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17897,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17900,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17904,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17908,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17912,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17916,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17920,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17924,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17928,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17932,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17936,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17940,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17944,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17948,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17952,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17956,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17960,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17964,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17968,"raw_hex":"B0 47 02","bytes":[176,71,2],"summary":"CC         ch= 1 cc= 71 val=  2 (rel= +2)"}
+{"elapsed_ms":17972,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17976,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17981,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17984,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17988,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17992,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":17996,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18000,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18004,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18008,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18012,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18016,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18020,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18028,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18032,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18036,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18040,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18044,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18048,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18052,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18056,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18060,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18068,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18072,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18076,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18080,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18088,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18092,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18100,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18104,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18112,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18116,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18120,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18128,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18132,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18140,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18152,"raw_hex":"B0 47 01","bytes":[176,71,1],"summary":"CC         ch= 1 cc= 71 val=  1 (rel= +1)"}
+{"elapsed_ms":18180,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18188,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18196,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18200,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18204,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18208,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18212,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18216,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18220,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18224,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18228,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18232,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18236,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18240,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18244,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18248,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18252,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18256,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18260,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18264,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18268,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18272,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18276,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18280,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18284,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18288,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18291,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18295,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18300,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18303,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18307,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18311,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18315,"raw_hex":"B0 47 7E","bytes":[176,71,126],"summary":"CC         ch= 1 cc= 71 val=126 (rel= -2)"}
+{"elapsed_ms":18319,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18323,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18327,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18332,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18335,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18339,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18343,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18347,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18351,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18355,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18359,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18363,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18367,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18371,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18375,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18379,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18387,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18391,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18399,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18403,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18407,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18411,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18420,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18423,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18431,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18435,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18443,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18451,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18455,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18464,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18471,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18479,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18487,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18499,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18511,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18531,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18551,"raw_hex":"B0 47 7F","bytes":[176,71,127],"summary":"CC         ch= 1 cc= 71 val=127 (rel= -1)"}
+{"elapsed_ms":18759,"raw_hex":"90 00 00","bytes":[144,0,0],"summary":"NoteOn     ch= 1 note=  0 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":19232,"raw_hex":"90 01 7F","bytes":[144,1,127],"summary":"NoteOn     ch= 1 note=  1 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":19411,"raw_hex":"90 01 00","bytes":[144,1,0],"summary":"NoteOn     ch= 1 note=  1 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":19579,"raw_hex":"90 01 7F","bytes":[144,1,127],"summary":"NoteOn     ch= 1 note=  1 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":19886,"raw_hex":"90 01 00","bytes":[144,1,0],"summary":"NoteOn     ch= 1 note=  1 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":22010,"raw_hex":"90 01 7F","bytes":[144,1,127],"summary":"NoteOn     ch= 1 note=  1 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":22177,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22193,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22205,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22213,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22221,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22225,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22233,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22241,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22249,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22253,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22257,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22265,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22269,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22277,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22285,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22289,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22297,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22301,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22309,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22313,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22317,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22325,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22329,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22337,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22341,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22349,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22353,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22357,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22365,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22369,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22377,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22381,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22389,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22393,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22401,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22405,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22409,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22413,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22417,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22425,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22428,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22433,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22436,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22441,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22445,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22448,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22452,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22461,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22464,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22468,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22472,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22476,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22480,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22484,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22488,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22493,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22497,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22500,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22505,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22509,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22517,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22520,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22525,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22528,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22532,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22537,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22544,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22548,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22552,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22561,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22564,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22573,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22576,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22584,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22592,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22604,"raw_hex":"B0 48 01","bytes":[176,72,1],"summary":"CC         ch= 1 cc= 72 val=  1 (rel= +1)"}
+{"elapsed_ms":22641,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22656,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22664,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22668,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22676,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22680,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22688,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22692,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22696,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22700,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22704,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22708,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22712,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22716,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22720,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22724,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22728,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22732,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22736,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22740,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22744,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22748,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22752,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22756,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22760,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22764,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22768,"raw_hex":"B0 48 7E","bytes":[176,72,126],"summary":"CC         ch= 1 cc= 72 val=126 (rel= -2)"}
+{"elapsed_ms":22772,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22776,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22780,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22784,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22788,"raw_hex":"B0 48 7E","bytes":[176,72,126],"summary":"CC         ch= 1 cc= 72 val=126 (rel= -2)"}
+{"elapsed_ms":22792,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22796,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22800,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22804,"raw_hex":"B0 48 7E","bytes":[176,72,126],"summary":"CC         ch= 1 cc= 72 val=126 (rel= -2)"}
+{"elapsed_ms":22808,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22812,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22816,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22820,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22824,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22828,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22832,"raw_hex":"B0 48 7E","bytes":[176,72,126],"summary":"CC         ch= 1 cc= 72 val=126 (rel= -2)"}
+{"elapsed_ms":22836,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22840,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22844,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22848,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22852,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22856,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22860,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22864,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22868,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22872,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22875,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22880,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22883,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22887,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22891,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22896,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22900,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22907,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22911,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22915,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22919,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22923,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22931,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22935,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22939,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22948,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22955,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22959,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22967,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22971,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22983,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22987,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":22996,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23004,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23012,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23019,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23031,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23043,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23059,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23071,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23099,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23143,"raw_hex":"B0 48 7F","bytes":[176,72,127],"summary":"CC         ch= 1 cc= 72 val=127 (rel= -1)"}
+{"elapsed_ms":23490,"raw_hex":"90 01 00","bytes":[144,1,0],"summary":"NoteOn     ch= 1 note=  1 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":25498,"raw_hex":"90 02 7F","bytes":[144,2,127],"summary":"NoteOn     ch= 1 note=  2 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":25562,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25574,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25586,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25594,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25606,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25610,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25618,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25626,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25630,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25634,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25642,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25646,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25654,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25662,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25670,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25678,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25686,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25693,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25697,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25701,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25709,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25713,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25717,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25722,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25726,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25733,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25738,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25741,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25745,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25749,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25753,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25757,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25761,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25765,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25769,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25777,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25781,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25785,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25789,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25793,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25797,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25801,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25810,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25813,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25817,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25825,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25829,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25837,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25845,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25849,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25857,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25865,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25869,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25873,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25881,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25885,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25889,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25897,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25901,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25909,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25921,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25929,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25937,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25949,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":25973,"raw_hex":"B0 49 01","bytes":[176,73,1],"summary":"CC         ch= 1 cc= 73 val=  1 (rel= +1)"}
+{"elapsed_ms":26021,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26041,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26053,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26061,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26065,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26069,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26073,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26077,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26081,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26085,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26089,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26093,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26097,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26101,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26105,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26109,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26113,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26117,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26121,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26125,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26128,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26132,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26136,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26140,"raw_hex":"B0 49 7E","bytes":[176,73,126],"summary":"CC         ch= 1 cc= 73 val=126 (rel= -2)"}
+{"elapsed_ms":26144,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26148,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26152,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26156,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26160,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26164,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26169,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26173,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26177,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26184,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26188,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26192,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26197,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26204,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26208,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26212,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26220,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26224,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26232,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26240,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26248,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26252,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26260,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26268,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26280,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26284,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26296,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26304,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26312,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26324,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26332,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26344,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26352,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26360,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26372,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26384,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26400,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26416,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26440,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26456,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26476,"raw_hex":"B0 49 7F","bytes":[176,73,127],"summary":"CC         ch= 1 cc= 73 val=127 (rel= -1)"}
+{"elapsed_ms":26799,"raw_hex":"90 02 00","bytes":[144,2,0],"summary":"NoteOn     ch= 1 note=  2 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":27636,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27656,"raw_hex":"90 03 7F","bytes":[144,3,127],"summary":"NoteOn     ch= 1 note=  3 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":27656,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27668,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27679,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27688,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27695,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27704,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27711,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27719,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27727,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27735,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27744,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27748,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27756,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27763,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27768,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27771,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27779,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27787,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27795,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27803,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27807,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27815,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27823,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27831,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27839,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27847,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27855,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27863,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27875,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27887,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27907,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27927,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27943,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27955,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27967,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27975,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27982,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27986,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":27994,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28003,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28007,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28015,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28023,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28031,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28039,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28047,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28055,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28063,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28071,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28079,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28091,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28103,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28118,"raw_hex":"B0 4A 01","bytes":[176,74,1],"summary":"CC         ch= 1 cc= 74 val=  1 (rel= +1)"}
+{"elapsed_ms":28150,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28166,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28170,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28178,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28182,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28191,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28194,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28198,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28202,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28206,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28214,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28218,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28222,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28230,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28234,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28238,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28242,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28250,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28254,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28258,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28262,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28266,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28270,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28278,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28282,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28286,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28294,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28298,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28306,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28314,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28318,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28326,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28334,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28338,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28346,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28350,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28358,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28362,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28365,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28374,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28378,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28381,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28390,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28394,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28401,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28405,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28414,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28422,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28430,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28438,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28446,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28458,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28470,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28478,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28489,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28501,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28517,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28530,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28541,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28558,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28573,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28601,"raw_hex":"B0 4A 7F","bytes":[176,74,127],"summary":"CC         ch= 1 cc= 74 val=127 (rel= -1)"}
+{"elapsed_ms":28912,"raw_hex":"90 03 00","bytes":[144,3,0],"summary":"NoteOn     ch= 1 note=  3 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":29665,"raw_hex":"90 04 7F","bytes":[144,4,127],"summary":"NoteOn     ch= 1 note=  4 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":29709,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29717,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29725,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29729,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29737,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29741,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29745,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29753,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29756,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29760,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29764,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29768,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29772,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29776,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29780,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29784,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29788,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29792,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29796,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29800,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29804,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29808,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29812,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29817,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29820,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29824,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29828,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29832,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29836,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29840,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29844,"raw_hex":"B0 4B 02","bytes":[176,75,2],"summary":"CC         ch= 1 cc= 75 val=  2 (rel= +2)"}
+{"elapsed_ms":29848,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29852,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29857,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29860,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29864,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29868,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29872,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29876,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29880,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29884,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29889,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29892,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29896,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29900,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29904,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29908,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29912,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29916,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29924,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29928,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29932,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29936,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29940,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29948,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29952,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29956,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29964,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29968,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29972,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29980,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29988,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":29996,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":30004,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":30024,"raw_hex":"B0 4B 01","bytes":[176,75,1],"summary":"CC         ch= 1 cc= 75 val=  1 (rel= +1)"}
+{"elapsed_ms":30088,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30100,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30104,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30112,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30116,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30120,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30124,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30128,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30132,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30136,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30140,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30144,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30148,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30152,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30156,"raw_hex":"B0 4B 7E","bytes":[176,75,126],"summary":"CC         ch= 1 cc= 75 val=126 (rel= -2)"}
+{"elapsed_ms":30160,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30164,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30168,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30172,"raw_hex":"B0 4B 7E","bytes":[176,75,126],"summary":"CC         ch= 1 cc= 75 val=126 (rel= -2)"}
+{"elapsed_ms":30176,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30180,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30184,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30188,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30192,"raw_hex":"B0 4B 7E","bytes":[176,75,126],"summary":"CC         ch= 1 cc= 75 val=126 (rel= -2)"}
+{"elapsed_ms":30196,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30200,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30204,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30208,"raw_hex":"B0 4B 7E","bytes":[176,75,126],"summary":"CC         ch= 1 cc= 75 val=126 (rel= -2)"}
+{"elapsed_ms":30212,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30216,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30219,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30223,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30227,"raw_hex":"B0 4B 7E","bytes":[176,75,126],"summary":"CC         ch= 1 cc= 75 val=126 (rel= -2)"}
+{"elapsed_ms":30232,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30235,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30239,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30243,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30247,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30255,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30259,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30267,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30271,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30275,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30283,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30292,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30299,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30308,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30323,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30331,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30347,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30359,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30375,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30392,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30408,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30423,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30439,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30463,"raw_hex":"B0 4B 7F","bytes":[176,75,127],"summary":"CC         ch= 1 cc= 75 val=127 (rel= -1)"}
+{"elapsed_ms":30747,"raw_hex":"90 04 00","bytes":[144,4,0],"summary":"NoteOn     ch= 1 note=  4 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":31690,"raw_hex":"90 05 7F","bytes":[144,5,127],"summary":"NoteOn     ch= 1 note=  5 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":32170,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32190,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32202,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32214,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32221,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32229,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32233,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32237,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32245,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32249,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32253,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32257,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32261,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32265,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32269,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32273,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32277,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32281,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32285,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32289,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32293,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32297,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32301,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32305,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32309,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32313,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32317,"raw_hex":"B0 4C 02","bytes":[176,76,2],"summary":"CC         ch= 1 cc= 76 val=  2 (rel= +2)"}
+{"elapsed_ms":32321,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32325,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32329,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32333,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32337,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32341,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32345,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32349,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32353,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32357,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32361,"raw_hex":"B0 4C 02","bytes":[176,76,2],"summary":"CC         ch= 1 cc= 76 val=  2 (rel= +2)"}
+{"elapsed_ms":32365,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32369,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32373,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32377,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32381,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32385,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32389,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32393,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32397,"raw_hex":"B0 4C 02","bytes":[176,76,2],"summary":"CC         ch= 1 cc= 76 val=  2 (rel= +2)"}
+{"elapsed_ms":32401,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32405,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32409,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32413,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32417,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32421,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32425,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32429,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32433,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32441,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32445,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32449,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32457,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32461,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32465,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32473,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32477,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32485,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32493,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32501,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32516,"raw_hex":"B0 4C 01","bytes":[176,76,1],"summary":"CC         ch= 1 cc= 76 val=  1 (rel= +1)"}
+{"elapsed_ms":32553,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32564,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32568,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32572,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32576,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32580,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32584,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32588,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32592,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32596,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32600,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32605,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32608,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32613,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32616,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32620,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32624,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32629,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32632,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32636,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32640,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32644,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32648,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32652,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32656,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32660,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32664,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32668,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32672,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32676,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32681,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32684,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32688,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32692,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32696,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32700,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32704,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32708,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32712,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32716,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32720,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32725,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32728,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32732,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32736,"raw_hex":"B0 4C 7E","bytes":[176,76,126],"summary":"CC         ch= 1 cc= 76 val=126 (rel= -2)"}
+{"elapsed_ms":32740,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32744,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32748,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32752,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32756,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32760,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32764,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32769,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32772,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32776,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32780,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32784,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32792,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32796,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32804,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32808,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32816,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32820,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32828,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32836,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32844,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32848,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32860,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32868,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32876,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32888,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32900,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32908,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32920,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32940,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":32964,"raw_hex":"B0 4C 7F","bytes":[176,76,127],"summary":"CC         ch= 1 cc= 76 val=127 (rel= -1)"}
+{"elapsed_ms":33291,"raw_hex":"90 05 00","bytes":[144,5,0],"summary":"NoteOn     ch= 1 note=  5 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":33858,"raw_hex":"90 06 7F","bytes":[144,6,127],"summary":"NoteOn     ch= 1 note=  6 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":34265,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34345,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34365,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34377,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34389,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34400,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34404,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34413,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34420,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34429,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34436,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34445,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34452,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34456,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34464,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34468,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34477,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34480,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34484,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34488,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34492,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34496,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34500,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34508,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34512,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34516,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34520,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34524,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34528,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34532,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34536,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34540,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34544,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34548,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34552,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34556,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34560,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34564,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34568,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34572,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34576,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34580,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34584,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34588,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34592,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34596,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34600,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34604,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34608,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34612,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34616,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34620,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34624,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34628,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34632,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34636,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34644,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34648,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34656,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34660,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34668,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34676,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34684,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34700,"raw_hex":"B0 4D 01","bytes":[176,77,1],"summary":"CC         ch= 1 cc= 77 val=  1 (rel= +1)"}
+{"elapsed_ms":34748,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34760,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34764,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34768,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34772,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34776,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34780,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34784,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34788,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34792,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34796,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34799,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34803,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34807,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34811,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34815,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34819,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34823,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34827,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34831,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34835,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34839,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34843,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34847,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34851,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34855,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34859,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34863,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34867,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34871,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34875,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34879,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34883,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34887,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34891,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34895,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34899,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34903,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34907,"raw_hex":"B0 4D 7E","bytes":[176,77,126],"summary":"CC         ch= 1 cc= 77 val=126 (rel= -2)"}
+{"elapsed_ms":34911,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34915,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34919,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34923,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34927,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34931,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34935,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34943,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34947,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34951,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34955,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34963,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34967,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34971,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34979,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34987,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":34991,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35003,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35011,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35023,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35035,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35047,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35063,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35083,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35107,"raw_hex":"B0 4D 7F","bytes":[176,77,127],"summary":"CC         ch= 1 cc= 77 val=127 (rel= -1)"}
+{"elapsed_ms":35387,"raw_hex":"90 06 00","bytes":[144,6,0],"summary":"NoteOn     ch= 1 note=  6 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":35815,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":35856,"raw_hex":"90 07 7F","bytes":[144,7,127],"summary":"NoteOn     ch= 1 note=  7 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":36238,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36250,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36262,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36270,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36278,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36290,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36298,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36306,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36314,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36322,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36326,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36330,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36338,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36342,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36346,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36350,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36354,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36358,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36362,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36366,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36370,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36374,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36378,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36382,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36386,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36390,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36394,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36398,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36402,"raw_hex":"B0 4E 02","bytes":[176,78,2],"summary":"CC         ch= 1 cc= 78 val=  2 (rel= +2)"}
+{"elapsed_ms":36406,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36410,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36414,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36418,"raw_hex":"B0 4E 02","bytes":[176,78,2],"summary":"CC         ch= 1 cc= 78 val=  2 (rel= +2)"}
+{"elapsed_ms":36422,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36426,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36430,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36434,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36438,"raw_hex":"B0 4E 02","bytes":[176,78,2],"summary":"CC         ch= 1 cc= 78 val=  2 (rel= +2)"}
+{"elapsed_ms":36442,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36446,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36450,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36454,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36458,"raw_hex":"B0 4E 02","bytes":[176,78,2],"summary":"CC         ch= 1 cc= 78 val=  2 (rel= +2)"}
+{"elapsed_ms":36462,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36466,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36470,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36474,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36478,"raw_hex":"B0 4E 02","bytes":[176,78,2],"summary":"CC         ch= 1 cc= 78 val=  2 (rel= +2)"}
+{"elapsed_ms":36482,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36486,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36490,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36494,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36498,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36502,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36506,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36510,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36514,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36518,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36522,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36530,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36534,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36538,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36542,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36550,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36554,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36562,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36570,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36578,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36586,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36598,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36606,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36622,"raw_hex":"B0 4E 01","bytes":[176,78,1],"summary":"CC         ch= 1 cc= 78 val=  1 (rel= +1)"}
+{"elapsed_ms":36670,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36685,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36689,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36697,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36701,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36705,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36709,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36713,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36717,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36721,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36725,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36729,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36733,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36737,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36741,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36745,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36749,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36753,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36757,"raw_hex":"B0 4E 7E","bytes":[176,78,126],"summary":"CC         ch= 1 cc= 78 val=126 (rel= -2)"}
+{"elapsed_ms":36761,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36765,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36769,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36773,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36777,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36781,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36785,"raw_hex":"B0 4E 7E","bytes":[176,78,126],"summary":"CC         ch= 1 cc= 78 val=126 (rel= -2)"}
+{"elapsed_ms":36789,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36793,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36797,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36801,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36805,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36809,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36813,"raw_hex":"B0 4E 7E","bytes":[176,78,126],"summary":"CC         ch= 1 cc= 78 val=126 (rel= -2)"}
+{"elapsed_ms":36817,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36821,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36825,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36829,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36833,"raw_hex":"B0 4E 7E","bytes":[176,78,126],"summary":"CC         ch= 1 cc= 78 val=126 (rel= -2)"}
+{"elapsed_ms":36837,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36841,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36845,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36849,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36853,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36857,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36861,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36865,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36869,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36874,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36877,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36881,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36889,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36893,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36901,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36905,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36913,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36917,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36921,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36929,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36937,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36941,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36949,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36953,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36961,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36969,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36977,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":36993,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":37005,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":37033,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":37164,"raw_hex":"B0 4E 7F","bytes":[176,78,127],"summary":"CC         ch= 1 cc= 78 val=127 (rel= -1)"}
+{"elapsed_ms":37336,"raw_hex":"90 07 00","bytes":[144,7,0],"summary":"NoteOn     ch= 1 note=  7 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":38994,"raw_hex":"90 08 7F","bytes":[144,8,127],"summary":"NoteOn     ch= 1 note=  8 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":39988,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40096,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40180,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40259,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40367,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40435,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40507,"raw_hex":"B0 4F 01","bytes":[176,79,1],"summary":"CC         ch= 1 cc= 79 val=  1 (rel= +1)"}
+{"elapsed_ms":40738,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40786,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40818,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40850,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40878,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40918,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":40958,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":41006,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":41058,"raw_hex":"B0 4F 7F","bytes":[176,79,127],"summary":"CC         ch= 1 cc= 79 val=127 (rel= -1)"}
+{"elapsed_ms":41409,"raw_hex":"90 08 00","bytes":[144,8,0],"summary":"NoteOn     ch= 1 note=  8 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":43411,"raw_hex":"90 0A 7F","bytes":[144,10,127],"summary":"NoteOn     ch= 1 note= 10 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":43670,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":43726,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":43774,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":43838,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":43933,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44045,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44217,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44281,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44329,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44376,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44420,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44464,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44504,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44544,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44580,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44612,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44656,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44752,"raw_hex":"B0 0E 01","bytes":[176,14,1],"summary":"CC         ch= 1 cc= 14 val=  1 (rel= +1)"}
+{"elapsed_ms":44851,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44891,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44919,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44943,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44963,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":44983,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":45011,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":45083,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":45163,"raw_hex":"B0 0E 7F","bytes":[176,14,127],"summary":"CC         ch= 1 cc= 14 val=127 (rel= -1)"}
+{"elapsed_ms":45829,"raw_hex":"90 0A 00","bytes":[144,10,0],"summary":"NoteOn     ch= 1 note= 10 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":47954,"raw_hex":"90 0C 7F","bytes":[144,12,127],"summary":"NoteOn     ch= 1 note= 12 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":47955,"raw_hex":"E0 40 7E","bytes":[224,64,126],"summary":"PitchBend  ch= 1 val=+8000 (raw=16192)"}
+{"elapsed_ms":48042,"raw_hex":"E0 00 7E","bytes":[224,0,126],"summary":"PitchBend  ch= 1 val=+7936 (raw=16128)"}
+{"elapsed_ms":48062,"raw_hex":"E0 40 7D","bytes":[224,64,125],"summary":"PitchBend  ch= 1 val=+7872 (raw=16064)"}
+{"elapsed_ms":48081,"raw_hex":"E0 00 7D","bytes":[224,0,125],"summary":"PitchBend  ch= 1 val=+7808 (raw=16000)"}
+{"elapsed_ms":48093,"raw_hex":"E0 40 7C","bytes":[224,64,124],"summary":"PitchBend  ch= 1 val=+7744 (raw=15936)"}
+{"elapsed_ms":48106,"raw_hex":"E0 00 7C","bytes":[224,0,124],"summary":"PitchBend  ch= 1 val=+7680 (raw=15872)"}
+{"elapsed_ms":48112,"raw_hex":"E0 40 7B","bytes":[224,64,123],"summary":"PitchBend  ch= 1 val=+7616 (raw=15808)"}
+{"elapsed_ms":48124,"raw_hex":"E0 40 7A","bytes":[224,64,122],"summary":"PitchBend  ch= 1 val=+7488 (raw=15680)"}
+{"elapsed_ms":48137,"raw_hex":"E0 00 7A","bytes":[224,0,122],"summary":"PitchBend  ch= 1 val=+7424 (raw=15616)"}
+{"elapsed_ms":48143,"raw_hex":"E0 40 79","bytes":[224,64,121],"summary":"PitchBend  ch= 1 val=+7360 (raw=15552)"}
+{"elapsed_ms":48150,"raw_hex":"E0 00 79","bytes":[224,0,121],"summary":"PitchBend  ch= 1 val=+7296 (raw=15488)"}
+{"elapsed_ms":48156,"raw_hex":"E0 40 78","bytes":[224,64,120],"summary":"PitchBend  ch= 1 val=+7232 (raw=15424)"}
+{"elapsed_ms":48162,"raw_hex":"E0 40 77","bytes":[224,64,119],"summary":"PitchBend  ch= 1 val=+7104 (raw=15296)"}
+{"elapsed_ms":48169,"raw_hex":"E0 00 77","bytes":[224,0,119],"summary":"PitchBend  ch= 1 val=+7040 (raw=15232)"}
+{"elapsed_ms":48175,"raw_hex":"E0 40 76","bytes":[224,64,118],"summary":"PitchBend  ch= 1 val=+6976 (raw=15168)"}
+{"elapsed_ms":48181,"raw_hex":"E0 40 75","bytes":[224,64,117],"summary":"PitchBend  ch= 1 val=+6848 (raw=15040)"}
+{"elapsed_ms":48187,"raw_hex":"E0 00 75","bytes":[224,0,117],"summary":"PitchBend  ch= 1 val=+6784 (raw=14976)"}
+{"elapsed_ms":48194,"raw_hex":"E0 40 74","bytes":[224,64,116],"summary":"PitchBend  ch= 1 val=+6720 (raw=14912)"}
+{"elapsed_ms":48200,"raw_hex":"E0 00 74","bytes":[224,0,116],"summary":"PitchBend  ch= 1 val=+6656 (raw=14848)"}
+{"elapsed_ms":48206,"raw_hex":"E0 40 73","bytes":[224,64,115],"summary":"PitchBend  ch= 1 val=+6592 (raw=14784)"}
+{"elapsed_ms":48213,"raw_hex":"E0 40 72","bytes":[224,64,114],"summary":"PitchBend  ch= 1 val=+6464 (raw=14656)"}
+{"elapsed_ms":48219,"raw_hex":"E0 00 72","bytes":[224,0,114],"summary":"PitchBend  ch= 1 val=+6400 (raw=14592)"}
+{"elapsed_ms":48225,"raw_hex":"E0 40 71","bytes":[224,64,113],"summary":"PitchBend  ch= 1 val=+6336 (raw=14528)"}
+{"elapsed_ms":48232,"raw_hex":"E0 00 71","bytes":[224,0,113],"summary":"PitchBend  ch= 1 val=+6272 (raw=14464)"}
+{"elapsed_ms":48238,"raw_hex":"E0 40 70","bytes":[224,64,112],"summary":"PitchBend  ch= 1 val=+6208 (raw=14400)"}
+{"elapsed_ms":48244,"raw_hex":"E0 00 70","bytes":[224,0,112],"summary":"PitchBend  ch= 1 val=+6144 (raw=14336)"}
+{"elapsed_ms":48250,"raw_hex":"E0 00 6F","bytes":[224,0,111],"summary":"PitchBend  ch= 1 val=+6016 (raw=14208)"}
+{"elapsed_ms":48257,"raw_hex":"E0 40 6E","bytes":[224,64,110],"summary":"PitchBend  ch= 1 val=+5952 (raw=14144)"}
+{"elapsed_ms":48263,"raw_hex":"E0 00 6E","bytes":[224,0,110],"summary":"PitchBend  ch= 1 val=+5888 (raw=14080)"}
+{"elapsed_ms":48269,"raw_hex":"E0 40 6D","bytes":[224,64,109],"summary":"PitchBend  ch= 1 val=+5824 (raw=14016)"}
+{"elapsed_ms":48276,"raw_hex":"E0 40 6C","bytes":[224,64,108],"summary":"PitchBend  ch= 1 val=+5696 (raw=13888)"}
+{"elapsed_ms":48282,"raw_hex":"E0 00 6C","bytes":[224,0,108],"summary":"PitchBend  ch= 1 val=+5632 (raw=13824)"}
+{"elapsed_ms":48288,"raw_hex":"E0 00 6B","bytes":[224,0,107],"summary":"PitchBend  ch= 1 val=+5504 (raw=13696)"}
+{"elapsed_ms":48295,"raw_hex":"E0 40 6A","bytes":[224,64,106],"summary":"PitchBend  ch= 1 val=+5440 (raw=13632)"}
+{"elapsed_ms":48301,"raw_hex":"E0 40 69","bytes":[224,64,105],"summary":"PitchBend  ch= 1 val=+5312 (raw=13504)"}
+{"elapsed_ms":48307,"raw_hex":"E0 40 68","bytes":[224,64,104],"summary":"PitchBend  ch= 1 val=+5184 (raw=13376)"}
+{"elapsed_ms":48313,"raw_hex":"E0 40 67","bytes":[224,64,103],"summary":"PitchBend  ch= 1 val=+5056 (raw=13248)"}
+{"elapsed_ms":48320,"raw_hex":"E0 40 66","bytes":[224,64,102],"summary":"PitchBend  ch= 1 val=+4928 (raw=13120)"}
+{"elapsed_ms":48326,"raw_hex":"E0 00 65","bytes":[224,0,101],"summary":"PitchBend  ch= 1 val=+4736 (raw=12928)"}
+{"elapsed_ms":48332,"raw_hex":"E0 00 64","bytes":[224,0,100],"summary":"PitchBend  ch= 1 val=+4608 (raw=12800)"}
+{"elapsed_ms":48339,"raw_hex":"E0 00 63","bytes":[224,0,99],"summary":"PitchBend  ch= 1 val=+4480 (raw=12672)"}
+{"elapsed_ms":48345,"raw_hex":"E0 00 62","bytes":[224,0,98],"summary":"PitchBend  ch= 1 val=+4352 (raw=12544)"}
+{"elapsed_ms":48351,"raw_hex":"E0 00 61","bytes":[224,0,97],"summary":"PitchBend  ch= 1 val=+4224 (raw=12416)"}
+{"elapsed_ms":48357,"raw_hex":"E0 00 60","bytes":[224,0,96],"summary":"PitchBend  ch= 1 val=+4096 (raw=12288)"}
+{"elapsed_ms":48364,"raw_hex":"E0 00 5F","bytes":[224,0,95],"summary":"PitchBend  ch= 1 val=+3968 (raw=12160)"}
+{"elapsed_ms":48370,"raw_hex":"E0 40 5E","bytes":[224,64,94],"summary":"PitchBend  ch= 1 val=+3904 (raw=12096)"}
+{"elapsed_ms":48376,"raw_hex":"E0 00 5E","bytes":[224,0,94],"summary":"PitchBend  ch= 1 val=+3840 (raw=12032)"}
+{"elapsed_ms":48383,"raw_hex":"E0 00 5D","bytes":[224,0,93],"summary":"PitchBend  ch= 1 val=+3712 (raw=11904)"}
+{"elapsed_ms":48389,"raw_hex":"E0 40 5C","bytes":[224,64,92],"summary":"PitchBend  ch= 1 val=+3648 (raw=11840)"}
+{"elapsed_ms":48396,"raw_hex":"E0 40 5B","bytes":[224,64,91],"summary":"PitchBend  ch= 1 val=+3520 (raw=11712)"}
+{"elapsed_ms":48402,"raw_hex":"E0 00 5B","bytes":[224,0,91],"summary":"PitchBend  ch= 1 val=+3456 (raw=11648)"}
+{"elapsed_ms":48408,"raw_hex":"E0 00 5A","bytes":[224,0,90],"summary":"PitchBend  ch= 1 val=+3328 (raw=11520)"}
+{"elapsed_ms":48414,"raw_hex":"E0 40 59","bytes":[224,64,89],"summary":"PitchBend  ch= 1 val=+3264 (raw=11456)"}
+{"elapsed_ms":48421,"raw_hex":"E0 40 58","bytes":[224,64,88],"summary":"PitchBend  ch= 1 val=+3136 (raw=11328)"}
+{"elapsed_ms":48427,"raw_hex":"E0 00 58","bytes":[224,0,88],"summary":"PitchBend  ch= 1 val=+3072 (raw=11264)"}
+{"elapsed_ms":48433,"raw_hex":"E0 00 57","bytes":[224,0,87],"summary":"PitchBend  ch= 1 val=+2944 (raw=11136)"}
+{"elapsed_ms":48439,"raw_hex":"E0 40 56","bytes":[224,64,86],"summary":"PitchBend  ch= 1 val=+2880 (raw=11072)"}
+{"elapsed_ms":48446,"raw_hex":"E0 40 55","bytes":[224,64,85],"summary":"PitchBend  ch= 1 val=+2752 (raw=10944)"}
+{"elapsed_ms":48452,"raw_hex":"E0 40 54","bytes":[224,64,84],"summary":"PitchBend  ch= 1 val=+2624 (raw=10816)"}
+{"elapsed_ms":48458,"raw_hex":"E0 00 54","bytes":[224,0,84],"summary":"PitchBend  ch= 1 val=+2560 (raw=10752)"}
+{"elapsed_ms":48465,"raw_hex":"E0 00 53","bytes":[224,0,83],"summary":"PitchBend  ch= 1 val=+2432 (raw=10624)"}
+{"elapsed_ms":48471,"raw_hex":"E0 00 52","bytes":[224,0,82],"summary":"PitchBend  ch= 1 val=+2304 (raw=10496)"}
+{"elapsed_ms":48477,"raw_hex":"E0 00 51","bytes":[224,0,81],"summary":"PitchBend  ch= 1 val=+2176 (raw=10368)"}
+{"elapsed_ms":48483,"raw_hex":"E0 00 50","bytes":[224,0,80],"summary":"PitchBend  ch= 1 val=+2048 (raw=10240)"}
+{"elapsed_ms":48490,"raw_hex":"E0 00 4F","bytes":[224,0,79],"summary":"PitchBend  ch= 1 val=+1920 (raw=10112)"}
+{"elapsed_ms":48496,"raw_hex":"E0 00 4E","bytes":[224,0,78],"summary":"PitchBend  ch= 1 val=+1792 (raw=9984)"}
+{"elapsed_ms":48503,"raw_hex":"E0 40 4D","bytes":[224,64,77],"summary":"PitchBend  ch= 1 val=+1728 (raw=9920)"}
+{"elapsed_ms":48509,"raw_hex":"E0 40 4C","bytes":[224,64,76],"summary":"PitchBend  ch= 1 val=+1600 (raw=9792)"}
+{"elapsed_ms":48515,"raw_hex":"E0 00 4C","bytes":[224,0,76],"summary":"PitchBend  ch= 1 val=+1536 (raw=9728)"}
+{"elapsed_ms":48521,"raw_hex":"E0 40 4B","bytes":[224,64,75],"summary":"PitchBend  ch= 1 val=+1472 (raw=9664)"}
+{"elapsed_ms":48528,"raw_hex":"E0 40 4A","bytes":[224,64,74],"summary":"PitchBend  ch= 1 val=+1344 (raw=9536)"}
+{"elapsed_ms":48534,"raw_hex":"E0 00 4A","bytes":[224,0,74],"summary":"PitchBend  ch= 1 val=+1280 (raw=9472)"}
+{"elapsed_ms":48540,"raw_hex":"E0 40 49","bytes":[224,64,73],"summary":"PitchBend  ch= 1 val=+1216 (raw=9408)"}
+{"elapsed_ms":48546,"raw_hex":"E0 00 49","bytes":[224,0,73],"summary":"PitchBend  ch= 1 val=+1152 (raw=9344)"}
+{"elapsed_ms":48559,"raw_hex":"E0 40 48","bytes":[224,64,72],"summary":"PitchBend  ch= 1 val=+1088 (raw=9280)"}
+{"elapsed_ms":48565,"raw_hex":"E0 00 48","bytes":[224,0,72],"summary":"PitchBend  ch= 1 val=+1024 (raw=9216)"}
+{"elapsed_ms":48572,"raw_hex":"E0 40 47","bytes":[224,64,71],"summary":"PitchBend  ch= 1 val= +960 (raw=9152)"}
+{"elapsed_ms":48578,"raw_hex":"E0 00 47","bytes":[224,0,71],"summary":"PitchBend  ch= 1 val= +896 (raw=9088)"}
+{"elapsed_ms":48584,"raw_hex":"E0 40 46","bytes":[224,64,70],"summary":"PitchBend  ch= 1 val= +832 (raw=9024)"}
+{"elapsed_ms":48591,"raw_hex":"E0 00 46","bytes":[224,0,70],"summary":"PitchBend  ch= 1 val= +768 (raw=8960)"}
+{"elapsed_ms":48597,"raw_hex":"E0 40 45","bytes":[224,64,69],"summary":"PitchBend  ch= 1 val= +704 (raw=8896)"}
+{"elapsed_ms":48604,"raw_hex":"E0 00 45","bytes":[224,0,69],"summary":"PitchBend  ch= 1 val= +640 (raw=8832)"}
+{"elapsed_ms":48610,"raw_hex":"E0 40 44","bytes":[224,64,68],"summary":"PitchBend  ch= 1 val= +576 (raw=8768)"}
+{"elapsed_ms":48616,"raw_hex":"E0 00 44","bytes":[224,0,68],"summary":"PitchBend  ch= 1 val= +512 (raw=8704)"}
+{"elapsed_ms":48622,"raw_hex":"E0 40 43","bytes":[224,64,67],"summary":"PitchBend  ch= 1 val= +448 (raw=8640)"}
+{"elapsed_ms":48629,"raw_hex":"E0 00 43","bytes":[224,0,67],"summary":"PitchBend  ch= 1 val= +384 (raw=8576)"}
+{"elapsed_ms":48635,"raw_hex":"E0 40 42","bytes":[224,64,66],"summary":"PitchBend  ch= 1 val= +320 (raw=8512)"}
+{"elapsed_ms":48641,"raw_hex":"E0 00 42","bytes":[224,0,66],"summary":"PitchBend  ch= 1 val= +256 (raw=8448)"}
+{"elapsed_ms":48647,"raw_hex":"E0 00 41","bytes":[224,0,65],"summary":"PitchBend  ch= 1 val= +128 (raw=8320)"}
+{"elapsed_ms":48654,"raw_hex":"E0 40 40","bytes":[224,64,64],"summary":"PitchBend  ch= 1 val=  +64 (raw=8256)"}
+{"elapsed_ms":48660,"raw_hex":"E0 00 40","bytes":[224,0,64],"summary":"PitchBend  ch= 1 val=   +0 (raw=8192)"}
+{"elapsed_ms":48723,"raw_hex":"E0 40 3F","bytes":[224,64,63],"summary":"PitchBend  ch= 1 val=  -64 (raw=8128)"}
+{"elapsed_ms":48729,"raw_hex":"E0 40 3E","bytes":[224,64,62],"summary":"PitchBend  ch= 1 val= -192 (raw=8000)"}
+{"elapsed_ms":48742,"raw_hex":"E0 00 3E","bytes":[224,0,62],"summary":"PitchBend  ch= 1 val= -256 (raw=7936)"}
+{"elapsed_ms":48754,"raw_hex":"E0 40 3D","bytes":[224,64,61],"summary":"PitchBend  ch= 1 val= -320 (raw=7872)"}
+{"elapsed_ms":48761,"raw_hex":"E0 40 3C","bytes":[224,64,60],"summary":"PitchBend  ch= 1 val= -448 (raw=7744)"}
+{"elapsed_ms":48767,"raw_hex":"E0 40 3B","bytes":[224,64,59],"summary":"PitchBend  ch= 1 val= -576 (raw=7616)"}
+{"elapsed_ms":48773,"raw_hex":"E0 00 3B","bytes":[224,0,59],"summary":"PitchBend  ch= 1 val= -640 (raw=7552)"}
+{"elapsed_ms":48780,"raw_hex":"E0 00 3A","bytes":[224,0,58],"summary":"PitchBend  ch= 1 val= -768 (raw=7424)"}
+{"elapsed_ms":48786,"raw_hex":"E0 00 39","bytes":[224,0,57],"summary":"PitchBend  ch= 1 val= -896 (raw=7296)"}
+{"elapsed_ms":48792,"raw_hex":"E0 00 38","bytes":[224,0,56],"summary":"PitchBend  ch= 1 val=-1024 (raw=7168)"}
+{"elapsed_ms":48799,"raw_hex":"E0 00 37","bytes":[224,0,55],"summary":"PitchBend  ch= 1 val=-1152 (raw=7040)"}
+{"elapsed_ms":48805,"raw_hex":"E0 00 36","bytes":[224,0,54],"summary":"PitchBend  ch= 1 val=-1280 (raw=6912)"}
+{"elapsed_ms":48811,"raw_hex":"E0 00 35","bytes":[224,0,53],"summary":"PitchBend  ch= 1 val=-1408 (raw=6784)"}
+{"elapsed_ms":48818,"raw_hex":"E0 00 34","bytes":[224,0,52],"summary":"PitchBend  ch= 1 val=-1536 (raw=6656)"}
+{"elapsed_ms":48824,"raw_hex":"E0 00 33","bytes":[224,0,51],"summary":"PitchBend  ch= 1 val=-1664 (raw=6528)"}
+{"elapsed_ms":48830,"raw_hex":"E0 00 32","bytes":[224,0,50],"summary":"PitchBend  ch= 1 val=-1792 (raw=6400)"}
+{"elapsed_ms":48836,"raw_hex":"E0 00 31","bytes":[224,0,49],"summary":"PitchBend  ch= 1 val=-1920 (raw=6272)"}
+{"elapsed_ms":48843,"raw_hex":"E0 00 30","bytes":[224,0,48],"summary":"PitchBend  ch= 1 val=-2048 (raw=6144)"}
+{"elapsed_ms":48849,"raw_hex":"E0 00 2F","bytes":[224,0,47],"summary":"PitchBend  ch= 1 val=-2176 (raw=6016)"}
+{"elapsed_ms":48855,"raw_hex":"E0 00 2E","bytes":[224,0,46],"summary":"PitchBend  ch= 1 val=-2304 (raw=5888)"}
+{"elapsed_ms":48862,"raw_hex":"E0 40 2D","bytes":[224,64,45],"summary":"PitchBend  ch= 1 val=-2368 (raw=5824)"}
+{"elapsed_ms":48868,"raw_hex":"E0 40 2C","bytes":[224,64,44],"summary":"PitchBend  ch= 1 val=-2496 (raw=5696)"}
+{"elapsed_ms":48874,"raw_hex":"E0 40 2B","bytes":[224,64,43],"summary":"PitchBend  ch= 1 val=-2624 (raw=5568)"}
+{"elapsed_ms":48881,"raw_hex":"E0 00 2B","bytes":[224,0,43],"summary":"PitchBend  ch= 1 val=-2688 (raw=5504)"}
+{"elapsed_ms":48887,"raw_hex":"E0 40 2A","bytes":[224,64,42],"summary":"PitchBend  ch= 1 val=-2752 (raw=5440)"}
+{"elapsed_ms":48893,"raw_hex":"E0 40 29","bytes":[224,64,41],"summary":"PitchBend  ch= 1 val=-2880 (raw=5312)"}
+{"elapsed_ms":48899,"raw_hex":"E0 00 29","bytes":[224,0,41],"summary":"PitchBend  ch= 1 val=-2944 (raw=5248)"}
+{"elapsed_ms":48906,"raw_hex":"E0 40 28","bytes":[224,64,40],"summary":"PitchBend  ch= 1 val=-3008 (raw=5184)"}
+{"elapsed_ms":48912,"raw_hex":"E0 00 28","bytes":[224,0,40],"summary":"PitchBend  ch= 1 val=-3072 (raw=5120)"}
+{"elapsed_ms":48925,"raw_hex":"E0 40 27","bytes":[224,64,39],"summary":"PitchBend  ch= 1 val=-3136 (raw=5056)"}
+{"elapsed_ms":48937,"raw_hex":"E0 40 26","bytes":[224,64,38],"summary":"PitchBend  ch= 1 val=-3264 (raw=4928)"}
+{"elapsed_ms":48950,"raw_hex":"E0 00 26","bytes":[224,0,38],"summary":"PitchBend  ch= 1 val=-3328 (raw=4864)"}
+{"elapsed_ms":48956,"raw_hex":"E0 40 25","bytes":[224,64,37],"summary":"PitchBend  ch= 1 val=-3392 (raw=4800)"}
+{"elapsed_ms":48969,"raw_hex":"E0 00 25","bytes":[224,0,37],"summary":"PitchBend  ch= 1 val=-3456 (raw=4736)"}
+{"elapsed_ms":48975,"raw_hex":"E0 40 24","bytes":[224,64,36],"summary":"PitchBend  ch= 1 val=-3520 (raw=4672)"}
+{"elapsed_ms":48988,"raw_hex":"E0 40 23","bytes":[224,64,35],"summary":"PitchBend  ch= 1 val=-3648 (raw=4544)"}
+{"elapsed_ms":48994,"raw_hex":"E0 00 23","bytes":[224,0,35],"summary":"PitchBend  ch= 1 val=-3712 (raw=4480)"}
+{"elapsed_ms":49006,"raw_hex":"E0 40 22","bytes":[224,64,34],"summary":"PitchBend  ch= 1 val=-3776 (raw=4416)"}
+{"elapsed_ms":49013,"raw_hex":"E0 00 22","bytes":[224,0,34],"summary":"PitchBend  ch= 1 val=-3840 (raw=4352)"}
+{"elapsed_ms":49025,"raw_hex":"E0 40 21","bytes":[224,64,33],"summary":"PitchBend  ch= 1 val=-3904 (raw=4288)"}
+{"elapsed_ms":49032,"raw_hex":"E0 00 21","bytes":[224,0,33],"summary":"PitchBend  ch= 1 val=-3968 (raw=4224)"}
+{"elapsed_ms":49044,"raw_hex":"E0 40 20","bytes":[224,64,32],"summary":"PitchBend  ch= 1 val=-4032 (raw=4160)"}
+{"elapsed_ms":49057,"raw_hex":"E0 40 1F","bytes":[224,64,31],"summary":"PitchBend  ch= 1 val=-4160 (raw=4032)"}
+{"elapsed_ms":49069,"raw_hex":"E0 00 1F","bytes":[224,0,31],"summary":"PitchBend  ch= 1 val=-4224 (raw=3968)"}
+{"elapsed_ms":49082,"raw_hex":"E0 40 1E","bytes":[224,64,30],"summary":"PitchBend  ch= 1 val=-4288 (raw=3904)"}
+{"elapsed_ms":49088,"raw_hex":"E0 00 1E","bytes":[224,0,30],"summary":"PitchBend  ch= 1 val=-4352 (raw=3840)"}
+{"elapsed_ms":49101,"raw_hex":"E0 40 1D","bytes":[224,64,29],"summary":"PitchBend  ch= 1 val=-4416 (raw=3776)"}
+{"elapsed_ms":49114,"raw_hex":"E0 40 1C","bytes":[224,64,28],"summary":"PitchBend  ch= 1 val=-4544 (raw=3648)"}
+{"elapsed_ms":49120,"raw_hex":"E0 00 1C","bytes":[224,0,28],"summary":"PitchBend  ch= 1 val=-4608 (raw=3584)"}
+{"elapsed_ms":49133,"raw_hex":"E0 40 1B","bytes":[224,64,27],"summary":"PitchBend  ch= 1 val=-4672 (raw=3520)"}
+{"elapsed_ms":49139,"raw_hex":"E0 40 1A","bytes":[224,64,26],"summary":"PitchBend  ch= 1 val=-4800 (raw=3392)"}
+{"elapsed_ms":49145,"raw_hex":"E0 00 1A","bytes":[224,0,26],"summary":"PitchBend  ch= 1 val=-4864 (raw=3328)"}
+{"elapsed_ms":49151,"raw_hex":"E0 40 19","bytes":[224,64,25],"summary":"PitchBend  ch= 1 val=-4928 (raw=3264)"}
+{"elapsed_ms":49158,"raw_hex":"E0 00 19","bytes":[224,0,25],"summary":"PitchBend  ch= 1 val=-4992 (raw=3200)"}
+{"elapsed_ms":49164,"raw_hex":"E0 00 18","bytes":[224,0,24],"summary":"PitchBend  ch= 1 val=-5120 (raw=3072)"}
+{"elapsed_ms":49170,"raw_hex":"E0 40 17","bytes":[224,64,23],"summary":"PitchBend  ch= 1 val=-5184 (raw=3008)"}
+{"elapsed_ms":49177,"raw_hex":"E0 00 17","bytes":[224,0,23],"summary":"PitchBend  ch= 1 val=-5248 (raw=2944)"}
+{"elapsed_ms":49183,"raw_hex":"E0 40 16","bytes":[224,64,22],"summary":"PitchBend  ch= 1 val=-5312 (raw=2880)"}
+{"elapsed_ms":49189,"raw_hex":"E0 00 16","bytes":[224,0,22],"summary":"PitchBend  ch= 1 val=-5376 (raw=2816)"}
+{"elapsed_ms":49195,"raw_hex":"E0 40 15","bytes":[224,64,21],"summary":"PitchBend  ch= 1 val=-5440 (raw=2752)"}
+{"elapsed_ms":49202,"raw_hex":"E0 40 14","bytes":[224,64,20],"summary":"PitchBend  ch= 1 val=-5568 (raw=2624)"}
+{"elapsed_ms":49208,"raw_hex":"E0 00 14","bytes":[224,0,20],"summary":"PitchBend  ch= 1 val=-5632 (raw=2560)"}
+{"elapsed_ms":49214,"raw_hex":"E0 40 13","bytes":[224,64,19],"summary":"PitchBend  ch= 1 val=-5696 (raw=2496)"}
+{"elapsed_ms":49221,"raw_hex":"E0 00 13","bytes":[224,0,19],"summary":"PitchBend  ch= 1 val=-5760 (raw=2432)"}
+{"elapsed_ms":49233,"raw_hex":"E0 40 12","bytes":[224,64,18],"summary":"PitchBend  ch= 1 val=-5824 (raw=2368)"}
+{"elapsed_ms":49246,"raw_hex":"E0 00 12","bytes":[224,0,18],"summary":"PitchBend  ch= 1 val=-5888 (raw=2304)"}
+{"elapsed_ms":49259,"raw_hex":"E0 40 11","bytes":[224,64,17],"summary":"PitchBend  ch= 1 val=-5952 (raw=2240)"}
+{"elapsed_ms":49265,"raw_hex":"E0 00 11","bytes":[224,0,17],"summary":"PitchBend  ch= 1 val=-6016 (raw=2176)"}
+{"elapsed_ms":49278,"raw_hex":"E0 40 10","bytes":[224,64,16],"summary":"PitchBend  ch= 1 val=-6080 (raw=2112)"}
+{"elapsed_ms":49290,"raw_hex":"E0 00 10","bytes":[224,0,16],"summary":"PitchBend  ch= 1 val=-6144 (raw=2048)"}
+{"elapsed_ms":49296,"raw_hex":"E0 40 0F","bytes":[224,64,15],"summary":"PitchBend  ch= 1 val=-6208 (raw=1984)"}
+{"elapsed_ms":49309,"raw_hex":"E0 40 0E","bytes":[224,64,14],"summary":"PitchBend  ch= 1 val=-6336 (raw=1856)"}
+{"elapsed_ms":49322,"raw_hex":"E0 00 0E","bytes":[224,0,14],"summary":"PitchBend  ch= 1 val=-6400 (raw=1792)"}
+{"elapsed_ms":49334,"raw_hex":"E0 00 0D","bytes":[224,0,13],"summary":"PitchBend  ch= 1 val=-6528 (raw=1664)"}
+{"elapsed_ms":49347,"raw_hex":"E0 40 0C","bytes":[224,64,12],"summary":"PitchBend  ch= 1 val=-6592 (raw=1600)"}
+{"elapsed_ms":49353,"raw_hex":"E0 00 0C","bytes":[224,0,12],"summary":"PitchBend  ch= 1 val=-6656 (raw=1536)"}
+{"elapsed_ms":49366,"raw_hex":"E0 40 0B","bytes":[224,64,11],"summary":"PitchBend  ch= 1 val=-6720 (raw=1472)"}
+{"elapsed_ms":49378,"raw_hex":"E0 00 0B","bytes":[224,0,11],"summary":"PitchBend  ch= 1 val=-6784 (raw=1408)"}
+{"elapsed_ms":49391,"raw_hex":"E0 40 0A","bytes":[224,64,10],"summary":"PitchBend  ch= 1 val=-6848 (raw=1344)"}
+{"elapsed_ms":49404,"raw_hex":"E0 00 0A","bytes":[224,0,10],"summary":"PitchBend  ch= 1 val=-6912 (raw=1280)"}
+{"elapsed_ms":49410,"raw_hex":"E0 40 09","bytes":[224,64,9],"summary":"PitchBend  ch= 1 val=-6976 (raw=1216)"}
+{"elapsed_ms":49422,"raw_hex":"E0 00 09","bytes":[224,0,9],"summary":"PitchBend  ch= 1 val=-7040 (raw=1152)"}
+{"elapsed_ms":49435,"raw_hex":"E0 00 08","bytes":[224,0,8],"summary":"PitchBend  ch= 1 val=-7168 (raw=1024)"}
+{"elapsed_ms":49448,"raw_hex":"E0 40 07","bytes":[224,64,7],"summary":"PitchBend  ch= 1 val=-7232 (raw=960)"}
+{"elapsed_ms":49460,"raw_hex":"E0 00 07","bytes":[224,0,7],"summary":"PitchBend  ch= 1 val=-7296 (raw=896)"}
+{"elapsed_ms":49467,"raw_hex":"E0 40 06","bytes":[224,64,6],"summary":"PitchBend  ch= 1 val=-7360 (raw=832)"}
+{"elapsed_ms":49479,"raw_hex":"E0 40 05","bytes":[224,64,5],"summary":"PitchBend  ch= 1 val=-7488 (raw=704)"}
+{"elapsed_ms":49492,"raw_hex":"E0 00 05","bytes":[224,0,5],"summary":"PitchBend  ch= 1 val=-7552 (raw=640)"}
+{"elapsed_ms":49498,"raw_hex":"E0 40 04","bytes":[224,64,4],"summary":"PitchBend  ch= 1 val=-7616 (raw=576)"}
+{"elapsed_ms":49504,"raw_hex":"E0 00 04","bytes":[224,0,4],"summary":"PitchBend  ch= 1 val=-7680 (raw=512)"}
+{"elapsed_ms":49517,"raw_hex":"E0 00 03","bytes":[224,0,3],"summary":"PitchBend  ch= 1 val=-7808 (raw=384)"}
+{"elapsed_ms":49523,"raw_hex":"E0 40 02","bytes":[224,64,2],"summary":"PitchBend  ch= 1 val=-7872 (raw=320)"}
+{"elapsed_ms":49536,"raw_hex":"E0 00 02","bytes":[224,0,2],"summary":"PitchBend  ch= 1 val=-7936 (raw=256)"}
+{"elapsed_ms":49548,"raw_hex":"E0 40 01","bytes":[224,64,1],"summary":"PitchBend  ch= 1 val=-8000 (raw=192)"}
+{"elapsed_ms":49561,"raw_hex":"E0 00 01","bytes":[224,0,1],"summary":"PitchBend  ch= 1 val=-8064 (raw=128)"}
+{"elapsed_ms":49580,"raw_hex":"E0 40 00","bytes":[224,64,0],"summary":"PitchBend  ch= 1 val=-8128 (raw=64)"}
+{"elapsed_ms":49612,"raw_hex":"E0 00 00","bytes":[224,0,0],"summary":"PitchBend  ch= 1 val=-8192 (raw=0)"}
+{"elapsed_ms":50645,"raw_hex":"E0 00 40","bytes":[224,0,64],"summary":"PitchBend  ch= 1 val=   +0 (raw=8192)"}
+{"elapsed_ms":50645,"raw_hex":"90 0C 00","bytes":[144,12,0],"summary":"NoteOn     ch= 1 note= 12 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":51288,"raw_hex":"90 0C 7F","bytes":[144,12,127],"summary":"NoteOn     ch= 1 note= 12 vel=127 (touch/ctrl?)"}
+{"elapsed_ms":51288,"raw_hex":"E0 00 00","bytes":[224,0,0],"summary":"PitchBend  ch= 1 val=-8192 (raw=0)"}
+{"elapsed_ms":51514,"raw_hex":"E0 40 00","bytes":[224,64,0],"summary":"PitchBend  ch= 1 val=-8128 (raw=64)"}
+{"elapsed_ms":51521,"raw_hex":"E0 00 01","bytes":[224,0,1],"summary":"PitchBend  ch= 1 val=-8064 (raw=128)"}
+{"elapsed_ms":51527,"raw_hex":"E0 00 02","bytes":[224,0,2],"summary":"PitchBend  ch= 1 val=-7936 (raw=256)"}
+{"elapsed_ms":51533,"raw_hex":"E0 40 02","bytes":[224,64,2],"summary":"PitchBend  ch= 1 val=-7872 (raw=320)"}
+{"elapsed_ms":51540,"raw_hex":"E0 40 03","bytes":[224,64,3],"summary":"PitchBend  ch= 1 val=-7744 (raw=448)"}
+{"elapsed_ms":51546,"raw_hex":"E0 40 04","bytes":[224,64,4],"summary":"PitchBend  ch= 1 val=-7616 (raw=576)"}
+{"elapsed_ms":51552,"raw_hex":"E0 40 05","bytes":[224,64,5],"summary":"PitchBend  ch= 1 val=-7488 (raw=704)"}
+{"elapsed_ms":51559,"raw_hex":"E0 00 06","bytes":[224,0,6],"summary":"PitchBend  ch= 1 val=-7424 (raw=768)"}
+{"elapsed_ms":51565,"raw_hex":"E0 00 07","bytes":[224,0,7],"summary":"PitchBend  ch= 1 val=-7296 (raw=896)"}
+{"elapsed_ms":51571,"raw_hex":"E0 00 08","bytes":[224,0,8],"summary":"PitchBend  ch= 1 val=-7168 (raw=1024)"}
+{"elapsed_ms":51577,"raw_hex":"E0 00 09","bytes":[224,0,9],"summary":"PitchBend  ch= 1 val=-7040 (raw=1152)"}
+{"elapsed_ms":51584,"raw_hex":"E0 40 09","bytes":[224,64,9],"summary":"PitchBend  ch= 1 val=-6976 (raw=1216)"}
+{"elapsed_ms":51590,"raw_hex":"E0 40 0A","bytes":[224,64,10],"summary":"PitchBend  ch= 1 val=-6848 (raw=1344)"}
+{"elapsed_ms":51596,"raw_hex":"E0 40 0B","bytes":[224,64,11],"summary":"PitchBend  ch= 1 val=-6720 (raw=1472)"}
+{"elapsed_ms":51603,"raw_hex":"E0 40 0C","bytes":[224,64,12],"summary":"PitchBend  ch= 1 val=-6592 (raw=1600)"}
+{"elapsed_ms":51609,"raw_hex":"E0 00 0D","bytes":[224,0,13],"summary":"PitchBend  ch= 1 val=-6528 (raw=1664)"}
+{"elapsed_ms":51615,"raw_hex":"E0 00 0E","bytes":[224,0,14],"summary":"PitchBend  ch= 1 val=-6400 (raw=1792)"}
+{"elapsed_ms":51621,"raw_hex":"E0 40 0E","bytes":[224,64,14],"summary":"PitchBend  ch= 1 val=-6336 (raw=1856)"}
+{"elapsed_ms":51628,"raw_hex":"E0 40 0F","bytes":[224,64,15],"summary":"PitchBend  ch= 1 val=-6208 (raw=1984)"}
+{"elapsed_ms":51634,"raw_hex":"E0 00 10","bytes":[224,0,16],"summary":"PitchBend  ch= 1 val=-6144 (raw=2048)"}
+{"elapsed_ms":51640,"raw_hex":"E0 40 10","bytes":[224,64,16],"summary":"PitchBend  ch= 1 val=-6080 (raw=2112)"}
+{"elapsed_ms":51647,"raw_hex":"E0 40 11","bytes":[224,64,17],"summary":"PitchBend  ch= 1 val=-5952 (raw=2240)"}
+{"elapsed_ms":51653,"raw_hex":"E0 00 12","bytes":[224,0,18],"summary":"PitchBend  ch= 1 val=-5888 (raw=2304)"}
+{"elapsed_ms":51659,"raw_hex":"E0 40 12","bytes":[224,64,18],"summary":"PitchBend  ch= 1 val=-5824 (raw=2368)"}
+{"elapsed_ms":51666,"raw_hex":"E0 40 13","bytes":[224,64,19],"summary":"PitchBend  ch= 1 val=-5696 (raw=2496)"}
+{"elapsed_ms":51672,"raw_hex":"E0 00 14","bytes":[224,0,20],"summary":"PitchBend  ch= 1 val=-5632 (raw=2560)"}
+{"elapsed_ms":51678,"raw_hex":"E0 00 15","bytes":[224,0,21],"summary":"PitchBend  ch= 1 val=-5504 (raw=2688)"}
+{"elapsed_ms":51684,"raw_hex":"E0 00 16","bytes":[224,0,22],"summary":"PitchBend  ch= 1 val=-5376 (raw=2816)"}
+{"elapsed_ms":51691,"raw_hex":"E0 00 17","bytes":[224,0,23],"summary":"PitchBend  ch= 1 val=-5248 (raw=2944)"}
+{"elapsed_ms":51697,"raw_hex":"E0 00 18","bytes":[224,0,24],"summary":"PitchBend  ch= 1 val=-5120 (raw=3072)"}
+{"elapsed_ms":51703,"raw_hex":"E0 40 19","bytes":[224,64,25],"summary":"PitchBend  ch= 1 val=-4928 (raw=3264)"}
+{"elapsed_ms":51710,"raw_hex":"E0 40 1A","bytes":[224,64,26],"summary":"PitchBend  ch= 1 val=-4800 (raw=3392)"}
+{"elapsed_ms":51716,"raw_hex":"E0 40 1B","bytes":[224,64,27],"summary":"PitchBend  ch= 1 val=-4672 (raw=3520)"}
+{"elapsed_ms":51722,"raw_hex":"E0 00 1C","bytes":[224,0,28],"summary":"PitchBend  ch= 1 val=-4608 (raw=3584)"}
+{"elapsed_ms":51729,"raw_hex":"E0 00 1D","bytes":[224,0,29],"summary":"PitchBend  ch= 1 val=-4480 (raw=3712)"}
+{"elapsed_ms":51735,"raw_hex":"E0 00 1E","bytes":[224,0,30],"summary":"PitchBend  ch= 1 val=-4352 (raw=3840)"}
+{"elapsed_ms":51741,"raw_hex":"E0 00 1F","bytes":[224,0,31],"summary":"PitchBend  ch= 1 val=-4224 (raw=3968)"}
+{"elapsed_ms":51747,"raw_hex":"E0 40 1F","bytes":[224,64,31],"summary":"PitchBend  ch= 1 val=-4160 (raw=4032)"}
+{"elapsed_ms":51754,"raw_hex":"E0 40 20","bytes":[224,64,32],"summary":"PitchBend  ch= 1 val=-4032 (raw=4160)"}
+{"elapsed_ms":51760,"raw_hex":"E0 00 21","bytes":[224,0,33],"summary":"PitchBend  ch= 1 val=-3968 (raw=4224)"}
+{"elapsed_ms":51766,"raw_hex":"E0 00 22","bytes":[224,0,34],"summary":"PitchBend  ch= 1 val=-3840 (raw=4352)"}
+{"elapsed_ms":51773,"raw_hex":"E0 40 22","bytes":[224,64,34],"summary":"PitchBend  ch= 1 val=-3776 (raw=4416)"}
+{"elapsed_ms":51779,"raw_hex":"E0 40 23","bytes":[224,64,35],"summary":"PitchBend  ch= 1 val=-3648 (raw=4544)"}
+{"elapsed_ms":51786,"raw_hex":"E0 00 24","bytes":[224,0,36],"summary":"PitchBend  ch= 1 val=-3584 (raw=4608)"}
+{"elapsed_ms":51792,"raw_hex":"E0 40 24","bytes":[224,64,36],"summary":"PitchBend  ch= 1 val=-3520 (raw=4672)"}
+{"elapsed_ms":51804,"raw_hex":"E0 40 25","bytes":[224,64,37],"summary":"PitchBend  ch= 1 val=-3392 (raw=4800)"}
+{"elapsed_ms":51811,"raw_hex":"E0 00 26","bytes":[224,0,38],"summary":"PitchBend  ch= 1 val=-3328 (raw=4864)"}
+{"elapsed_ms":51817,"raw_hex":"E0 40 26","bytes":[224,64,38],"summary":"PitchBend  ch= 1 val=-3264 (raw=4928)"}
+{"elapsed_ms":51823,"raw_hex":"E0 00 27","bytes":[224,0,39],"summary":"PitchBend  ch= 1 val=-3200 (raw=4992)"}
+{"elapsed_ms":51829,"raw_hex":"E0 40 27","bytes":[224,64,39],"summary":"PitchBend  ch= 1 val=-3136 (raw=5056)"}
+{"elapsed_ms":51836,"raw_hex":"E0 40 28","bytes":[224,64,40],"summary":"PitchBend  ch= 1 val=-3008 (raw=5184)"}
+{"elapsed_ms":51842,"raw_hex":"E0 00 29","bytes":[224,0,41],"summary":"PitchBend  ch= 1 val=-2944 (raw=5248)"}
+{"elapsed_ms":51848,"raw_hex":"E0 00 2A","bytes":[224,0,42],"summary":"PitchBend  ch= 1 val=-2816 (raw=5376)"}
+{"elapsed_ms":51855,"raw_hex":"E0 00 2B","bytes":[224,0,43],"summary":"PitchBend  ch= 1 val=-2688 (raw=5504)"}
+{"elapsed_ms":51861,"raw_hex":"E0 40 2B","bytes":[224,64,43],"summary":"PitchBend  ch= 1 val=-2624 (raw=5568)"}
+{"elapsed_ms":51867,"raw_hex":"E0 00 2D","bytes":[224,0,45],"summary":"PitchBend  ch= 1 val=-2432 (raw=5760)"}
+{"elapsed_ms":51873,"raw_hex":"E0 40 2D","bytes":[224,64,45],"summary":"PitchBend  ch= 1 val=-2368 (raw=5824)"}
+{"elapsed_ms":51880,"raw_hex":"E0 40 2E","bytes":[224,64,46],"summary":"PitchBend  ch= 1 val=-2240 (raw=5952)"}
+{"elapsed_ms":51886,"raw_hex":"E0 40 2F","bytes":[224,64,47],"summary":"PitchBend  ch= 1 val=-2112 (raw=6080)"}
+{"elapsed_ms":51892,"raw_hex":"E0 40 30","bytes":[224,64,48],"summary":"PitchBend  ch= 1 val=-1984 (raw=6208)"}
+{"elapsed_ms":51899,"raw_hex":"E0 40 31","bytes":[224,64,49],"summary":"PitchBend  ch= 1 val=-1856 (raw=6336)"}
+{"elapsed_ms":51905,"raw_hex":"E0 40 32","bytes":[224,64,50],"summary":"PitchBend  ch= 1 val=-1728 (raw=6464)"}
+{"elapsed_ms":51911,"raw_hex":"E0 40 33","bytes":[224,64,51],"summary":"PitchBend  ch= 1 val=-1600 (raw=6592)"}
+{"elapsed_ms":51918,"raw_hex":"E0 00 34","bytes":[224,0,52],"summary":"PitchBend  ch= 1 val=-1536 (raw=6656)"}
+{"elapsed_ms":51924,"raw_hex":"E0 40 35","bytes":[224,64,53],"summary":"PitchBend  ch= 1 val=-1344 (raw=6848)"}
+{"elapsed_ms":51931,"raw_hex":"E0 40 36","bytes":[224,64,54],"summary":"PitchBend  ch= 1 val=-1216 (raw=6976)"}
+{"elapsed_ms":51937,"raw_hex":"E0 40 37","bytes":[224,64,55],"summary":"PitchBend  ch= 1 val=-1088 (raw=7104)"}
+{"elapsed_ms":51943,"raw_hex":"E0 00 39","bytes":[224,0,57],"summary":"PitchBend  ch= 1 val= -896 (raw=7296)"}
+{"elapsed_ms":51949,"raw_hex":"E0 00 3A","bytes":[224,0,58],"summary":"PitchBend  ch= 1 val= -768 (raw=7424)"}
+{"elapsed_ms":51955,"raw_hex":"E0 00 3B","bytes":[224,0,59],"summary":"PitchBend  ch= 1 val= -640 (raw=7552)"}
+{"elapsed_ms":51962,"raw_hex":"E0 40 3B","bytes":[224,64,59],"summary":"PitchBend  ch= 1 val= -576 (raw=7616)"}
+{"elapsed_ms":51974,"raw_hex":"E0 40 3C","bytes":[224,64,60],"summary":"PitchBend  ch= 1 val= -448 (raw=7744)"}
+{"elapsed_ms":51987,"raw_hex":"E0 00 3D","bytes":[224,0,61],"summary":"PitchBend  ch= 1 val= -384 (raw=7808)"}
+{"elapsed_ms":51993,"raw_hex":"E0 40 3D","bytes":[224,64,61],"summary":"PitchBend  ch= 1 val= -320 (raw=7872)"}
+{"elapsed_ms":51999,"raw_hex":"E0 00 3E","bytes":[224,0,62],"summary":"PitchBend  ch= 1 val= -256 (raw=7936)"}
+{"elapsed_ms":52012,"raw_hex":"E0 40 3E","bytes":[224,64,62],"summary":"PitchBend  ch= 1 val= -192 (raw=8000)"}
+{"elapsed_ms":52018,"raw_hex":"E0 00 3F","bytes":[224,0,63],"summary":"PitchBend  ch= 1 val= -128 (raw=8064)"}
+{"elapsed_ms":52025,"raw_hex":"E0 00 40","bytes":[224,0,64],"summary":"PitchBend  ch= 1 val=   +0 (raw=8192)"}
+{"elapsed_ms":52100,"raw_hex":"E0 00 41","bytes":[224,0,65],"summary":"PitchBend  ch= 1 val= +128 (raw=8320)"}
+{"elapsed_ms":52107,"raw_hex":"E0 40 41","bytes":[224,64,65],"summary":"PitchBend  ch= 1 val= +192 (raw=8384)"}
+{"elapsed_ms":52113,"raw_hex":"E0 00 42","bytes":[224,0,66],"summary":"PitchBend  ch= 1 val= +256 (raw=8448)"}
+{"elapsed_ms":52119,"raw_hex":"E0 40 42","bytes":[224,64,66],"summary":"PitchBend  ch= 1 val= +320 (raw=8512)"}
+{"elapsed_ms":52126,"raw_hex":"E0 00 43","bytes":[224,0,67],"summary":"PitchBend  ch= 1 val= +384 (raw=8576)"}
+{"elapsed_ms":52132,"raw_hex":"E0 40 43","bytes":[224,64,67],"summary":"PitchBend  ch= 1 val= +448 (raw=8640)"}
+{"elapsed_ms":52138,"raw_hex":"E0 00 44","bytes":[224,0,68],"summary":"PitchBend  ch= 1 val= +512 (raw=8704)"}
+{"elapsed_ms":52144,"raw_hex":"E0 40 44","bytes":[224,64,68],"summary":"PitchBend  ch= 1 val= +576 (raw=8768)"}
+{"elapsed_ms":52151,"raw_hex":"E0 00 45","bytes":[224,0,69],"summary":"PitchBend  ch= 1 val= +640 (raw=8832)"}
+{"elapsed_ms":52157,"raw_hex":"E0 40 45","bytes":[224,64,69],"summary":"PitchBend  ch= 1 val= +704 (raw=8896)"}
+{"elapsed_ms":52164,"raw_hex":"E0 00 46","bytes":[224,0,70],"summary":"PitchBend  ch= 1 val= +768 (raw=8960)"}
+{"elapsed_ms":52170,"raw_hex":"E0 40 46","bytes":[224,64,70],"summary":"PitchBend  ch= 1 val= +832 (raw=9024)"}
+{"elapsed_ms":52182,"raw_hex":"E0 00 47","bytes":[224,0,71],"summary":"PitchBend  ch= 1 val= +896 (raw=9088)"}
+{"elapsed_ms":52195,"raw_hex":"E0 00 48","bytes":[224,0,72],"summary":"PitchBend  ch= 1 val=+1024 (raw=9216)"}
+{"elapsed_ms":52207,"raw_hex":"E0 40 48","bytes":[224,64,72],"summary":"PitchBend  ch= 1 val=+1088 (raw=9280)"}
+{"elapsed_ms":52214,"raw_hex":"E0 00 49","bytes":[224,0,73],"summary":"PitchBend  ch= 1 val=+1152 (raw=9344)"}
+{"elapsed_ms":52227,"raw_hex":"E0 00 4A","bytes":[224,0,74],"summary":"PitchBend  ch= 1 val=+1280 (raw=9472)"}
+{"elapsed_ms":52239,"raw_hex":"E0 40 4A","bytes":[224,64,74],"summary":"PitchBend  ch= 1 val=+1344 (raw=9536)"}
+{"elapsed_ms":52245,"raw_hex":"E0 00 4B","bytes":[224,0,75],"summary":"PitchBend  ch= 1 val=+1408 (raw=9600)"}
+{"elapsed_ms":52251,"raw_hex":"E0 40 4B","bytes":[224,64,75],"summary":"PitchBend  ch= 1 val=+1472 (raw=9664)"}
+{"elapsed_ms":52258,"raw_hex":"E0 00 4C","bytes":[224,0,76],"summary":"PitchBend  ch= 1 val=+1536 (raw=9728)"}
+{"elapsed_ms":52264,"raw_hex":"E0 40 4C","bytes":[224,64,76],"summary":"PitchBend  ch= 1 val=+1600 (raw=9792)"}
+{"elapsed_ms":52271,"raw_hex":"E0 40 4D","bytes":[224,64,77],"summary":"PitchBend  ch= 1 val=+1728 (raw=9920)"}
+{"elapsed_ms":52277,"raw_hex":"E0 00 4E","bytes":[224,0,78],"summary":"PitchBend  ch= 1 val=+1792 (raw=9984)"}
+{"elapsed_ms":52283,"raw_hex":"E0 40 4E","bytes":[224,64,78],"summary":"PitchBend  ch= 1 val=+1856 (raw=10048)"}
+{"elapsed_ms":52289,"raw_hex":"E0 40 4F","bytes":[224,64,79],"summary":"PitchBend  ch= 1 val=+1984 (raw=10176)"}
+{"elapsed_ms":52296,"raw_hex":"E0 00 50","bytes":[224,0,80],"summary":"PitchBend  ch= 1 val=+2048 (raw=10240)"}
+{"elapsed_ms":52303,"raw_hex":"E0 00 51","bytes":[224,0,81],"summary":"PitchBend  ch= 1 val=+2176 (raw=10368)"}
+{"elapsed_ms":52308,"raw_hex":"E0 40 51","bytes":[224,64,81],"summary":"PitchBend  ch= 1 val=+2240 (raw=10432)"}
+{"elapsed_ms":52314,"raw_hex":"E0 40 52","bytes":[224,64,82],"summary":"PitchBend  ch= 1 val=+2368 (raw=10560)"}
+{"elapsed_ms":52321,"raw_hex":"E0 00 53","bytes":[224,0,83],"summary":"PitchBend  ch= 1 val=+2432 (raw=10624)"}
+{"elapsed_ms":52327,"raw_hex":"E0 40 53","bytes":[224,64,83],"summary":"PitchBend  ch= 1 val=+2496 (raw=10688)"}
+{"elapsed_ms":52333,"raw_hex":"E0 00 54","bytes":[224,0,84],"summary":"PitchBend  ch= 1 val=+2560 (raw=10752)"}
+{"elapsed_ms":52340,"raw_hex":"E0 00 55","bytes":[224,0,85],"summary":"PitchBend  ch= 1 val=+2688 (raw=10880)"}
+{"elapsed_ms":52346,"raw_hex":"E0 40 55","bytes":[224,64,85],"summary":"PitchBend  ch= 1 val=+2752 (raw=10944)"}
+{"elapsed_ms":52352,"raw_hex":"E0 00 56","bytes":[224,0,86],"summary":"PitchBend  ch= 1 val=+2816 (raw=11008)"}
+{"elapsed_ms":52359,"raw_hex":"E0 40 56","bytes":[224,64,86],"summary":"PitchBend  ch= 1 val=+2880 (raw=11072)"}
+{"elapsed_ms":52365,"raw_hex":"E0 00 57","bytes":[224,0,87],"summary":"PitchBend  ch= 1 val=+2944 (raw=11136)"}
+{"elapsed_ms":52371,"raw_hex":"E0 40 57","bytes":[224,64,87],"summary":"PitchBend  ch= 1 val=+3008 (raw=11200)"}
+{"elapsed_ms":52378,"raw_hex":"E0 00 58","bytes":[224,0,88],"summary":"PitchBend  ch= 1 val=+3072 (raw=11264)"}
+{"elapsed_ms":52384,"raw_hex":"E0 40 58","bytes":[224,64,88],"summary":"PitchBend  ch= 1 val=+3136 (raw=11328)"}
+{"elapsed_ms":52390,"raw_hex":"E0 00 59","bytes":[224,0,89],"summary":"PitchBend  ch= 1 val=+3200 (raw=11392)"}
+{"elapsed_ms":52396,"raw_hex":"E0 40 59","bytes":[224,64,89],"summary":"PitchBend  ch= 1 val=+3264 (raw=11456)"}
+{"elapsed_ms":52403,"raw_hex":"E0 00 5A","bytes":[224,0,90],"summary":"PitchBend  ch= 1 val=+3328 (raw=11520)"}
+{"elapsed_ms":52409,"raw_hex":"E0 40 5A","bytes":[224,64,90],"summary":"PitchBend  ch= 1 val=+3392 (raw=11584)"}
+{"elapsed_ms":52422,"raw_hex":"E0 40 5B","bytes":[224,64,91],"summary":"PitchBend  ch= 1 val=+3520 (raw=11712)"}
+{"elapsed_ms":52434,"raw_hex":"E0 00 5C","bytes":[224,0,92],"summary":"PitchBend  ch= 1 val=+3584 (raw=11776)"}
+{"elapsed_ms":52447,"raw_hex":"E0 40 5C","bytes":[224,64,92],"summary":"PitchBend  ch= 1 val=+3648 (raw=11840)"}
+{"elapsed_ms":52453,"raw_hex":"E0 00 5D","bytes":[224,0,93],"summary":"PitchBend  ch= 1 val=+3712 (raw=11904)"}
+{"elapsed_ms":52466,"raw_hex":"E0 00 5E","bytes":[224,0,94],"summary":"PitchBend  ch= 1 val=+3840 (raw=12032)"}
+{"elapsed_ms":52472,"raw_hex":"E0 40 5E","bytes":[224,64,94],"summary":"PitchBend  ch= 1 val=+3904 (raw=12096)"}
+{"elapsed_ms":52485,"raw_hex":"E0 00 5F","bytes":[224,0,95],"summary":"PitchBend  ch= 1 val=+3968 (raw=12160)"}
+{"elapsed_ms":52491,"raw_hex":"E0 40 5F","bytes":[224,64,95],"summary":"PitchBend  ch= 1 val=+4032 (raw=12224)"}
+{"elapsed_ms":52504,"raw_hex":"E0 40 60","bytes":[224,64,96],"summary":"PitchBend  ch= 1 val=+4160 (raw=12352)"}
+{"elapsed_ms":52510,"raw_hex":"E0 00 61","bytes":[224,0,97],"summary":"PitchBend  ch= 1 val=+4224 (raw=12416)"}
+{"elapsed_ms":52516,"raw_hex":"E0 40 61","bytes":[224,64,97],"summary":"PitchBend  ch= 1 val=+4288 (raw=12480)"}
+{"elapsed_ms":52522,"raw_hex":"E0 00 62","bytes":[224,0,98],"summary":"PitchBend  ch= 1 val=+4352 (raw=12544)"}
+{"elapsed_ms":52529,"raw_hex":"E0 40 62","bytes":[224,64,98],"summary":"PitchBend  ch= 1 val=+4416 (raw=12608)"}
+{"elapsed_ms":52535,"raw_hex":"E0 00 63","bytes":[224,0,99],"summary":"PitchBend  ch= 1 val=+4480 (raw=12672)"}
+{"elapsed_ms":52541,"raw_hex":"E0 40 63","bytes":[224,64,99],"summary":"PitchBend  ch= 1 val=+4544 (raw=12736)"}
+{"elapsed_ms":52548,"raw_hex":"E0 40 64","bytes":[224,64,100],"summary":"PitchBend  ch= 1 val=+4672 (raw=12864)"}
+{"elapsed_ms":52554,"raw_hex":"E0 00 65","bytes":[224,0,101],"summary":"PitchBend  ch= 1 val=+4736 (raw=12928)"}
+{"elapsed_ms":52560,"raw_hex":"E0 40 65","bytes":[224,64,101],"summary":"PitchBend  ch= 1 val=+4800 (raw=12992)"}
+{"elapsed_ms":52567,"raw_hex":"E0 00 66","bytes":[224,0,102],"summary":"PitchBend  ch= 1 val=+4864 (raw=13056)"}
+{"elapsed_ms":52573,"raw_hex":"E0 40 66","bytes":[224,64,102],"summary":"PitchBend  ch= 1 val=+4928 (raw=13120)"}
+{"elapsed_ms":52580,"raw_hex":"E0 00 67","bytes":[224,0,103],"summary":"PitchBend  ch= 1 val=+4992 (raw=13184)"}
+{"elapsed_ms":52586,"raw_hex":"E0 40 67","bytes":[224,64,103],"summary":"PitchBend  ch= 1 val=+5056 (raw=13248)"}
+{"elapsed_ms":52598,"raw_hex":"E0 00 68","bytes":[224,0,104],"summary":"PitchBend  ch= 1 val=+5120 (raw=13312)"}
+{"elapsed_ms":52611,"raw_hex":"E0 40 68","bytes":[224,64,104],"summary":"PitchBend  ch= 1 val=+5184 (raw=13376)"}
+{"elapsed_ms":52617,"raw_hex":"E0 00 69","bytes":[224,0,105],"summary":"PitchBend  ch= 1 val=+5248 (raw=13440)"}
+{"elapsed_ms":52630,"raw_hex":"E0 40 69","bytes":[224,64,105],"summary":"PitchBend  ch= 1 val=+5312 (raw=13504)"}
+{"elapsed_ms":52642,"raw_hex":"E0 00 6A","bytes":[224,0,106],"summary":"PitchBend  ch= 1 val=+5376 (raw=13568)"}
+{"elapsed_ms":52661,"raw_hex":"E0 40 6A","bytes":[224,64,106],"summary":"PitchBend  ch= 1 val=+5440 (raw=13632)"}
+{"elapsed_ms":52674,"raw_hex":"E0 00 6B","bytes":[224,0,107],"summary":"PitchBend  ch= 1 val=+5504 (raw=13696)"}
+{"elapsed_ms":52686,"raw_hex":"E0 40 6B","bytes":[224,64,107],"summary":"PitchBend  ch= 1 val=+5568 (raw=13760)"}
+{"elapsed_ms":52699,"raw_hex":"E0 00 6C","bytes":[224,0,108],"summary":"PitchBend  ch= 1 val=+5632 (raw=13824)"}
+{"elapsed_ms":52712,"raw_hex":"E0 40 6C","bytes":[224,64,108],"summary":"PitchBend  ch= 1 val=+5696 (raw=13888)"}
+{"elapsed_ms":52724,"raw_hex":"E0 00 6D","bytes":[224,0,109],"summary":"PitchBend  ch= 1 val=+5760 (raw=13952)"}
+{"elapsed_ms":52737,"raw_hex":"E0 40 6D","bytes":[224,64,109],"summary":"PitchBend  ch= 1 val=+5824 (raw=14016)"}
+{"elapsed_ms":52749,"raw_hex":"E0 00 6E","bytes":[224,0,110],"summary":"PitchBend  ch= 1 val=+5888 (raw=14080)"}
+{"elapsed_ms":52781,"raw_hex":"E0 40 6E","bytes":[224,64,110],"summary":"PitchBend  ch= 1 val=+5952 (raw=14144)"}
+{"elapsed_ms":52825,"raw_hex":"E0 00 6F","bytes":[224,0,111],"summary":"PitchBend  ch= 1 val=+6016 (raw=14208)"}
+{"elapsed_ms":52863,"raw_hex":"E0 40 6F","bytes":[224,64,111],"summary":"PitchBend  ch= 1 val=+6080 (raw=14272)"}
+{"elapsed_ms":52888,"raw_hex":"E0 00 70","bytes":[224,0,112],"summary":"PitchBend  ch= 1 val=+6144 (raw=14336)"}
+{"elapsed_ms":52901,"raw_hex":"E0 40 70","bytes":[224,64,112],"summary":"PitchBend  ch= 1 val=+6208 (raw=14400)"}
+{"elapsed_ms":52914,"raw_hex":"E0 00 71","bytes":[224,0,113],"summary":"PitchBend  ch= 1 val=+6272 (raw=14464)"}
+{"elapsed_ms":52926,"raw_hex":"E0 40 71","bytes":[224,64,113],"summary":"PitchBend  ch= 1 val=+6336 (raw=14528)"}
+{"elapsed_ms":52939,"raw_hex":"E0 00 72","bytes":[224,0,114],"summary":"PitchBend  ch= 1 val=+6400 (raw=14592)"}
+{"elapsed_ms":52958,"raw_hex":"E0 40 72","bytes":[224,64,114],"summary":"PitchBend  ch= 1 val=+6464 (raw=14656)"}
+{"elapsed_ms":52970,"raw_hex":"E0 00 73","bytes":[224,0,115],"summary":"PitchBend  ch= 1 val=+6528 (raw=14720)"}
+{"elapsed_ms":52995,"raw_hex":"E0 40 73","bytes":[224,64,115],"summary":"PitchBend  ch= 1 val=+6592 (raw=14784)"}
+{"elapsed_ms":53014,"raw_hex":"E0 00 74","bytes":[224,0,116],"summary":"PitchBend  ch= 1 val=+6656 (raw=14848)"}
+{"elapsed_ms":53033,"raw_hex":"E0 00 75","bytes":[224,0,117],"summary":"PitchBend  ch= 1 val=+6784 (raw=14976)"}
+{"elapsed_ms":53045,"raw_hex":"E0 40 75","bytes":[224,64,117],"summary":"PitchBend  ch= 1 val=+6848 (raw=15040)"}
+{"elapsed_ms":53058,"raw_hex":"E0 00 76","bytes":[224,0,118],"summary":"PitchBend  ch= 1 val=+6912 (raw=15104)"}
+{"elapsed_ms":53071,"raw_hex":"E0 40 76","bytes":[224,64,118],"summary":"PitchBend  ch= 1 val=+6976 (raw=15168)"}
+{"elapsed_ms":53083,"raw_hex":"E0 00 77","bytes":[224,0,119],"summary":"PitchBend  ch= 1 val=+7040 (raw=15232)"}
+{"elapsed_ms":53096,"raw_hex":"E0 40 77","bytes":[224,64,119],"summary":"PitchBend  ch= 1 val=+7104 (raw=15296)"}
+{"elapsed_ms":53115,"raw_hex":"E0 00 78","bytes":[224,0,120],"summary":"PitchBend  ch= 1 val=+7168 (raw=15360)"}
+{"elapsed_ms":53127,"raw_hex":"E0 40 78","bytes":[224,64,120],"summary":"PitchBend  ch= 1 val=+7232 (raw=15424)"}
+{"elapsed_ms":53147,"raw_hex":"E0 00 79","bytes":[224,0,121],"summary":"PitchBend  ch= 1 val=+7296 (raw=15488)"}
+{"elapsed_ms":53159,"raw_hex":"E0 40 79","bytes":[224,64,121],"summary":"PitchBend  ch= 1 val=+7360 (raw=15552)"}
+{"elapsed_ms":53172,"raw_hex":"E0 00 7A","bytes":[224,0,122],"summary":"PitchBend  ch= 1 val=+7424 (raw=15616)"}
+{"elapsed_ms":53184,"raw_hex":"E0 40 7A","bytes":[224,64,122],"summary":"PitchBend  ch= 1 val=+7488 (raw=15680)"}
+{"elapsed_ms":53203,"raw_hex":"E0 00 7B","bytes":[224,0,123],"summary":"PitchBend  ch= 1 val=+7552 (raw=15744)"}
+{"elapsed_ms":53216,"raw_hex":"E0 40 7B","bytes":[224,64,123],"summary":"PitchBend  ch= 1 val=+7616 (raw=15808)"}
+{"elapsed_ms":53234,"raw_hex":"E0 00 7C","bytes":[224,0,124],"summary":"PitchBend  ch= 1 val=+7680 (raw=15872)"}
+{"elapsed_ms":53253,"raw_hex":"E0 40 7C","bytes":[224,64,124],"summary":"PitchBend  ch= 1 val=+7744 (raw=15936)"}
+{"elapsed_ms":53279,"raw_hex":"E0 00 7D","bytes":[224,0,125],"summary":"PitchBend  ch= 1 val=+7808 (raw=16000)"}
+{"elapsed_ms":53310,"raw_hex":"E0 40 7D","bytes":[224,64,125],"summary":"PitchBend  ch= 1 val=+7872 (raw=16064)"}
+{"elapsed_ms":53336,"raw_hex":"E0 00 7E","bytes":[224,0,126],"summary":"PitchBend  ch= 1 val=+7936 (raw=16128)"}
+{"elapsed_ms":53361,"raw_hex":"E0 40 7E","bytes":[224,64,126],"summary":"PitchBend  ch= 1 val=+8000 (raw=16192)"}
+{"elapsed_ms":53379,"raw_hex":"E0 00 7F","bytes":[224,0,127],"summary":"PitchBend  ch= 1 val=+8064 (raw=16256)"}
+{"elapsed_ms":53393,"raw_hex":"E0 40 7F","bytes":[224,64,127],"summary":"PitchBend  ch= 1 val=+8128 (raw=16320)"}
+{"elapsed_ms":53928,"raw_hex":"E0 00 40","bytes":[224,0,64],"summary":"PitchBend  ch= 1 val=   +0 (raw=8192)"}
+{"elapsed_ms":53928,"raw_hex":"90 0C 00","bytes":[144,12,0],"summary":"NoteOn     ch= 1 note= 12 vel=  0 (touch/ctrl?)"}
+{"elapsed_ms":59556,"raw_hex":"D1 00","bytes":[209,0],"summary":"ChanAT     ch= 2 pressure=  0"}
+{"elapsed_ms":59557,"raw_hex":"B1 4A 44","bytes":[177,74,68],"summary":"CC         ch= 2 cc= 74 val= 68 (rel=-60)"}
+{"elapsed_ms":59557,"raw_hex":"91 24 01","bytes":[145,36,1],"summary":"PadNoteOn  ch= 2 note= 36 pad=(0,0) vel=  1"}
+{"elapsed_ms":59557,"raw_hex":"D1 00","bytes":[209,0],"summary":"ChanAT     ch= 2 pressure=  0"}
+{"elapsed_ms":59600,"raw_hex":"E1 00 40","bytes":[225,0,64],"summary":"PitchBend  ch= 2 val=   +0 (raw=8192)"}
+{"elapsed_ms":59600,"raw_hex":"B1 4A 45","bytes":[177,74,69],"summary":"CC         ch= 2 cc= 74 val= 69 (rel=-59)"}
+{"elapsed_ms":59613,"raw_hex":"B1 4A 47","bytes":[177,74,71],"summary":"CC         ch= 2 cc= 74 val= 71 (rel=-57)"}
+{"elapsed_ms":59632,"raw_hex":"B1 4A 59","bytes":[177,74,89],"summary":"CC         ch= 2 cc= 74 val= 89 (rel=-39)"}
+{"elapsed_ms":59638,"raw_hex":"B1 4A 52","bytes":[177,74,82],"summary":"CC         ch= 2 cc= 74 val= 82 (rel=-46)"}
+{"elapsed_ms":59644,"raw_hex":"B1 4A 4E","bytes":[177,74,78],"summary":"CC         ch= 2 cc= 74 val= 78 (rel=-50)"}
+{"elapsed_ms":59651,"raw_hex":"B1 4A 4C","bytes":[177,74,76],"summary":"CC         ch= 2 cc= 74 val= 76 (rel=-52)"}
+{"elapsed_ms":59657,"raw_hex":"B1 4A 4A","bytes":[177,74,74],"summary":"CC         ch= 2 cc= 74 val= 74 (rel=-54)"}
+{"elapsed_ms":59663,"raw_hex":"B1 4A 49","bytes":[177,74,73],"summary":"CC         ch= 2 cc= 74 val= 73 (rel=-55)"}
+{"elapsed_ms":59726,"raw_hex":"B1 4A 47","bytes":[177,74,71],"summary":"CC         ch= 2 cc= 74 val= 71 (rel=-57)"}
+{"elapsed_ms":59770,"raw_hex":"B1 4A 49","bytes":[177,74,73],"summary":"CC         ch= 2 cc= 74 val= 73 (rel=-55)"}
+{"elapsed_ms":59878,"raw_hex":"B1 4A 47","bytes":[177,74,71],"summary":"CC         ch= 2 cc= 74 val= 71 (rel=-57)"}
+{"elapsed_ms":59884,"raw_hex":"B1 4A 59","bytes":[177,74,89],"summary":"CC         ch= 2 cc= 74 val= 89 (rel=-39)"}
+{"elapsed_ms":59890,"raw_hex":"B1 4A 53","bytes":[177,74,83],"summary":"CC         ch= 2 cc= 74 val= 83 (rel=-45)"}
+{"elapsed_ms":59897,"raw_hex":"B1 4A 4F","bytes":[177,74,79],"summary":"CC         ch= 2 cc= 74 val= 79 (rel=-49)"}
+{"elapsed_ms":59903,"raw_hex":"B1 4A 4D","bytes":[177,74,77],"summary":"CC         ch= 2 cc= 74 val= 77 (rel=-51)"}
+{"elapsed_ms":59909,"raw_hex":"B1 4A 4B","bytes":[177,74,75],"summary":"CC         ch= 2 cc= 74 val= 75 (rel=-53)"}
+{"elapsed_ms":59915,"raw_hex":"B1 4A 4A","bytes":[177,74,74],"summary":"CC         ch= 2 cc= 74 val= 74 (rel=-54)"}
+{"elapsed_ms":59928,"raw_hex":"B1 4A 49","bytes":[177,74,73],"summary":"CC         ch= 2 cc= 74 val= 73 (rel=-55)"}
+{"elapsed_ms":59947,"raw_hex":"B1 4A 47","bytes":[177,74,71],"summary":"CC         ch= 2 cc= 74 val= 71 (rel=-57)"}
+{"elapsed_ms":59978,"raw_hex":"B1 4A 49","bytes":[177,74,73],"summary":"CC         ch= 2 cc= 74 val= 73 (rel=-55)"}
+{"elapsed_ms":60041,"raw_hex":"B1 4A 47","bytes":[177,74,71],"summary":"CC         ch= 2 cc= 74 val= 71 (rel=-57)"}
+{"elapsed_ms":60060,"raw_hex":"B1 4A 49","bytes":[177,74,73],"summary":"CC         ch= 2 cc= 74 val= 73 (rel=-55)"}
+{"elapsed_ms":60085,"raw_hex":"B1 4A 5A","bytes":[177,74,90],"summary":"CC         ch= 2 cc= 74 val= 90 (rel=-38)"}
+{"elapsed_ms":60092,"raw_hex":"B1 4A 53","bytes":[177,74,83],"summary":"CC         ch= 2 cc= 74 val= 83 (rel=-45)"}
+{"elapsed_ms":60098,"raw_hex":"B1 4A 4F","bytes":[177,74,79],"summary":"CC         ch= 2 cc= 74 val= 79 (rel=-49)"}
+{"elapsed_ms":60104,"raw_hex":"B1 4A 4C","bytes":[177,74,76],"summary":"CC         ch= 2 cc= 74 val= 76 (rel=-52)"}
+{"elapsed_ms":60110,"raw_hex":"B1 4A 4B","bytes":[177,74,75],"summary":"CC         ch= 2 cc= 74 val= 75 (rel=-53)"}
+{"elapsed_ms":60130,"raw_hex":"B1 4A 57","bytes":[177,74,87],"summary":"CC         ch= 2 cc= 74 val= 87 (rel=-41)"}
+{"elapsed_ms":60136,"raw_hex":"B1 4A 51","bytes":[177,74,81],"summary":"CC         ch= 2 cc= 74 val= 81 (rel=-47)"}
+{"elapsed_ms":60143,"raw_hex":"B1 4A 5F","bytes":[177,74,95],"summary":"CC         ch= 2 cc= 74 val= 95 (rel=-33)"}
+{"elapsed_ms":60148,"raw_hex":"B1 4A 57","bytes":[177,74,87],"summary":"CC         ch= 2 cc= 74 val= 87 (rel=-41)"}
+{"elapsed_ms":60155,"raw_hex":"B1 4A 51","bytes":[177,74,81],"summary":"CC         ch= 2 cc= 74 val= 81 (rel=-47)"}
+{"elapsed_ms":60161,"raw_hex":"B1 4A 5F","bytes":[177,74,95],"summary":"CC         ch= 2 cc= 74 val= 95 (rel=-33)"}
+{"elapsed_ms":60167,"raw_hex":"B1 4A 57","bytes":[177,74,87],"summary":"CC         ch= 2 cc= 74 val= 87 (rel=-41)"}

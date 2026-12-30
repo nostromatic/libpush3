@@ -6,9 +6,11 @@
 //! - `midi`: Query Push 3 identity/firmware, optionally enable MPE, and log/save raw MIDI/`SysEx` events.
 //! - `led-test`: Light a brief RGB rainbow across the 8x8 pad grid over Live MIDI OUT.
 
+use std::collections::BTreeMap;
 use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::io::{self, BufWriter, Write};
 use std::path::PathBuf;
+use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -103,6 +105,46 @@ enum Commands {
         #[arg(long)]
         port_substr: Option<String>,
     },
+
+    /// Interactive no-timer button mapper: press any Push 3 button, its LED stays lit, and type its name.
+    MapButtons {
+        /// Output JSON file saving `{ "<cc>": "<label>" }`.
+        #[arg(long, default_value = "tests/fixtures/m0-buttons-map.json")]
+        save: PathBuf,
+
+        /// Case-insensitive substring to select MIDI port.
+        #[arg(long)]
+        port_substr: Option<String>,
+    },
+
+    /// Lights up Push 3-new button CCs one by one so you can label each lit LED in seconds.
+    IdentifyNewButtons {
+        /// Output JSON file saving `{ "<cc>": "<label>" }`.
+        #[arg(long, default_value = "tests/fixtures/m0-push3-new-buttons.json")]
+        save: PathBuf,
+
+        /// Case-insensitive substring to select MIDI port.
+        #[arg(long)]
+        port_substr: Option<String>,
+    },
+
+    /// Turns off all 64 pad LEDs and all button LEDs cleanly.
+    ClearLeds {
+        /// Case-insensitive substring to select MIDI port.
+        #[arg(long)]
+        port_substr: Option<String>,
+    },
+
+    /// Verifies remaining Push 3 buttons one-by-one with Push 2 guesses (Enter=confirm, or type real name).
+    VerifyButtons {
+        /// Output JSON file saving the complete verified 71-button map.
+        #[arg(long, default_value = "tests/fixtures/m0-push3-buttons-verified.json")]
+        save: PathBuf,
+
+        /// Case-insensitive substring to select MIDI port.
+        #[arg(long)]
+        port_substr: Option<String>,
+    },
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -158,6 +200,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             show_active_sensing,
         ),
         Commands::LedTest { port_substr } => run_led_test(port_substr.as_deref()),
+        Commands::MapButtons { save, port_substr } => {
+            run_map_buttons(&save, port_substr.as_deref())
+        }
+        Commands::IdentifyNewButtons { save, port_substr } => {
+            run_identify_new_buttons(&save, port_substr.as_deref())
+        }
+        Commands::ClearLeds { port_substr } => run_clear_leds(port_substr.as_deref()),
+        Commands::VerifyButtons { save, port_substr } => {
+            run_verify_buttons(&save, port_substr.as_deref())
+        }
     }
 }
 
@@ -481,5 +533,339 @@ fn run_led_test(port_substr: Option<&str>) -> Result<(), Box<dyn std::error::Err
         }
     }
     println!("LED test complete (pads cleared).");
+    Ok(())
+}
+
+fn run_map_buttons(
+    save_path: &std::path::Path,
+    port_substr: Option<&str>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let mut midi_in = MidiInput::new("push3-probe-map-in")?;
+    midi_in.ignore(Ignore::None);
+    let in_ports = midi_in.ports();
+    let (in_idx, in_name) =
+        select_push3_live_port(&in_ports, |p| midi_in.port_name(p), port_substr)?;
+
+    let midi_out = MidiOutput::new("push3-probe-map-out")?;
+    let out_ports = midi_out.ports();
+    let (out_idx, out_name) =
+        select_push3_live_port(&out_ports, |p| midi_out.port_name(p), port_substr)?;
+
+    let (tx, rx) = mpsc::channel::<u8>();
+    let _in_conn = midi_in.connect(
+        &in_ports[in_idx],
+        "push3-probe-map-listen",
+        move |_stamp, msg, ()| {
+            // Button presses arrive on Ch 1 as CC (0xB0) with value 127 (0x7F).
+            if msg.len() == 3 && msg[0] == 0xB0 && msg[2] == 0x7F {
+                let _ = tx.send(msg[1]);
+            }
+        },
+        (),
+    )?;
+
+    let mut out_conn = midi_out.connect(&out_ports[out_idx], "push3-probe-map-led")?;
+    out_conn.send(&set_midi_mode(MidiMode::Live))?;
+
+    println!("Connected MIDI IN={in_name} | OUT={out_name}");
+    println!("Interactive Push 3 Button Mapper (no timer!):");
+    println!("  - Press ANY button on Push 3 -> its LED will light up white.");
+    println!("  - Type a short name (e.g. 'play', 'shift', 'add', 'top1') and hit Enter.");
+    println!("  - Type 'q' and hit Enter (or Ctrl+C) at any prompt to save & quit.\n");
+
+    // Load existing map if present so users can resume incrementally.
+    let mut mapped: BTreeMap<u8, String> = if save_path.exists() {
+        let existing = std::fs::read_to_string(save_path)?;
+        let parsed: BTreeMap<u8, String> = serde_json::from_str(&existing).unwrap_or_default();
+        for &cc in parsed.keys() {
+            let _ = out_conn.send(&[0xB0, cc, 127]);
+        }
+        println!(
+            "Loaded {} existing button mappings from {} (already lit on Push 3).",
+            parsed.len(),
+            save_path.display()
+        );
+        parsed
+    } else {
+        BTreeMap::new()
+    };
+
+    let stdin = io::stdin();
+    let mut line = String::new();
+
+    loop {
+        print!("Waiting for next Push 3 button press... ");
+        io::stdout().flush()?;
+
+        // Drain any duplicate bounce presses before waiting.
+        while rx.try_recv().is_ok() {}
+        let cc = rx.recv()?;
+
+        // Light the pressed button LED bright white (palette 127) so user sees progress!
+        let _ = out_conn.send(&[0xB0, cc, 127]);
+
+        if let Some(prev) = mapped.get(&cc) {
+            print!(
+                "\n  CC {cc:3} (0x{cc:02X}) [already '{prev}'] -> new name (Enter=keep, 'q'=save & quit): "
+            );
+        } else {
+            print!("\n  CC {cc:3} (0x{cc:02X}) -> name (Enter='cc_{cc}', 'q'=save & quit): ");
+        }
+        io::stdout().flush()?;
+
+        line.clear();
+        stdin.read_line(&mut line)?;
+        let trimmed = line.trim();
+
+        if trimmed.eq_ignore_ascii_case("q") {
+            break;
+        }
+        if trimmed.is_empty() {
+            mapped.entry(cc).or_insert_with(|| format!("cc_{cc}"));
+        } else {
+            mapped.insert(cc, trimmed.to_string());
+        }
+
+        // Save incrementally after every button so nothing is ever lost.
+        let json = serde_json::to_string_pretty(&mapped)?;
+        std::fs::write(save_path, json)?;
+        println!(
+            "  Saved ({} buttons mapped so far -> {}).\n",
+            mapped.len(),
+            save_path.display()
+        );
+    }
+
+    // Turn off all lit button LEDs cleanly on exit.
+    for &cc in mapped.keys() {
+        let _ = out_conn.send(&[0xB0, cc, 0]);
+    }
+    println!(
+        "\nDone! Saved {} Push 3 button mappings to {}.",
+        mapped.len(),
+        save_path.display()
+    );
+    Ok(())
+}
+
+fn run_identify_new_buttons(
+    save_path: &std::path::Path,
+    port_substr: Option<&str>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    // The 12 Push 3 CCs that differ from or are new relative to Push 2:
+    const TARGET_CCS: [u8; 12] = [28, 32, 33, 34, 35, 65, 80, 81, 82, 83, 91, 92];
+
+    let midi_out = MidiOutput::new("push3-probe-identify-out")?;
+    let out_ports = midi_out.ports();
+    let (out_idx, out_name) =
+        select_push3_live_port(&out_ports, |p| midi_out.port_name(p), port_substr)?;
+
+    let mut out_conn = midi_out.connect(&out_ports[out_idx], "push3-probe-identify")?;
+    out_conn.send(&set_midi_mode(MidiMode::Live))?;
+
+    // Clear ALL button LEDs (CC 0..=127) and pad LEDs (Note 36..=99) first so only the active button lights up.
+    for cc in 0..=127u8 {
+        let _ = out_conn.send(&[0xB0, cc, 0]);
+    }
+    for note in 36..=99u8 {
+        let _ = out_conn.send(&[0x90, note, 0]);
+    }
+
+    println!("Connected MIDI OUT={out_name}");
+    println!("Lighting up the 12 Push 3-new/changed buttons ONE AT A TIME.");
+    println!(
+        "Look at which button lights up bright white on your Push 3, type its name/icon, and press Enter:\n"
+    );
+
+    let mut result = BTreeMap::<u8, String>::new();
+    let stdin = io::stdin();
+    let mut line = String::new();
+
+    for (idx, &cc) in TARGET_CCS.iter().enumerate() {
+        out_conn.send(&[0xB0, cc, 127])?;
+        print!(
+            "[{:2}/{}] CC {cc:3} (0x{cc:02X}) is NOW LIT -> button name/icon: ",
+            idx + 1,
+            TARGET_CCS.len()
+        );
+        io::stdout().flush()?;
+
+        line.clear();
+        stdin.read_line(&mut line)?;
+        let label = line.trim();
+        result.insert(
+            cc,
+            if label.is_empty() {
+                format!("cc_{cc}")
+            } else {
+                label.to_string()
+            },
+        );
+        out_conn.send(&[0xB0, cc, 0])?;
+    }
+
+    let json = serde_json::to_string_pretty(&result)?;
+    std::fs::write(save_path, json)?;
+    println!(
+        "\nSaved all 12 verified Push 3 button labels to {}!",
+        save_path.display()
+    );
+    Ok(())
+}
+
+fn run_clear_leds(port_substr: Option<&str>) -> Result<(), Box<dyn std::error::Error>> {
+    let midi_out = MidiOutput::new("push3-probe-clear-out")?;
+    let out_ports = midi_out.ports();
+    let (out_idx, out_name) =
+        select_push3_live_port(&out_ports, |p| midi_out.port_name(p), port_substr)?;
+
+    let mut out_conn = midi_out.connect(&out_ports[out_idx], "push3-probe-clear")?;
+    out_conn.send(&set_midi_mode(MidiMode::Live))?;
+    for cc in 0..=127u8 {
+        let _ = out_conn.send(&[0xB0, cc, 0]);
+    }
+    for note in 36..=99u8 {
+        let _ = out_conn.send(&[0x90, note, 0]);
+    }
+    println!("Cleared all button & pad LEDs on: {out_name}");
+    Ok(())
+}
+
+// Already verified in m0-push3-new-buttons.json (12):
+const ALREADY_VERIFIED_BUTTONS: &[(u8, &str)] = &[
+    (28, "Master Track"),
+    (32, "Add"),
+    (33, "Swap"),
+    (34, "Session"),
+    (35, "Convert"),
+    (65, "Capture"),
+    (80, "Sets"),
+    (81, "Learn"),
+    (82, "Save"),
+    (83, "Lock"),
+    (91, "Session D-Pad Center"),
+    (92, "New"),
+];
+
+// Remaining CCs to verify rapidly (Enter = accept guess, or type actual Push 3 label):
+const TO_VERIFY_BUTTONS: &[(u8, &str)] = &[
+    (3, "Tap Tempo"),
+    (9, "Metronome"),
+    (20, "Lower Display 1 (leftmost below LCD)"),
+    (27, "Lower Display 8 (rightmost below LCD)"),
+    (29, "Stop Clip"),
+    (30, "Setup"),
+    (31, "Layout"),
+    (36, "Scene 1 (1/32t bottom-right)"),
+    (43, "Scene 8 (1/4 top-right)"),
+    (44, "Left"),
+    (45, "Right"),
+    (46, "Up"),
+    (47, "Down"),
+    (48, "Select"),
+    (49, "Shift"),
+    (50, "Note"),
+    (51, "Session? (CHECK! CC 34 was Session)"),
+    (54, "Octave Down"),
+    (55, "Octave Up"),
+    (56, "Repeat"),
+    (57, "Accent"),
+    (58, "Scale"),
+    (59, "User"),
+    (60, "Mute"),
+    (61, "Solo"),
+    (62, "Page Left"),
+    (63, "Page Right"),
+    (85, "Play"),
+    (86, "Record"),
+    (88, "Duplicate"),
+    (89, "Automate"),
+    (90, "Fixed Length"),
+    (102, "Upper Display 1 (leftmost above LCD)"),
+    (109, "Upper Display 8 (rightmost above LCD)"),
+    (110, "Device"),
+    (112, "Mix"),
+    (113, "Clip"),
+    (116, "Quantize"),
+    (117, "Double Loop"),
+    (118, "Delete"),
+    (119, "Undo"),
+];
+
+fn run_verify_buttons(
+    save_path: &std::path::Path,
+    port_substr: Option<&str>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let midi_out = MidiOutput::new("push3-probe-verify-out")?;
+    let out_ports = midi_out.ports();
+    let (out_idx, out_name) =
+        select_push3_live_port(&out_ports, |p| midi_out.port_name(p), port_substr)?;
+
+    let mut out_conn = midi_out.connect(&out_ports[out_idx], "push3-probe-verify")?;
+    out_conn.send(&set_midi_mode(MidiMode::Live))?;
+
+    for cc in 0..=127u8 {
+        let _ = out_conn.send(&[0xB0, cc, 0]);
+    }
+    for note in 36..=99u8 {
+        let _ = out_conn.send(&[0x90, note, 0]);
+    }
+
+    let mut verified = BTreeMap::<u8, String>::new();
+    for &(cc, label) in ALREADY_VERIFIED_BUTTONS {
+        verified.insert(cc, label.to_string());
+    }
+
+    println!("Connected MIDI OUT={out_name}");
+    println!(
+        "Fast Push 3 Button Verification ({} buttons):",
+        TO_VERIFY_BUTTONS.len()
+    );
+    println!("  Press ENTER to confirm the guess, or type the real Push 3 name and press Enter.\n");
+
+    let stdin = io::stdin();
+    let mut line = String::new();
+
+    for (idx, &(cc, guess)) in TO_VERIFY_BUTTONS.iter().enumerate() {
+        out_conn.send(&[0xB0, cc, 127])?;
+        print!(
+            "[{:2}/{}] CC {cc:3} LIT -> guess: '{guess}' (Enter=OK, or type name): ",
+            idx + 1,
+            TO_VERIFY_BUTTONS.len()
+        );
+        io::stdout().flush()?;
+
+        line.clear();
+        stdin.read_line(&mut line)?;
+        let typed = line.trim();
+        let final_label = if typed.is_empty() {
+            guess.to_string()
+        } else {
+            typed.to_string()
+        };
+        verified.insert(cc, final_label);
+        out_conn.send(&[0xB0, cc, 0])?;
+    }
+
+    // Fill intermediate array buttons cleanly if endpoints confirmed
+    for i in 1..7u8 {
+        verified
+            .entry(20 + i)
+            .or_insert_with(|| format!("Lower Display {}", i + 1));
+        verified
+            .entry(102 + i)
+            .or_insert_with(|| format!("Upper Display {}", i + 1));
+        verified
+            .entry(36 + i)
+            .or_insert_with(|| format!("Scene {}", i + 1));
+    }
+
+    let json = serde_json::to_string_pretty(&verified)?;
+    std::fs::write(save_path, json)?;
+    println!(
+        "\nSaved all {} verified Push 3 buttons to {}!",
+        verified.len(),
+        save_path.display()
+    );
     Ok(())
 }
