@@ -1,7 +1,7 @@
 //! Configurable rotary encoder ballistics (sensitivity presets, `Shift` fine mode, velocity
 //! acceleration, and discrete stepped detent accumulation) for Ableton Push 3 encoders.
 //!
-//! Designed to be shared across all `libpush3` consumers (`vcv-push3`, custom DAW bridges,
+//! Designed to be shared across all `libpush3` consumers (custom DAW bridges, audio plugins,
 //! standalone synth controllers) so every Push 3 rotary encoder feels responsive and consistent.
 
 use std::time::{Duration, Instant};

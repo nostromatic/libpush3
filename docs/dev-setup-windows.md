@@ -1,7 +1,7 @@
 # Windows Development Setup Guide (`libpush3`)
 
 > **Target Toolchain:** Rust `stable-x86_64-pc-windows-gnu` + MSYS2 `MINGW64` GCC  
-> **Why GNU instead of MSVC?** Using `x86_64-pc-windows-gnu` avoids installing 6+ GB of Visual Studio Build Tools and matches the exact MinGW-w64 ABI required by VCV Rack 2 (`vcv-push3`), so **one toolchain builds everything**.
+> **Why GNU instead of MSVC?** Using `x86_64-pc-windows-gnu` avoids installing 6+ GB of Visual Studio Build Tools and builds cleanly from the CLI with MSYS2 MinGW-w64.
 
 ---
 

@@ -1,7 +1,7 @@
 //! Panic-safe C11 ABI facade for `libpush3` (`REQ-LIB-040`, `REQ-LIB-041`).
 //!
 //! Every `extern "C"` entrypoint wraps its implementation in [`std::panic::catch_unwind`] so a
-//! Rust panic can never unwind across the C/C++ boundary into a DAW or VCV Rack host process.
+//! Rust panic can never unwind across the C/C++ boundary into a host process.
 //! All memory ownership stays opaque inside [`Push3Handle`].
 
 use std::collections::VecDeque;
